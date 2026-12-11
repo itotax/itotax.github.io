@@ -85,6 +85,9 @@ function citation(e, lang) {
     if (e.pages) v += `, pp. ${esc(cleanTeX(e.pages))}`;
     bits.push(v + (e.year ? `, ${esc(e.year)}.` : '.'));
   }
+  // Journal metrics (publications.bib `if` / `tier`, journal-level JCR values; see README).
+  const metrics = [e.if ? `IF ${cleanTeX(e.if)}` : '', cleanTeX(e.tier || '')].filter(Boolean);
+  if (metrics.length) bits.push(`[${esc(metrics.join(', '))}]`);
   const noteLabel = author && e.note && e.note !== e.title ? cleanTeX(e.note) : '';
   if (noteLabel && noteLabel.length < 40) bits.push(`(${esc(noteLabel)})`);
   if (e.doi) bits.push(`<a href="https://doi.org/${attr(e.doi)}">doi:${esc(e.doi)}</a>`);
