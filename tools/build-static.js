@@ -160,8 +160,15 @@ function topConfsHTML(lang) {
     const id = classify(cleanTeX(e.booktitle || ''));
     if (id) buckets[id].push(e);
   });
-  return rules.map(r => {
-    const es = buckets[r.id].sort((a, b) => byYearThenAccepted(a, b) || (a._key || '').localeCompare(b._key || ''));
+  for (const r of rules) buckets[r.id].sort((a, b) => byYearThenAccepted(a, b) || (a._key || '').localeCompare(b._key || ''));
+  // Conferences with the most recent paper first (ties keep the rule-table order), as on the page.
+  const ordered = rules.map((r, i) => ({ r, i })).sort((p, q) => {
+    const a = buckets[p.r.id][0], b = buckets[q.r.id][0];
+    if (!a || !b) return (b ? 1 : 0) - (a ? 1 : 0) || (p.i - q.i);
+    return byYearThenAccepted(a, b) || (p.i - q.i);
+  }).map(x => x.r);
+  return ordered.map(r => {
+    const es = buckets[r.id];
     if (!es.length) return '';
     return `<h2>${esc(r.label)} (${es.length})</h2>\n<ul>\n` + es.map(e => `<li>${citation(e, lang)}</li>`).join('\n') + '\n</ul>';
   }).filter(Boolean).join('\n');
