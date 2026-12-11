@@ -242,6 +242,12 @@ JSON駆動ではないので、追加・変更は両ファイルを直接編集�
 **要旨**: bib エントリに `abstract = {…}`（1行、波括弧 `{}` とバックスラッシュを含めない）を入れると、論文一覧・難関国際会議ページに
 「Abstract / 要旨」ボタンが出て、検索の対象にもなる。静的コピー・論文ページ（`papers/*.html`）・`llms-full.txt` にも反映される。
 2026-11-16 に45本（2020年以降の英文誌と難関国際会議の論文のうち、OpenAlex・Semantic Scholar・arXiv から取得できたもの）に追加した。
+**論文誌の指標（IF・Q1）**: `@article` に `if = {X.X}` と `tier = {JCR Q1}` を入れると、論文一覧に「IF X.X」「JCR Q1」バッジが出る（静的コピーでは `[IF X.X, JCR Q1]`）。方針は次のとおり。
+- 値は**論文誌ごとの最新値**（論文の出版年の値ではない）。同じ論文誌の全エントリに同じ値を入れる。
+- `if` は最新の JIF（2026-12-11 時点で Clarivate JCR 2026年版の 2025年IF）が **1 以上**の場合のみ。`tier` は JCR のいずれかの分野で Q1 の場合のみ（Scimago の四分位は使わない）。
+- Web of Science から外れた・休止中・廃刊の誌（Wireless Communications and Mobile Computing、Journal of Intelligent & Fuzzy Systems、Systems and Computers in Japan など）と、IF が1未満の誌（IEICE Trans. Inf. & Syst. 0.8、JACIII 0.7 など）には付けない。
+- 説明文は論文一覧ページ上部の `.metric-note` にある。JCR の新版（毎年6月）が出たら値と説明文の年を更新する。
+- 2026-12-11 の値は出版社サイトと JCR を転載する集計サイト（bioxbio・Peeref 等）から調べたもので、JCR 本体では未確認。
 
 ---
 
