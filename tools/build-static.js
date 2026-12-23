@@ -175,6 +175,20 @@ function topConfsHTML(lang) {
   }).filter(Boolean).join('\n');
 }
 
+// 論文のやさしい解説（日本語のみ）: bib の `explainer` から一覧を作る。見出しと説明は各ページの og:title / og:description。
+const EXPLAINERS = BIB.filter(e => e.explainer).sort(byYearThenAccepted);
+function explainersHTML() {
+  const og = (html, p) => (html.match(new RegExp(`<meta property="og:${p}" content="([^"]*)"`)) || [])[1] || '';
+  return '<ul class="explainers">\n' + EXPLAINERS.map(e => {
+    const page = read(e.explainer), venue = cleanTeX(e.booktitle || e.journal || '');
+    const short = (venue.match(/\(([^()]*\d{4})\)/) || [])[1] || venue;
+    return `<li><span class="ex-venue">${esc(short)}</span>
+<h2><a href="${attr(e.explainer)}">${esc(og(page, 'title'))}</a></h2>
+<p class="ex-desc">${esc(og(page, 'description').replace(/^.*?のやさしい解説。/, ''))}</p>
+<p class="ex-paper">取り上げた論文：${esc(cleanTeX(e.author))}. <cite>${esc(cleanTeX(e.title))}</cite>. ${esc(venue)}.</p></li>`;
+  }).join('\n') + '\n</ul>';
+}
+
 const fmtDate = (iso, lang) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
   if (!m) return iso || '';
@@ -484,7 +498,7 @@ function sitemapXML(paperPages) {
   </url>`);
   }
   // Plain-language explainers of papers (Japanese only), linked from publications.bib `explainer`.
-  for (const f of [...new Set(BIB.map(e => e.explainer).filter(Boolean))].sort()) {
+  for (const f of ['explainers-j.html', ...EXPLAINERS.map(e => e.explainer)]) {
     urls.push(`  <url><loc>${SITE}${f}</loc><lastmod>${lastmod(f)}</lastmod><priority>0.6</priority></url>`);
   }
   for (const f of paperPages || []) {
@@ -538,6 +552,7 @@ const NAV = {
     { label: '業績', items: [
       ['publications-j.html', '📚', '論文一覧', '全業績・BibTeX 付き'],
       ['publications-top-confs-j.html', '🏆', '難関国際会議', 'AAAI・IJCAI・AAMAS・ACL・ACM CI など'],
+      ['explainers-j.html', '💡', '論文のやさしい解説', '予備知識なしで読める記事'],
       ['awards-j.html', '🎖️', '受賞歴', '受賞の全一覧'],
     ] },
     ['news-j.html', 'お知らせ'],
@@ -598,6 +613,8 @@ function inject(html, file, id, content) {
     jobs.push([`lecture${sfx}.html`, { current: lectureHTML(lang, true), timeline: lectureHTML(lang, false) }]);
     jobs.push([`index${sfx}.html`, { 'news-feed': newsHTML(news.front, lang), 'awards-feed': awardsHTML(lang, 6) }]);
   }
+
+  jobs.push(['explainers-j.html', { 'explainer-list': explainersHTML() }]);
 
   // Pages that only need the shared menu (no baked data).
   for (const f of fs.readdirSync(ROOT).filter(f => /\.html$/.test(f))) {

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>論文のやさしい解説 — 伊藤孝行</title>
+  <meta name="description" content="伊藤孝行の論文を、予備知識なしで読めるように日本語で解説した記事の一覧。計算例、動かせる図、確認問題付き。">
+  <link rel="canonical" href="https://takayuki-ito.com/explainers-j.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="論文のやさしい解説 — 伊藤孝行">
+  <meta property="og:description" content="伊藤孝行の論文を、予備知識なしで読めるように日本語で解説した記事の一覧。計算例、動かせる図、確認問題付き。">
+  <meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+  <meta property="og:url" content="https://takayuki-ito.com/explainers-j.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common/css/site-nav.css">
+  <style>
+    :root {
+      --primary: #0f2044;
+      --accent:  #2563eb;
+      --accent-light: #eff6ff;
+      --accent-mid:   #bfdbfe;
+      --text:    #1f2937;
+      --text-sec:#6b7280;
+      --bg:      #ffffff;
+      --bg-sec:  #f9fafb;
+      --border:  #e5e7eb;
+      --radius:  8px;
+      --max-w:   900px;
+      --nav-h:   58px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', 'Inter', system-ui, sans-serif; color: var(--text); background: var(--bg); font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+    /* ---------- page header ---------- */
+    .page-hero { margin-bottom: 1.75rem; }
+    .page-hero h1 { font-size: 1.75rem; font-weight: 700; color: var(--primary); letter-spacing: -.01em; line-height: 1.4; }
+    .page-hero .lede { color: var(--text-sec); font-size: .92rem; margin-top: .4rem; max-width: 46em; }
+    @media (max-width: 600px) { .page-hero h1 { font-size: 1.35rem; } }
+
+    /* ---------- explainer list ---------- */
+    .explainers { list-style: none; border-top: 1px solid var(--border); }
+    .explainers li { padding: 1.4rem .25rem; border-bottom: 1px solid var(--border); }
+    .explainers h2 { font-size: 1.1rem; font-weight: 700; line-height: 1.55; }
+    .ex-venue { font-size: .78rem; font-weight: 700; color: var(--accent); }
+    .ex-desc { font-size: .92rem; margin-top: .4rem; }
+    .ex-paper { font-size: .83rem; color: var(--text-sec); margin-top: .4rem; line-height: 1.65; }
+  </style>
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://takayuki-ito.com/explainers-j.html#page",
+        "url": "https://takayuki-ito.com/explainers-j.html",
+        "name": "論文のやさしい解説 — 伊藤孝行",
+        "description": "伊藤孝行の論文を、予備知識なしで読めるように日本語で解説した記事の一覧。計算例、動かせる図、確認問題付き。",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://takayuki-ito.com/#website",
+          "url": "https://takayuki-ito.com/",
+          "name": "Takayuki Ito"
+        },
+        "about": {
+          "@type": "Person",
+          "@id": "https://takayuki-ito.com/#person",
+          "name": "Takayuki Ito",
+          "alternateName": "伊藤孝行",
+          "url": "https://takayuki-ito.com/"
+        },
+        "breadcrumb": {
+          "@id": "https://takayuki-ito.com/explainers-j.html#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://takayuki-ito.com/explainers-j.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "伊藤孝行",
+            "item": "https://takayuki-ito.com/index-j.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "論文のやさしい解説",
+            "item": "https://takayuki-ito.com/explainers-j.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="サイトナビゲーション">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more current">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html" aria-current="page"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="page-hero">
+    <h1>論文のやさしい解説</h1>
+    <p class="lede">論文の内容を、予備知識なしで読めるように日本語で解説した記事です。計算例、動かせる図、確認問題を付けています。</p>
+  </header>
+  <div id="explainer-list"><!--static:explainer-list-->
+<ul class="explainers">
+<li><span class="ex-venue">PRIMA 2026</span>
+<h2><a href="ashamed-to-disagree-j.html">「反対するのが恥ずかしい」は、合意にどう効くのか</a></h2>
+<p class="ex-desc">ひとりだけ浮く恥ずかしさが集団の合意にどう働くかを、三人委員会の動かせる図と計算例で説明します。</p>
+<p class="ex-paper">取り上げた論文：Takayuki Ito. <cite>Ashamed to Disagree: A Dual-Utility Model of Opinion Dynamics and Consensus Formation among Moral Agents</cite>. The 27th International Conference on Principles and Practice of Multi-Agent Systems (PRIMA 2026).</p></li>
+<li><span class="ex-venue">PRICAI 2026</span>
+<h2><a href="moral-utility-j.html">少しの「後ろめたさ」で、協力はどこまで守れるか</a></h2>
+<p class="ex-desc">抜け駆けの後ろめたさを効用に入れると協力が安定する仕組みを、3社の計算例と動かせる図で説明します。</p>
+<p class="ex-paper">取り上げた論文：Takayuki Ito. <cite>Moral Utility for Stable Coalitions in Cooperative Games</cite>. The 23rd Pacific Rim International Conference on Artificial Intelligence (PRICAI 2026).</p></li>
+</ul>
+<!--/static:explainer-list--></div>
+</div>
+
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>
