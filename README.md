@@ -3,7 +3,7 @@
 伊藤孝行（京都大学 情報学研究科 教授）の個人ホームページのソース。
 本ドキュメントは**現状の完全な記録**であり、保守の際の参照点とする。
 
-最終更新: 2026-11-25
+最終更新: 2026-12-23
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## 2. ページ一覧（現存24ページ＋論文ページ54枚）
+## 2. ページ一覧（現存26ページ＋論文ページ54枚）
 
 ### モダン版（本番・SEO対応・sitemap掲載）
 
@@ -59,6 +59,17 @@
 **命名規約**: EN = `ResearchStatementYYYY.html`、JA = `researchstatement-jYYYY.html`。
 新しい年版を追加する場合もこの規約に従い、`index.html` / `index-j.html` の研究概要リンク（`.research-links` 内）に両言語分を追加すること。
 
+### 論文のやさしい解説（日本語のみ）
+
+| 論文 | ページ |
+|------|--------|
+| PRICAI 2026「Moral Utility for Stable Coalitions in Cooperative Games」 | `moral-utility-j.html` |
+| PRIMA 2026「Ashamed to Disagree」 | `ashamed-to-disagree-j.html` |
+
+学部生向けの解説記事（2026-12-23〜）。共通ナビ付きで、英語版は無いので言語切替は置かない。
+ライセンスは研究概要と同じ CC BY-NC-ND 4.0（対象は解説の文章と図。論文そのものは含まない）。表示は各ページの末尾と `<link rel="license">` に直接書く。
+bib エントリに `explainer = {ページ名.html}` を入れると、論文一覧に「やさしい解説 / Explainer (Japanese)」のリンクが出て、`sitemap.xml` にも載る。
+
 ---
 
 ## 3. ディレクトリ構成
@@ -67,7 +78,7 @@
 /                       … 全HTMLページ、データファイル、ルート資産
   CNAME                 … 独自ドメイン設定
   robots.txt            … 全許可 + sitemap参照
-  sitemap.xml           … 78 URL（モダン版14・研究概要10・論文ページ54、hreflang・lastmod 付き。build-static.js が生成）
+  sitemap.xml           … 80 URL（モダン版14・研究概要10・やさしい解説2・論文ページ54、hreflang・lastmod 付き。build-static.js が生成）
   llms.txt              … AI 向けのサイト要約と主要ページ一覧（手書き。役職・受賞などが変わったら更新）
   llms-full.txt         … 上記＋最新の研究概要全文・受賞・お知らせ・主要論文（build-static.js が生成）
   favicon.svg, apple-touch-icon.png
@@ -104,9 +115,9 @@ oldfiles/               … アーカイブ（.gitignore 対象で非公開・�
 - CSS変数: `--primary:#0f2044`（濃紺）、`--accent:#2563eb`（青）、`--text:#1f2937`。
 - フォント: Inter + Noto Sans JP（Google Fonts）。Noto Sans JP を読み込むのは日本語ページ中心で、英語トップや研究概要は Inter のみ読み込む（日本語は端末のフォント）。
 - レスポンシブ: 680px ブレークポイント（ナビのみ 920px で切替、下記）。
-- **ナビゲーション（全24ページ共通）**: スタイルは `common/css/site-nav.css`、動作は `common/js/site-nav.js`。
+- **ナビゲーション（全26ページ共通）**: スタイルは `common/css/site-nav.css`、動作は `common/js/site-nav.js`。
   **メニューの中身は `tools/build-static.js` の `NAV` に1か所で定義**し、ビルド時に
-  `<nav class="site-nav">` を持つ全ページ（モダン14ページ＋研究概要10ページ）の `<ul class="nav-menu">` へ書き込む。
+  `<nav class="site-nav">` を持つ全ページ（モダン14ページ＋研究概要10ページ＋やさしい解説2ページ）の `<ul class="nav-menu">` へ書き込む。
   - 構成は5項目: ホーム / 研究 ▾（研究テーマ・研究概要 2026/2020/2018/2016/2009）/ 業績 ▾（論文一覧・難関国際会議・受賞歴）/
     お知らせ / 活動 ▾（学会活動・担当講義）。▾ はドロップダウン（`.nav-more` + `.nav-dropdown`）。
   - 表示中のページには `aria-current="page"`、それを含むグループには `.current` が付き、下線で示す。

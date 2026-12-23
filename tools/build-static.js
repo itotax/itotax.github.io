@@ -93,6 +93,7 @@ function citation(e, lang) {
   if (e.doi) bits.push(`<a href="https://doi.org/${attr(e.doi)}">doi:${esc(e.doi)}</a>`);
   if (e.url) bits.push(`<a href="${attr(e.url)}">${/\.pdf$/i.test(e.url) ? 'PDF' : 'Link'}</a>`);
   if (/^papers\/[^/]+\.pdf$/i.test(e.url || '')) bits.push(`<a href="${attr(e.url.replace(/\.pdf$/i, '.html'))}">Details</a>`);
+  if (e.explainer) bits.push(`<a href="${attr(e.explainer)}">${lang === 'ja' ? 'やさしい解説' : 'Explainer (Japanese)'}</a>`);
   if (e.abstract) bits.push(`<br><small><strong>${lang === 'ja' ? '要旨' : 'Abstract'}:</strong> ${esc(e.abstract)}</small>`);
   return bits.join(' ');
 }
@@ -481,6 +482,10 @@ function sitemapXML(paperPages) {
     <lastmod>${lastmod(f)}</lastmod>
     <priority>${year >= 2026 ? '0.7' : '0.4'}</priority>
   </url>`);
+  }
+  // Plain-language explainers of papers (Japanese only), linked from publications.bib `explainer`.
+  for (const f of [...new Set(BIB.map(e => e.explainer).filter(Boolean))].sort()) {
+    urls.push(`  <url><loc>${SITE}${f}</loc><lastmod>${lastmod(f)}</lastmod><priority>0.6</priority></url>`);
   }
   for (const f of paperPages || []) {
     urls.push(`  <url><loc>${SITE}${f}</loc><priority>0.3</priority></url>`);

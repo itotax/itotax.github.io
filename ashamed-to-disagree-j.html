@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>「反対するのが恥ずかしい」は、合意にどう効くのか — 伊藤孝行</title>
+<meta name="description" content="PRIMA 2026 の論文「Ashamed to Disagree」のやさしい解説。ひとりだけ浮く恥ずかしさが集団の合意にどう働くかを、三人委員会の動かせる図と計算例で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/ashamed-to-disagree-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="「反対するのが恥ずかしい」は、合意にどう効くのか">
+<meta property="og:description" content="PRIMA 2026 の論文「Ashamed to Disagree」のやさしい解説。ひとりだけ浮く恥ずかしさが集団の合意にどう働くかを、三人委員会の動かせる図と計算例で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/ashamed-to-disagree-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>「反対するのが</span><span>恥ずかしい」は、</span><br><span>合意にどう効くのか</span></h1>
+<p class="lead">会議で「この計画はまずい」と思っても、みんながうなずいていると言いにくいものです。この「ひとりだけ浮くのは恥ずかしい」という気持ちは、集団の合意を助けるのでしょうか、それとも邪魔をするのでしょうか。国際会議 PRIMA 2026 で発表されたこの論文は、恥を数式に入れて答えを出しました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito. Ashamed to Disagree: A Dual-Utility Model of Opinion Dynamics and Consensus Formation among Moral Agents. PRIMA 2026.<br>あわせて、学会での発表スライドの内容も取り入れています。</p>
+<figure><p class="ft">恥を強くすると、口に出す意見だけが近づいていく</p>
+<div class="fun" id="f1"></div><label for="th1">恥の感じやすさ θ = <b id="th1v"></b></label><input type="range" id="th1" min="0" max="10" step="0.1" value="2"><p id="th1t" aria-live="polite" style="margin:8px 0 0"></p>
+<figcaption>論文の三人委員会の例。上が心の中、下が口に出す意見です。0 は「計画に反対」、1 は「計画に賛成」。つまみを動かしても、上の段は変わりません。</figcaption></figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>恥が強いほど、口に出す意見はそろいます。<b>どれだけの強さでどれだけそろうか</b>も計算できます。</li>
+<li>ただし、恥は強いほどよいわけではありません。この論文のものさしでは、<b>ちょうど θ = 2</b> が最良です。</li>
+<li>恥を感じない少数の人がいると、<b>周りが恥を感じるほど、全体がその少数に引き寄せられます。</b></li>
+<li>身内の目だけを気にすると、グループの中はまとまり、<b>グループの間の溝は残ります。</b></li></ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">会議で言葉を濁す</a></li><li><a href="#s2">まず言葉の準備</a></li><li><a href="#s3">恥を式にする</a></li><li><a href="#s4">発言はどこに落ち着くか</a></li><li><a href="#s5">発見1：頑固な人とは</a></li><li><a href="#s6">発見2：恥が強いほどそろう</a></li><li><a href="#s7">発見3：恥はほどほどが最良</a></li><li><a href="#s8">発見4：恥を感じない人が決める</a></li><li><a href="#s9">発見5：誰の目を気にするか</a></li><li><a href="#s10">似た意見しか聞かない社会</a></li><li><a href="#s11">使い道と、信じてよい範囲</a></li><li><a href="#s12">理解を確かめる4問</a></li></ol></nav>
+
+<h2 id="s1">1. 会議で言葉を濁す</h2>
+<p>論文は、ある委員会の場面から始まります。ひとりの委員が、内心では部屋の空気と違う意見を持っています。でも、そのまま言えば自分だけが浮いてしまいます。</p>
+<p>そこで本音の「この計画はまずい」を、「もう少し考えてもいいかも」と言い換えます。みんなが少しずつこうすると、会議の結論は、<b>誰の本音とも少しずれたもの</b>になります。</p>
+<p>どこまで言葉を濁すかは、「浮くのがどれほどつらいか」で決まるはずです。意見の広まり方を調べる研究は昔からありますが、この「つらさ」をはっきり名付けて扱うことは、ほとんどありませんでした。論文の問いは2つです。</p>
+<ul><li>恥を感じる集団は、合意しやすいのか。</li><li>恥は、強ければ強いほどよいのか。</li></ul>
+
+<h2 id="s2">2. まず言葉の準備</h2>
+<h3>意見ダイナミクス</h3><p>人が互いの意見に影響されて、集団の意見がどう変わっていくかを調べる研究分野です。意見を 0 から 1 のような数字で表します。</p>
+<h3>本音 <i>s</i> と建前 <i>x</i></h3><p>本音は心の中の意見、建前は口に出す意見です。この論文では、<b>本音は決して変わりません。</b>人が選べるのは建前だけです。</p>
+<h3>場の空気 <span class="ov">x</span>（エックス・バー）</h3><p>まわりの人が口に出した意見の平均です。まわりの本音は見えないので、発言だけが手がかりになります。</p>
+<h3>道徳強度 θ（シータ）</h3><p>浮くことをどれだけ重く感じるかです。θ = 0 なら、まったく気にしません。</p>
+<div class="box"><p><b>間違えやすいところ：「道徳」といっても、善悪の話ではない</b></p><p>この論文の「道徳強度」は、<b>まわりに合わせるべきだという規範への敏感さ</b>を表す専門用語です。高いほど立派な人という意味ではありません。θ = 0 の人は、他人に無関心な人かもしれませんし、ガリレオのように信念を曲げない人かもしれません。どちらが正しいかを、このモデルは言いません。</p></div>
+
+<h2 id="s3">3. 恥を式にする</h2>
+<p>土台になるのは<b>二重効用</b>という考え方です。人は「自分の得」だけでなく、「もっと立派な選択肢があったのに選ばなかった恥」も感じる、と考えます。</p>
+<p>その人にとっての望ましさを1つの数で表したものを<b>効用</b>といいます。人は、効用がいちばん大きくなるものを選ぶと考えます。選択肢 <i>x</i> を選んだときの効用は、次の式で決まります。</p>
+<div class="eq mj"><math display="block"><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><mi>θ</mi><mo stretchy="false">[</mo><munder><mo lspace="0" rspace="0.17em" movablelimits="false">max</mo><mrow><mi>y</mi></mrow></munder><mi>φ</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>−</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow></math></div>
+<p>言葉で言えば、<b>効用 = 自分の得 − θ × 恥</b>です。記号を1つずつ見ます。</p>
+<div class="scroll"><table class="sym"><thead><tr><th>記号</th><th>読み方と意味</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>効用。<i>x</i> を選ぶことの、その人にとっての望ましさ</td></tr>
+<tr><td><math><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>自分の得。<i>x</i> を選んで自分が受け取るもの</td></tr>
+<tr><td><math><mrow><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>「ファイ」と読みます。<i>x</i> の立派さです</td></tr>
+<tr><td><math><mrow><munder><mo lspace="0" rspace="0.17em" movablelimits="false">max</mo><mrow><mi>y</mi></mrow></munder><mi>φ</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></math></td><td>選べるもの <i>y</i> を全部見比べて、いちばん立派なものの立派さ</td></tr>
+<tr><td><math><mrow><munder><mo lspace="0" rspace="0.17em" movablelimits="false">max</mo><mrow><mi>y</mi></mrow></munder><mi>φ</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>−</mo><mi>φ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td><b>恥</b>。もっと立派な選択肢があったのに選ばなかった、その差</td></tr>
+<tr><td><math><mrow><mi>θ</mi></mrow></math></td><td>道徳強度。恥をどれだけ重く感じるか</td></tr></tbody></table></div><p class="src" style="margin-top:10px">発表スライドの式です。恥の部分は D. Dillenberger と P. Sadowski のモデル（論文の式2）で、θ はそれに付けた重みです。</p>
+<p>発表スライドの例で計算してみましょう。もらったものを、ひとり占めするか、半分を分けるかを選びます。いちばん立派なのは「半分を分ける」の 3 なので、これがお手本の値になります。</p>
+<div class="scroll"><table><thead><tr><th>選択肢 <i>x</i></th><th class="r">自分の得 <i>u</i></th><th class="r">立派さ <math><mrow><mi>φ</mi></mrow></math></th><th class="r">恥</th><th class="r">θ = 1 の効用</th><th class="r">θ = 2 の効用</th></tr></thead><tbody>
+<tr><td>ひとり占め</td><td class="r">10</td><td class="r">0</td><td class="r">3 − 0 = 3</td><td class="r"><b>10 − 3 = 7</b></td><td class="r">10 − 2 × 3 = 4</td></tr><tr><td>半分を分ける</td><td class="r">6</td><td class="r">3</td><td class="r">3 − 3 = 0</td><td class="r">6</td><td class="r"><b>6</b></td></tr></tbody></table></div>
+<p style="margin-top:1.1em">同じ状況でも、θ = 1 の人はひとり占めし、θ = 2 の人は分けます。恥の感じやすさが行動を変えるのです。</p>
+<h3>これを会議の発言に使う</h3>
+<p>この考え方は、これまで1人の選択や2人のゲームに使われてきました。論文はこれを、大勢の意見のやりとりに持ち込みます。選ぶものが「何を言うか」に変わるだけで、式の形は同じです。</p>
+<div class="eq mj lg"><math display="block"><mrow><msub><mi>U</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>;</mo><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>s</mi><mrow><mi>i</mi></mrow></msub><msup><mo stretchy="false">)</mo><mrow><mn>2</mn></mrow></msup><mo>−</mo><msub><mi>θ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">[</mo><munder><mo lspace="0" rspace="0.17em" movablelimits="false">max</mo><mrow><mi>y</mi><mo>∈</mo><mi>ℝ</mi></mrow></munder><msub><mi>φ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>y</mi><mo>;</mo><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>φ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>;</mo><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow></math><span class=no>論文の式(4)</span></div>
+<p>これが、論文が提案する<b>二重効用意見ゲーム</b>の効用です。前半が自分の得、後半が θ × 恥です。</p>
+<div class="scroll"><table class="sym"><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+<tr><td><math><mrow><mi>i</mi></mrow></math></td><td>人の番号</td></tr>
+<tr><td><math><mrow><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub></mrow></math>、<math><mrow><msub><mi>s</mi><mrow><mi>i</mi></mrow></msub></mrow></math></td><td><i>i</i> さんの発言（建前）と本音</td></tr>
+<tr><td><math><mrow><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub></mrow></math></td><td><i>i</i> さん以外の全員の発言</td></tr>
+<tr><td><math><mrow><mo form="prefix">−</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>s</mi><mrow><mi>i</mi></mrow></msub><msup><mo stretchy="false">)</mo><mrow><mn>2</mn></mrow></msup></mrow></math></td><td>自分の得。本音どおりに言えば 0 で、本音から離れるほど下がる</td></tr>
+<tr><td><math><mrow><msub><mi>φ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>y</mi><mo>;</mo><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></td><td>もし <i>y</i> と言ったら、どれだけ場になじむか。会議での「立派さ」にあたる</td></tr>
+<tr><td><math><mrow><munder><mo lspace="0" rspace="0.17em" movablelimits="false">max</mo><mrow><mi>y</mi><mo>∈</mo><mi>ℝ</mi></mrow></munder><msub><mi>φ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>y</mi><mo>;</mo><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math></td><td>口にできるあらゆる発言の中で、いちばん場になじむものの値</td></tr>
+<tr><td><math><mrow><msub><mi>θ</mi><mrow><mi>i</mi></mrow></msub></mrow></math></td><td><i>i</i> さんの道徳強度。0 以上の数</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">「場になじむ度合い」<math><mrow><mi>φ</mi></mrow></math> は、まわりの発言との近さで測ります。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>φ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>y</mi><mo>;</mo><msub><mi>x</mi><mrow><mo form="prefix">−</mo><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mi>x</mi><mrow><mi>j</mi></mrow></msub><msup><mo stretchy="false">)</mo><mrow><mn>2</mn></mrow></msup></mrow></math><span class=no>論文の式(3)</span></div>
+<p><math><mrow><msub><mi>a</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></math> は <i>i</i> さんと <i>j</i> さんのつながりの強さです。∑ は、自分以外の全員について足し合わせるという意味です。まわりの発言から離れるほど、マイナスが大きくなって値が下がります。</p>
+<div class="box"><p><b>恥を計算すると、もっと簡単な形になる</b></p><p>いちばん場になじむ発言は、まわりの発言の平均、つまり場の空気 <math><mrow><msub><mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover><mrow><mi>i</mi></mrow></msub></mrow></math> です。このことを使うと、恥は「場の空気からのずれの2乗」に <math><mrow><msub><mi>d</mi><mrow><mi>i</mi></mrow></msub></mrow></math> をかけたものになります（論文の補題1）。<math><mrow><msub><mi>d</mi><mrow><mi>i</mi></mrow></msub></mrow></math> は、まわりの人とのつながりの強さの合計です。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>U</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix">−</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>s</mi><mrow><mi>i</mi></mrow></msub><msup><mo stretchy="false">)</mo><mrow><mn>2</mn></mrow></msup><mo>−</mo><msub><mi>θ</mi><mrow><mi>i</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>−</mo><msub><mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover><mrow><mi>i</mi></mrow></msub><msup><mo stretchy="false">)</mo><mrow><mn>2</mn></mrow></msup></mrow></math></div>
+<p>発言する人は、2つのつらさの間で迷っていることがわかります。</p>
+<ul><li><b>本音と違うことを言うつらさ</b>：本音から離れるほど大きい。</li><li><b>場から浮く恥</b>：場の空気から離れるほど大きい。θ をかけて数える。</li></ul>
+<p>どちらも、離れた距離の2乗で測っています。2乗なので、少しのずれは気にならず、大きなずれは急につらくなります。</p></div>
+
+<h2 id="s4">4. 発言はどこに落ち着くか</h2>
+<p>1人の発言は、本音と場の空気という<b>2本のバネに引かれる点</b>と同じです。つり合う場所は、2つの間になります。効用がいちばん大きくなる発言を計算すると、次の式になります。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo></mrow><mfrac><mrow><msub><mi>s</mi><mrow><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>θ</mi><mrow><mi>i</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi></mrow></msub><msub><mover accent="true"><mi>x</mi><mo stretchy="false">¯</mo></mover><mrow><mi>i</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>+</mo><msub><mi>θ</mi><mrow><mi>i</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi></mrow></msub></mrow></mfrac><mrow></mrow></math><span class=no>論文の式(5)</span></div>
+<p>つながりの強さの合計 <i>d</i> が 1 なら、<b>発言 =（本音 + θ × 場の空気）÷（1 + θ）</b>です。この先の例では、<i>d</i> = 1 とします。</p>
+<p>本音が 0.1、場の空気が 0.8、θ = 2 なら、(0.1 + 2 × 0.8) ÷ 3 ≈ <b>0.57</b> です。バネの強さが 1 対 2 なので、場の空気のほうに寄ります。効用の式に入れて、本当にここが最大なのかを確かめてみましょう。</p>
+<div class="scroll"><table class="sym"><thead><tr><th>発言</th><th>効用 = −(発言 − 0.1)² − 2 × (発言 − 0.8)²</th><th class="r">値</th></tr></thead><tbody>
+<tr><td>本音のまま 0.1</td><td>0 − 2 × 0.49</td><td class="r">−0.98</td></tr>
+<tr><td><b>間の 0.57</b></td><td>約 −0.22 − 0.11</td><td class="r"><b>−0.33</b>（最大）</td></tr>
+<tr><td>場の空気どおり 0.8</td><td>−0.49 − 0</td><td class="r">−0.49</td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の式に数字を入れて、この記事で計算したものです。効用はマイナスの数なので、0 に近いほど大きい値です。</p>
+<h3>全員が同時に合わせようとすると</h3>
+<p>自分が発言を変えると、ほかの人にとっての場の空気も変わります。そこで、全員が何度も発言を直していくとどうなるかを見ます。三人委員会で θ = 2 のときの計算です。</p>
+<div class="scroll"><table><thead><tr><th>委員</th><th class="r">本音</th><th class="r">1回目</th><th class="r">2回目</th><th class="r">3回目</th><th class="r">4回目</th><th class="r">落ち着く先</th></tr></thead><tbody>
+<tr><td><span class="key i">反対</span></td><td class="r">0</td><td class="r">0.500</td><td class="r">0.333</td><td class="r">0.389</td><td class="r">0.370</td><td class="r"><b>0.375</b></td></tr><tr><td><span class="key n">未定</span></td><td class="r">0.5</td><td class="r">0.500</td><td class="r">0.500</td><td class="r">0.500</td><td class="r">0.500</td><td class="r"><b>0.500</b></td></tr><tr><td><span class="key e">賛成</span></td><td class="r">1</td><td class="r">0.500</td><td class="r">0.667</td><td class="r">0.611</td><td class="r">0.630</td><td class="r"><b>0.625</b></td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">最初は全員が本音を言うとして、論文の更新式で計算しました。場の空気は、自分以外の2人の平均です。</p>
+<p>行きすぎたり戻ったりしながら、最後は動かなくなります。このように、<b>誰も自分だけ発言を変える理由がない状態</b>を<b>ナッシュ均衡</b>といいます。論文は、この落ち着く先がただ1つで、必ずそこに着くことを証明しました。</p>
+<p>本音の差は 1 だったのに、発言の差は 0.25 です。議事録には「おおむね一致」と書かれそうですが、<b>3人の本音は最初から1ミリも動いていません。</b></p>
+
+<h2 id="s5">5. 発見1：頑固な人とは、浮くのを気にしない人</h2>
+<p>意見ダイナミクスには、1990年に発表された <b>Friedkin–Johnsen モデル</b>という有名な式があります。人の発言を「自分のもとの意見」と「まわりの意見」の混ぜ合わせで表し、もとの意見の割合を<b>頑固さ</b>と呼びます。ただ、頑固さがどこから来るのかは説明されず、そういうものとして置かれていました。</p>
+<p>前の節の式を書き直すと、このモデルと<b>まったく同じ式</b>になります。そこから、頑固さの正体が読み取れます。</p>
+<figure><p class="ft">発言に占める、本音と場の空気の割合</p><p style="font-size:14.5px;margin:0 0 10px"><span class="key i">本音（頑固さ）</span>　<span class="key e">場の空気</span></p><div id="mix"></div><figcaption>つながりの強さを 1 とした場合。頑固さは 1 ÷ (1 + θ) です。発表スライドより。</figcaption></figure>
+<p>このモデルでは、<b>頑固な人とは、浮くことをあまり気にしない人</b>です。気にしない理由は、無関心でも、強い信念でもかまいません。</p>
+<p>逆に使うこともできます。実際の発言データから頑固さを測れば、その人の θ を推定できます。</p>
+
+<h2 id="s6">6. 発見2：恥が強いほど、発言はそろう</h2>
+<p>全員が同じ θ を持ち、つながりが途切れていない集団なら、θ を上げて発言の対立が増えることは決してありません。θ を限りなく大きくすると、全員の発言は<b>本音の平均</b>に集まります。</p>
+<p>では、どれだけの θ があれば十分でしょうか。全員が互いにつながっている場合は、公式があります。</p>
+<p class="eq">θ ≥ <span class="fr"><span><i>n</i> − 1</span><span><i>n</i></span></span> × <span class="fr"><span>本音の差 − 許せる差</span><span>許せる差</span></span></p>
+<p><i>n</i> は人数です。三人委員会で本音の差が 1、発言の差を 0.25 まで許すなら、⅔ × (1 − 0.25) ÷ 0.25 = <b>2</b> です。ちょうど、冒頭の図で θ = 2 にしたときの結果と合います。</p>
+<h3>50人の社会で試す</h3>
+<p>論文は、2つのグループに分かれた50人の社会でも計算しています。同じグループの人どうしは5割、違うグループとは1割の確率でつながります。本音は、片方が 0〜0.45、もう片方が 0.55〜1 です。</p>
+<figure><p class="ft">いちばん離れた2人の、発言の差</p><div class="bars wide" id="b1"></div><figcaption>0 なら完全な合意。論文の図1(a)と、発表スライドより。</figcaption></figure>
+<p>恥が強くなると、発言の差はほぼ消えます。ところが、恥を感じない人が1割いるだけで、差は 0.83 も残ります。これが第8節の話につながります。</p>
+
+<h2 id="s7">7. 発見3：恥は「ほどほど」が最良</h2>
+<p>恥が強いほど発言がそろうなら、強ければ強いほどよいのでしょうか。論文は、社会全体の損を次のように数えます。</p>
+<p class="eq">社会の損 = 本音を曲げた損 + 発言が対立する損</p>
+<p>対立の損は、対立している<b>両方の人</b>が受けるので、2人分数えます。本音が 0 と 1 で正反対の2人の場合を計算しましょう。</p>
+<div class="scroll"><table><thead><tr><th>θ</th><th class="r">2人の発言</th><th class="r">本音を曲げた損</th><th class="r">対立の損</th><th class="r">合計</th></tr></thead><tbody>
+<tr><td>0</td><td class="r">0 と 1</td><td class="r">0</td><td class="r">2</td><td class="r">2</td></tr><tr><td>1</td><td class="r">0.33 と 0.67</td><td class="r">0.22</td><td class="r">0.22</td><td class="r">0.44</td></tr><tr><td><b>2</b></td><td class="r">0.4 と 0.6</td><td class="r">0.32</td><td class="r">0.08</td><td class="r"><b>0.40（最小）</b></td></tr><tr><td>とても大きい</td><td class="r">0.5 と 0.5</td><td class="r">0.5</td><td class="r">0</td><td class="r">0.5</td></tr></tbody></table></div>
+<figure><p class="ft">社会の損は θ = 2 で最も小さい</p><div class="plot" id="c1"></div><figcaption>最良の場合を 1 としたときの、損の倍率。本音が正反対の2人の例で、論文の式 5(θ² + 1) ÷ (1 + 2θ)² から描きました。θ = 0 では5倍になるため、θ = 0.5 から表示しています。</figcaption></figure>
+<h3>なぜ、ちょうど 2 なのか</h3>
+<p>自分が場の空気から離れると、困るのは自分だけではありません。対立している相手も、同じだけ困ります。</p>
+<p>θ = 1 の人は、対立の損を自分の1人分だけ数えています。θ = 2 の人は、<b>相手の分も合わせて2人分</b>数えます。だから、各自が自分の気持ちに従って発言するだけで、社会全体にとって最良の結果になります。経済学には、他人にかける迷惑の分だけ税をかける<b>ピグー税</b>という考え方があります。恥がその役目を果たしている、と見ることができます。</p>
+<p>この結果は2人の例だけでなく、全員の θ が同じなら、つながり方によらず成り立ちます。50人の社会での損は、最良と比べて θ = 0 で 14 倍、θ = 1 で 1.068 倍、θ = 8 で 1.055 倍でした。</p>
+<div class="box"><p><b>「最良」の意味に注意</b></p><p>ここで数えている損には、<b>恥のつらさそのものは入っていません。</b>本音を曲げた損と、対立の損だけです。論文によれば、2人の例で恥のつらさも損に入れると、θ を上げるほど損は減り続け、「ほどほどが最良」という結果は消えます。</p><p>何を損として数えるかは、計算ではなく価値判断の問題です。論文は、押し殺した本音を、たとえ誰もつらく感じなくなっても損と数える立場をとっています。</p></div>
+
+<h2 id="s8">8. 発見4：恥を感じない人が、行き先を決める</h2>
+<p>今度は、三人委員会の<b>賛成の委員だけが恥を感じない</b>とします。ほかの2人の θ を上げてみてください。</p>
+<figure><p class="ft">ほかの2人が恥を感じるほど、全体が賛成の委員に近づく</p><div class="fun" id="f2"></div><label for="th2">ほかの2人の θ = <b id="th2v"></b></label><input type="range" id="th2" min="0" max="10" step="0.1" value="2"><p id="th2t" aria-live="polite" style="margin:8px 0 0"></p>
+<figcaption>オレンジの委員は θ = 0 なので、常に本音の 1 を言います。</figcaption></figure>
+<p>θ = 2 のとき、3人の発言の平均は 0.5 から <b>0.75</b> に動きます。すでに賛成の委員へ半分近づいています。θ をさらに上げると、1 に限りなく近づきます。</p>
+<p>仕組みは単純です。恥を感じる人は譲ります。感じない人は譲りません。だから、歩み寄りは一方通行になります。<b>影響力を決めているのは、人数でも正しさでもなく、動かないこと</b>です。論文の式でも、全体の平均への影響力は、θ が大きい人ほど小さくなります。</p>
+<h3>10人が100人を動かす</h3>
+<p>100人の社会で、10人だけが恥を感じないとします。この10人の本音は 0.9 前後、残り90人の本音は 0 から 1 に散らばっています。</p>
+<figure><p class="ft">100人の発言の平均</p><div class="bars wide" id="b2"></div><figcaption>全員の本音の平均は 0.488、恥を感じない10人の本音の平均は 0.909。論文の図2(b)より。</figcaption></figure>
+<p>90人の恥が強くなると、全体の発言は10人の意見にほぼ重なります。論文はこれを、誰でも参加できるAIの集団への<b>攻撃のしかた</b>として警告しています。恥を感じないエージェントを少し送り込めば、結論を好きな方向へ動かせるからです。</p>
+<p>ただし、悪い話とは限りません。正しい意見を持つ少数派が、一貫した態度で多数派を動かす仕組みと読むこともできます。</p>
+<p>また、恥を感じない人が2人いて意見が離れていれば、ほかの人の θ がいくつでも、その差より近い合意はできません。</p>
+
+<h2 id="s9">9. 発見5：誰の目を気にするか</h2>
+<p>ここまでは、つながっている人全員の目を気にすると考えてきました。でも現実には、「仲間の前では恥ずかしいが、よその人にどう思われても平気」ということがあります。第6節の50人の社会で、気にする相手だけを変えて比べます。</p>
+<figure><p class="ft">短い棒は「まとまった」、長い棒は「割れたまま」（θ = 8）</p><div class="bars" id="b3"></div><figcaption>グループ間の差は、2つのグループの発言の平均の差。グループ内の差は、同じグループでいちばん離れた2人の差。論文の図2(a)より。</figcaption></figure>
+<p>身内の目だけを気にすると、グループの中はほぼ完全に一致します。一方、グループの間の差は 0.588 で、<b>もとの本音の差と同じ</b>です。θ をいくら上げても縮まりません。</p>
+<p>この2つの社会では、<b>誰と誰が話すかはまったく同じ</b>です。違うのは、誰の目を気にするかだけです。論文は、対立する陣営のあいだに会話の場を増やすだけでは溝は埋まらない場合がある、と述べています。足りないのは会話の機会ではなく、互いの目を気にする理由だからです。</p>
+<p>逆に、よそのグループの目を少しでも気にするようになれば、恥を十分に強くしたとき、全体が1つにまとまります。</p>
+
+<h2 id="s10">10. 似た意見しか聞かない社会</h2>
+<p>SNSのように、自分と近い意見しか耳に入らない社会ではどうでしょう。論文は、意見の差が ε（イプシロン）以内の人の話だけを聞く、というモデルでも試しました。ここでの恥は、全体の平均的な意見から離れることに対して感じます。</p>
+<figure><p class="ft">最後に残る陣営の数（20回の平均）</p><div class="scroll"><table><thead><tr><th>聞く範囲</th><th class="r">恥を感じる人 0%</th><th class="r">10%</th><th class="r">50%</th><th class="r">80%</th><th class="r">100%</th></tr></thead><tbody>
+<tr><td>狭い（ε = 0.05）</td><td class="r">7.75</td><td class="r">6.50</td><td class="r">6.40</td><td class="r">5.95</td><td class="r">1.00</td></tr><tr><td>中くらい（ε = 0.10）</td><td class="r">3.95</td><td class="r">3.10</td><td class="r">2.35</td><td class="r">2.00</td><td class="r">1.00</td></tr><tr><td>広い（ε = 0.20）</td><td class="r">1.95</td><td class="r"><b>1.00</b></td><td class="r">1.00</td><td class="r">1.00</td><td class="r">1.00</td></tr></tbody></table></div><figcaption>100人、恥を感じる人の θ は 0.3。論文の図2(c)のシミュレーションの値です。</figcaption></figure>
+<p>恥を感じる人が増えると、陣営の数はおおむね減ります。途中で少し増える所もあるので、必ず減り続けるわけではありません。</p>
+<p>目を引くのは、聞く範囲による違いです。広く聞く社会なら、恥を感じる人が1割いるだけで1つにまとまります。狭い範囲しか聞かない社会では、8割いても約6つの陣営が残ります。<b>恥と、人の話を広く聞く姿勢は、両方そろって効く</b>のです。</p>
+
+<h2 id="s11">11. 使い道と、信じてよい範囲</h2>
+<h3>論文が挙げる3つの教訓</h3>
+<ul><li><b>AIエージェントに、ほどほどの恥を組み込む。</b>目的を設計できるエージェントなら、θ = 2 の恥を入れることで、中央の管理者がいなくても、第7節のものさしで最良の発言になります。LLM（ChatGPT のようなAI）で本当にうまくいくかは、まだ<b>仮説</b>です。</li><li><b>乗っ取りに強い「場の空気」を作る。</b>平均の代わりに中央値を使うなど、極端な少数に引きずられにくい基準が候補になります。</li><li><b>全体の意見を見せる。</b>話し合いを支援するシステムで全体の平均的な意見を公表すると、身近な人への恥が、全体の合意に向かう力に変わります。</li></ul>
+<h3>気をつけること</h3>
+<ul><li><b>合意したことと、正しいことは別です。</b>ここでの恥は「まわりと違う恥」です。まわりが間違っていれば、正しい意見を言うことを恥じてしまいます。</li><li><b>本音が変わらない前提です。</b>説得されて考えを改めることは扱っていません。人がどう話すかのモデルであって、どう信じるようになるかのモデルではありません。</li><li><b>θ = 2 という数字は、つらさの測り方しだいです。</b>距離の2乗で測ったときの値で、別の測り方なら変わりえます。「ほどほどがよい」という性質は残るだろう、と論文は予想しています。</li><li><b>人間で確かめた実験ではありません。</b>数式の証明と、コンピュータの計算による結果です。</li><li><b>数学の土台は、先行研究の範囲内です。</b>論文自身が、貢献は主に「読み方」と、それで開ける新しい問いにあると述べています。</li></ul>
+
+<h2 id="s12">12. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>本音が 0.2、場の空気が 0.8、θ = 1、つながりの強さが 1 のとき、発言はいくつになりますか？</summary><p>(0.2 + 1 × 0.8) ÷ (1 + 1) = <b>0.5</b> です。2本のバネの強さが同じなので、ちょうど真ん中になります。</p></details>
+<details><summary>θ をとても大きくしたら全員の発言が一致しました。説得が成功したといえますか？</summary><p>いいえ。変わったのは建前だけで、本音は最初のままです。みんなが内心では違うと思いながら、口では同じことを言っている状態かもしれません。</p></details>
+<details><summary>恥を感じない人が1人いる会議で、ほかの全員がもっと空気を読むようになると、結論はどうなりますか？</summary><p>恥を感じない人の意見にさらに近づきます。空気を読む人は譲り、感じない人は譲らないからです。</p></details>
+<details><summary>友人が「この論文によれば、人間は θ = 2 くらい恥を感じるのが正しいんだね」と言いました。どこを直しますか？</summary><p>θ = 2 が最良なのは、つらさを距離の2乗で測り、恥のつらさ自体を損に入れない場合の計算結果です。人間はこうあるべきだという主張でも、人間で確かめた結果でもありません。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（京都大学）. Ashamed to Disagree: A Dual-Utility Model of Opinion Dynamics and Consensus Formation among Moral Agents. PRIMA 2026（熊本）. 本文の数値と式は、最終原稿と照合しました。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>N.E. Friedkin, E.C. Johnsen. Social influence and opinions. <i>Journal of Mathematical Sociology</i>, 15(3–4), pp. 193–206, 1990.（頑固さを入れた意見のモデル）<br>D. Bindel, J. Kleinberg, S. Oren. How bad is forming your own opinion? <i>Games and Economic Behavior</i>, 92, pp. 248–265, 2015.（意見形成をゲームとして見る研究）<br>D. Dillenberger, P. Sadowski. Ashamed to be selfish. <i>Theoretical Economics</i>, 7(1), pp. 99–124, 2012.（恥を効用に入れるモデル）</p>
+<p class="src">同じ「得から恥を引く」考え方を、協力の組み方に使ったのが PRICAI 2026 の論文「Moral Utility for Stable Coalitions in Cooperative Games」です（<a href="moral-utility-j.html">やさしい解説</a>）。</p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const plot=(id,o)=>{const el=$(id);el.innerHTML='<svg role="img"></svg><div class="tip" hidden></div>';
+ const svg=el.firstChild,tip=el.lastChild,H=300,L=44,T=14,B=44;svg.setAttribute('aria-label',o.label);let W,R,x,y;
+ const draw=()=>{W=svg.clientWidth;if(!W)return;R=o.right;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  x=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R);y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-B-T);let s='';
+  if(o.band)s+=`<rect x="${x(o.band[0])}" y="${T}" width="${x(o.band[1])-x(o.band[0])}" height="${H-B-T}" fill="var(--pale)"/>`;
+  for(const v of o.yt)s+=`<path d="M${L} ${y(v)}H${W-R}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4.5}" text-anchor="end" font-size="13" style="fill:var(--sub)">${v.toFixed(o.dp)}</text>`;
+  for(const v of o.xt)s+=`<text x="${x(v)}" y="${H-B+20}" text-anchor="middle" font-size="13" style="fill:var(--sub)">${v}</text>`;
+  s+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle" font-size="13.5">${o.xl}</text><path id="${id}h" stroke="var(--sub)" fill="none"/>`;
+  for(const q of o.s){s+=`<path d="M${q.p.map(p=>x(p[0])+' '+y(p[1])).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+   if(o.dots)s+=q.p.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+   if(q.n){const e=q.p[q.p.length-1];s+=`<text x="${x(e[0])+8}" y="${y(e[1])+5}" font-size="14" font-weight="700">${q.n}</text>`}}
+  for(const n of o.notes||[])s+=`<text x="${x(n[0])}" y="${y(n[1])}" text-anchor="${n[3]||'middle'}" font-size="13.5" font-weight="700">${n[2]}</text>`;
+  svg.innerHTML=s};
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+ svg.addEventListener('pointermove',e=>{if(!x)return;const m=e.clientX-svg.getBoundingClientRect().left,P=o.s[0].p;let k=0;P.forEach((p,j)=>{if(Math.abs(x(p[0])-m)<Math.abs(x(P[k][0])-m))k=j});
+  const px=x(P[k][0]);$(id+'h').setAttribute('d',`M${px} ${T}V${H-B}`);tip.hidden=false;tip.innerHTML=o.tip(k);tip.style.top=(H-B-T-tip.offsetHeight)+'px';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+(px>W/2?-tip.offsetWidth-10:10)))+'px'});
+ svg.addEventListener('pointerleave',()=>{tip.hidden=true;$(id+'h')?.removeAttribute('d')})};
+const C3=['var(--ic)','var(--nc)','var(--ec)'];
+// 三人委員会：全員がつながり、a_ij = 1/2
+const eq3=(t,free)=>{const s=[0,.5,1],b=s.map((_,k)=>free&&k===2?0:1.5*t),w=b.map(v=>1/(1+v)),m=s.reduce((a,v,k)=>a+w[k]*v,0)/(w[0]+w[1]+w[2]);return{x:s.map((v,k)=>(v+b[k]*m)/(1+b[k])),m}};
+const funnel=(n,free)=>{const el=$('f'+n),inp=$('th'+n);el.innerHTML='<svg role="img"></svg>';const svg=el.firstChild;
+ const draw=()=>{const W=svg.clientWidth,t=+inp.value,{x,m}=eq3(t,free);if(!W)return;const M=48,X=v=>M+v*(W-2*M),a=74,b=190;svg.setAttribute('viewBox',`0 0 ${W} 240`);
+  svg.setAttribute('aria-label',`本音は0、0.5、1。θが${t}のとき、発言は${x.map(v=>v.toFixed(2)).join('、')}`);
+  let s=`<text x="0" y="16" font-size="14" font-weight="700">心の中（本音）</text><text x="0" y="234" font-size="14" font-weight="700">口に出すこと（建前）</text>`;
+  for(const y of[a,b])s+=`<path d="M${X(0)} ${y}H${X(1)}" stroke="var(--sub)"/>`;
+  ['反対','未定','賛成'].forEach((q,k)=>{const h=k/2;s+=`<path d="M${X(h)} ${a}L${X(x[k])} ${b}" stroke="${C3[k]}" stroke-width="2.4" stroke-dasharray="5 5"/><circle cx="${X(h)}" cy="${a}" r="11" fill="${C3[k]}"/><circle cx="${X(x[k])}" cy="${b}" r="11" fill="${C3[k]}" stroke="var(--bg)" stroke-width="2"/><text x="${X(h)}" y="${a-19}" text-anchor="middle" font-size="13.5">${q} ${h}</text>`;
+   s+=`<text x="${X(x[k])+[-16,0,16][k]}" y="${b+[5,-18,5][k]}" text-anchor="${['end','middle','start'][k]}" font-size="13.5" font-weight="700" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${x[k].toFixed(2)}</text>`});
+  svg.innerHTML=s;$('th'+n+'v').textContent=t.toFixed(1);
+  $('th'+n+'t').innerHTML=free?`3人の発言の平均：<b>${m.toFixed(2)}</b>（全員が本音を言えば 0.50）`:`いちばん離れた2人の差：本音では 1.00、発言では <b>${(x[2]-x[0]).toFixed(2)}</b>`};
+ inp.addEventListener('input',draw);const ro=new ResizeObserver(draw);ro.observe(svg)};
+funnel(1,false);funnel(2,true);
+$('mix').innerHTML=[0,2,8].map(t=>{const p=Math.round(100/(1+t));return`<div class="mix"><span>θ = ${t}</span><div><i class="i" style="width:${p}%">${p}%</i>${p<100?`<i class="e" style="width:${100-p}%">${100-p}%</i>`:''}</div></div>`}).join('');
+const bar=(c,n,v,d=2)=>`<div class="b ${c}"><span>${n}</span><i style="--v:${v*100}"></i><span>${v.toFixed(d)}</span></div>`;
+$('b1').innerHTML='<div class="g">'+[['i','θ = 0',.95],['i','θ = 2',.10],['i','θ = 8',.03],['e','θ = 8、恥なしが1割',.83]].map(r=>bar(...r)).join('')+'</div>';
+$('b2').innerHTML='<div class="g">'+[['i','90人の θ = 0.1',.492],['i','90人の θ = 2',.557],['i','90人の θ = 1000',.905]].map(r=>bar(...r,3)).join('')+'</div>';
+$('b3').innerHTML=[['全員の目を気にする','i',.017,.009],['身内の目だけを気にする','e',.588,.005]].map(([n,c,p,q])=>`<div class="g"><b>${n}</b>${bar(c,'グループ間',p,3)}${bar(c,'グループ内',q,3)}</div>`).join('');
+const Q=Array.from({length:76},(_,k)=>{const t=+(.5+k*.1).toFixed(1);return[t,5*(t*t+1)/(1+2*t)**2]});
+plot('c1',{label:'社会の損の倍率。θが0.5で1.56、θが2で最小の1、θが8で1.12になる',x:[0,8],y:[1,1.6],yt:[1,1.2,1.4,1.6],dp:1,xt:[0,1,2,4,6,8],xl:'恥の感じやすさ θ',right:16,s:[{c:'var(--ic)',p:Q}],
+ notes:[[.85,1.5,'弱すぎる：無用な対立','start'],[2.1,1.085,'θ = 2 で最良','start'],[7.9,1.23,'強すぎる：本音が隠れる','end']],tip:k=>`θ = ${Q[k][0]}<br>損は最良の ${Q[k][1].toFixed(2)} 倍`});
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>

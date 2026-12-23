@@ -23,7 +23,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://takayuki-ito.com/publications.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://takayuki-ito.com/publications-j.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takayuki-ito.com/publications.html"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -31,7 +31,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://takayuki-ito.com/publications.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://takayuki-ito.com/publications-j.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takayuki-ito.com/publications.html"/>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -194,6 +194,8 @@
     <lastmod>2026-11-25</lastmod>
     <priority>0.4</priority>
   </url>
+  <url><loc>https://takayuki-ito.com/ashamed-to-disagree-j.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/moral-utility-j.html</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://takayuki-ito.com/papers/Syuron.html</loc><priority>0.3</priority></url>
   <url><loc>https://takayuki-ito.com/papers/Thesis-Final.html</loc><priority>0.3</priority></url>
   <url><loc>https://takayuki-ito.com/papers/aij-anac2011.html</loc><priority>0.3</priority></url>

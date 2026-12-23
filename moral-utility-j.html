@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>少しの「後ろめたさ」で、協力はどこまで守れるか — 伊藤孝行</title>
+<meta name="description" content="PRICAI 2026 の論文「Moral Utility for Stable Coalitions in Cooperative Games」のやさしい解説。抜け駆けの後ろめたさを効用に入れると協力が安定する仕組みを、3社の計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/moral-utility-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="少しの「後ろめたさ」で、協力はどこまで守れるか">
+<meta property="og:description" content="PRICAI 2026 の論文「Moral Utility for Stable Coalitions in Cooperative Games」のやさしい解説。抜け駆けの後ろめたさを効用に入れると協力が安定する仕組みを、3社の計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/moral-utility-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>少しの「後ろめたさ」で、</span><span>協力はどこまで守れるか</span></h1>
+<p class="lead">全員で協力するのがいちばんよいのに、一部の人だけで組むほうが得なので、協力が壊れてしまう。そんなとき、契約や罰金で縛る代わりに「抜けるのは少し後ろめたい」という気持ちを入れたらどうなるでしょうか。国際会議 PRICAI 2026 で発表されたこの論文は、必要な後ろめたさの強さを計算する公式を作りました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito. Moral Utility for Stable Coalitions in Cooperative Games. PRICAI 2026.<br>あわせて、学会での発表スライドの内容も取り入れています。</p>
+<figure>
+<div class="two">
+<div><h3 class="key e">後ろめたさがないとき</h3><p>2社で組めば 20 ずつ。全員のときの 16 より多いので、抜けてしまう。</p>
+<svg viewBox="0 0 260 190" role="img" aria-label="会社AとBが2社で組んで20ずつ受け取り、Cが取り残されている図"><rect x="12" y="22" width="156" height="104" rx="52" fill="none" stroke="var(--ec)" stroke-width="2.4" stroke-dasharray="6 5"/><g fill="var(--dis)"><circle cx="58" cy="74" r="26"/><circle cx="122" cy="74" r="26"/><circle cx="220" cy="74" r="26"/></g><g font-size="20" font-weight="700" text-anchor="middle"><text x="58" y="81" style="fill:var(--disink)">A</text><text x="122" y="81" style="fill:var(--disink)">B</text><text x="220" y="81" style="fill:var(--disink)">C</text></g><g font-size="15" font-weight="700" text-anchor="middle"><text x="90" y="152">20 ずつ</text><text x="220" y="152">12</text></g><text x="90" y="174" font-size="13" text-anchor="middle">2社で抜ける</text><text x="220" y="174" font-size="13" text-anchor="middle">残される</text></svg></div>
+<div><h3 class="key i">後ろめたさがあるとき</h3><p>抜けても、気持ちの分を引くと 16。抜ける理由がなくなる。</p>
+<svg viewBox="0 0 260 190" role="img" aria-label="会社A、B、Cの3社がまとまり、16ずつ受け取っている図"><rect x="12" y="22" width="236" height="104" rx="52" fill="none" stroke="var(--ic)" stroke-width="2.8"/><g fill="var(--dis)"><circle cx="58" cy="74" r="26"/><circle cx="130" cy="74" r="26"/><circle cx="202" cy="74" r="26"/></g><g font-size="20" font-weight="700" text-anchor="middle"><text x="58" y="81" style="fill:var(--disink)">A</text><text x="130" y="81" style="fill:var(--disink)">B</text><text x="202" y="81" style="fill:var(--disink)">C</text></g><g text-anchor="middle"><text x="130" y="152" font-size="15" font-weight="700">16 ずつ</text><text x="130" y="174" font-size="13">抜けた場合は 20 − 4 = 16</text></g></svg></div>
+</div>
+<figcaption>論文の3社の例。右は、後ろめたさがちょうど足りる強さのときです。数字は1社あたりの取り分です。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>後ろめたさを入れると、<b>抜け駆けの魅力だけが下がり</b>、全員で協力したときの価値は変わりません。</li>
+<li>協力を守るのに必要な後ろめたさの強さは、<b>「不満 ÷ 効き目」</b>という公式で計算できます。</li>
+<li>大事なのは何と比べて恥じるかです。<b>「みんなでできたはずの理想」</b>と比べないと、効果が出ません。</li>
+<li>コンピュータで作った1500個のゲームでも、後ろめたさを強くするほど、安定する割合が増えました。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">割引のある食事会</a></li><li><a href="#s2">まず言葉の準備</a></li><li><a href="#s3">どう分けても壊れる3社</a></li><li><a href="#s4">後ろめたさを式にする</a></li><li><a href="#s5">抜け駆けの魅力だけが下がる</a></li><li><a href="#s6">どれだけの強さが必要か</a></li><li><a href="#s7">公平な分け方は守れるか</a></li><li><a href="#s8">何と比べて恥じるのか</a></li><li><a href="#s9">人によって強さが違うとき</a></li><li><a href="#s10">1500個のゲームで確かめる</a></li><li><a href="#s11">使い道と、信じてよい範囲</a></li><li><a href="#s12">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 割引のある食事会</h2>
+<p>6人で1つのテーブルを囲み、団体割引で食事をするとします。全員でいれば割引が効きます。ところが近くに、3人で行けば1人あたりがもっと安くなる店があるとしたらどうでしょう。空いているのは3人席が1つだけで、行けるのは6人のうち誰か3人です。</p>
+<p>誰か3人が抜けようとしたので、残りの人が「では3人の負担を減らすから残って」と言ったとします。すると、そのぶん負担が増えた別の3人が、「それなら私たちが行く」と言い出すかもしれません。どう割り勘しても、必ず誰かのグループが席を立ちたくなる。そんな状況が実際にありえます。（この食事会は、説明のための例です。）</p>
+<p>データの共有、設備の共同利用、AIどうしの共同作業でも、同じことが起こります。普通の対策は、契約や罰金のように<b>外から縛る</b>ことです。この論文は別の道を考えます。参加者の<b>心の中</b>に、「みんなの理想に届かないのは少し後ろめたい」という気持ちを入れるのです。</p>
+
+<h2 id="s2">2. まず言葉の準備</h2>
+<p>この論文は<b>協力ゲーム理論</b>という分野の研究です。「誰と誰が組むと、いくら稼げるか」から、組み方や分け方を考えます。使う言葉は4つです。</p>
+<h3>提携</h3><p>一緒に組むメンバーの集まりです。全員が入った提携を<b>全体提携</b>と呼び、<i>N</i> と書きます。一部だけの提携は <i>S</i> と書きます。</p>
+<h3>提携の価値 <i>v</i><sub>0</sub>(<i>S</i>)</h3><p>提携 <i>S</i> が、自分たちだけで稼げる額です。稼いだ分は、お金のように自由に分けられるとします。</p>
+<h3>ブロック</h3><p>今もらっている合計より、自分たちだけで稼げる額のほうが多いとき、その提携は今の分け方を「ブロックする」といいます。抜ける理由がある、という意味です。</p>
+<h3>コア</h3><p><b>どの提携にもブロックされない分け方を全部集めたもの</b>です。割り勘の話なら「誰も席を立ちたくならない割り勘」の集まりです。1つもなければ「コアが空」といい、安定した分け方は存在しません。</p>
+<div class="box"><p><b>式で書くと</b>（苦手なら飛ばしても先へ進めます）</p><p>分け方を <i>p</i>、提携 <i>S</i> のメンバーがもらう合計を <i>p</i>(<i>S</i>) と書くと、コアの条件は2つです。</p>
+<p class="eq"><i>p</i>(<i>N</i>) = <i>v</i><sub>0</sub>(<i>N</i>)　　<i>p</i>(<i>S</i>) ≥ <i>v</i><sub>0</sub>(<i>S</i>)　（すべての <i>S</i>）</p>
+<p>左は「稼ぎをちょうど全部分ける」、右は「どの提携も、抜けて稼げる額以上をもらっている」という意味です。</p></div>
+
+<h2 id="s3">3. どう分けても壊れる3社</h2>
+<p>論文の例を見ましょう。市役所 A、電力会社 B、IT企業 C の3者が、都市のデータを共有する仕組みを作ろうとしています。以下ではまとめて「3社」と呼びます。</p>
+<div class="scroll"><table><thead><tr><th>組み方</th><th class="r">合計の価値</th><th class="r">1社あたり</th></tr></thead><tbody>
+<tr><td>3社全員</td><td class="r"><b>48</b></td><td class="r">16</td></tr><tr><td>どれか2社</td><td class="r">40</td><td class="r"><b>20</b></td></tr><tr><td>1社だけ</td><td class="r">12</td><td class="r">12</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">合計がいちばん大きいのは3社全員の 48 です。ところが1社あたりで見ると、2社で組んだほうが多くもらえます。</p>
+<h3>安定した分け方がないことの証明</h3>
+<p>分け方を工夫すれば何とかなるでしょうか。実は、足し算だけで「無理」とわかります。</p>
+<ol><li>A と B が抜けないためには、2社の取り分の合計が 40 以上必要です。</li><li>A と C、B と C についても同じです。</li><li>3つの条件を全部足すと、必要な額は 120 以上です。このとき、どの会社の取り分も2回ずつ数えています。</li><li>つまり「全員の取り分の2倍」が 120 以上、全員では <b>60 以上</b>必要です。</li><li>でも、分けられるのは <b>48</b> しかありません。</li></ol>
+<p>したがって、どう分けても必ずどこかの2社が抜けたくなります。<b>コアは空</b>です。分け方の工夫では解決しないので、ゲームのほうを変える必要があります。</p>
+
+<h2 id="s4">4. 後ろめたさを式にする</h2>
+<p>論文は、3つの道具を使って「後ろめたさ」を数字にします。最後に、論文の式をそのまま読めるようになることが目標です。</p>
+<h3>道具1：理想らしさの点数</h3>
+<p>成果がどれくらい理想的かを、<b>かけ算</b>で採点します。各メンバーの成果に 1 を足して、全部かけます。これは<b>ナッシュ積</b>と呼ばれるものの一種です。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>ϕ</mi><mrow><mi>S</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo movablelimits="false">∏</mo><mrow><mi>i</mi><mo>∈</mo><mi>S</mi></mrow></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>+</mo><mi>ϵ</mi><msup><mo stretchy="false">)</mo><mrow><mi>α</mi></mrow></msup></mrow></math><span class=no>論文の式(3)</span></div>
+<p><math><mrow><mi>ϕ</mi></mrow></math> は「ファイ」と読みます。<math><mrow><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub></mrow></math> はメンバー <i>i</i> の成果、∏ は提携 <i>S</i> のメンバー全員分をかけ算するという意味です。<math><mrow><mi>ϵ</mi></mrow></math>（イプシロン）は、誰かの成果が 0 でも点数が 0 にならないように足す小さな数で、<math><mrow><mi>α</mi></mrow></math>（アルファ）は効き方の強さです。論文の例では、どちらも 1 です。</p>
+<p>たとえば 10 を2人で分けるとき、(5, 5) なら 6 × 6 = <b>36点</b>、(9, 1) なら 10 × 2 = <b>20点</b>です。合計は同じ 10 でも、偏ると点が下がります。誰か1人でも成果が小さいと全体の点が下がるので、バランスのよさを測れます。</p>
+<h3>道具2：お手本</h3>
+<p>どの提携も、「<b>全員で協力したときに取れる最高点</b>」と比べます。2社だけの提携も、3社全員のときの点数と比べられます。論文はこれを aspirational reference（高い理想を基準にすること）と呼びます。</p>
+<div class="eq mj"><math display="block"><mrow><msubsup><mi>ϕ</mi><mrow><mi>N</mi></mrow><mrow><mo>*</mo></mrow></msubsup><mo>=</mo><munder><mo lspace="0" rspace="0.17em" movablelimits="false">max</mo><mrow><mi>x</mi><mo>∈</mo><mi>F</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></mrow></munder><msub><mi>ϕ</mi><mrow><mi>N</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math><span class=no>論文の式(4)</span></div>
+<p><i>N</i> は全員、<math><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo></mrow></math> は全員で協力したときに実現できる成果の集まりです。その中でいちばん高い点数がお手本になります。</p>
+<h3>道具3：感じやすさ λ（ラムダ）</h3>
+<p>お手本に届かないことを、どれだけ重く感じるかです。λ = 0 なら後ろめたさを感じない、損得だけで動く人です。論文では「モラル重み」と呼び、メンバー <i>i</i> の値を <math><mrow><msub><mi>λ</mi><mrow><mi>i</mi></mrow></msub></mrow></math>（0 以上）と書きます。</p>
+<h3>3つを組み合わせると、モラル効用になる</h3>
+<p>その人にとっての望ましさを1つの数で表したものを<b>効用</b>といいます。3つの道具を自分の得と組み合わせたものが、論文の題名にある<b>モラル効用</b>です。</p>
+<div class="eq mj"><math display="block"><mrow><msubsup><mi>U</mi><mrow><mi>i</mi></mrow><mrow><mi>λ</mi></mrow></msubsup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false" lspace="0.22em" rspace="0.22em">|</mo><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>u</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>λ</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><msubsup><mi>ϕ</mi><mrow><mi>N</mi></mrow><mrow><mo>*</mo></mrow></msubsup><mo>−</mo><msub><mi>ϕ</mi><mrow><mi>S</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow></math><span class=no>論文の式(6)</span></div>
+<p>言葉で言えば、<b>モラル効用 = 自分の得 − λ ×（お手本の点数 − 自分たちの点数）</b>です。左辺は「メンバー <i>i</i> が、提携 <i>S</i> で成果 <i>x</i> を得たときのモラル効用」と読みます。次の節で使う3社の例に当てはめると、こうなります。</p>
+<div class="scroll"><table class="sym"><thead><tr><th>記号</th><th>意味</th><th class="r">2社で抜けた会社</th><th class="r">3社で協力する会社</th></tr></thead><tbody>
+<tr><td><math><mrow><msub><mi>u</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>自分の得。例では成果の2倍</td><td class="r">2 × 10 = 20</td><td class="r">2 × 8 = 16</td></tr>
+<tr><td><math><mrow><msubsup><mi>ϕ</mi><mrow><mi>N</mi></mrow><mrow><mo>*</mo></mrow></msubsup></mrow></math></td><td>お手本の点数</td><td class="r">729</td><td class="r">729</td></tr>
+<tr><td><math><mrow><msub><mi>ϕ</mi><mrow><mi>S</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>自分たちの点数</td><td class="r">11 × 11 = 121</td><td class="r">9 × 9 × 9 = 729</td></tr>
+<tr><td><math><mrow><msubsup><mi>ϕ</mi><mrow><mi>N</mi></mrow><mrow><mo>*</mo></mrow></msubsup><mo>−</mo><msub><mi>ϕ</mi><mrow><mi>S</mi></mrow></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>お手本との差</td><td class="r">608</td><td class="r">0</td></tr>
+<tr><td><math><mrow><msubsup><mi>U</mi><mrow><mi>i</mi></mrow><mrow><mi>λ</mi></mrow></msubsup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false" lspace="0.22em" rspace="0.22em">|</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></math></td><td><b>モラル効用</b></td><td class="r"><b>20 − 608λ</b></td><td class="r"><b>16</b></td></tr></tbody></table></div><p style="margin-top:1.1em">抜けた会社だけが、608λ の後ろめたさを感じます。3社で協力していれば、お手本との差がないので何も引かれません。λ = 0 なら、ふつうの損得だけの効用に戻ります。</p>
+<p>クラスの出し物で考えてみましょう。数人だけで楽な企画に抜ければ、その人たちは楽ができます。でも「全員でやればすごいものができたのに」という思いが残ります。その気持ちを、得から差し引くのです。</p>
+
+<h2 id="s5">5. 抜け駆けの魅力だけが下がる</h2>
+<p>3社の例で計算します。成果は、3社全員なら 8 ずつ、2社なら 10 ずつ、1社だけなら 6 です。お金の価値は成果の2倍とします。提携の新しい価値は、<b>メンバーのモラル効用の合計を、実現できる成果の中で最大にした値</b>です。</p>
+<div class="scroll"><table><thead><tr><th></th><th class="r">3社全員</th><th class="r">2社</th><th class="r">1社</th></tr></thead><tbody>
+<tr><td>もとの価値</td><td class="r">48</td><td class="r">40</td><td class="r">12</td></tr>
+<tr><td>理想らしさの点数</td><td class="r">9 × 9 × 9 = 729</td><td class="r">11 × 11 = 121</td><td class="r">7</td></tr>
+<tr><td>お手本との差</td><td class="r"><b>0</b></td><td class="r">608</td><td class="r">722</td></tr>
+<tr><td>下がる価値（人数 × λ × 差）</td><td class="r"><b>0</b></td><td class="r">1216λ</td><td class="r">722λ</td></tr>
+<tr><td>λ = 0.008 のときの新しい価値</td><td class="r"><b>48</b></td><td class="r"><b>30.272</b></td><td class="r"><b>6.224</b></td></tr></tbody></table></div>
+<p style="margin-top:1.1em">3社全員なら、お手本そのものなので差は 0 です。価値は 48 のまま変わりません。2社で抜けた場合だけ、価値が 40 から約 30 に下がります。</p>
+<p>ここで均等に 16 ずつ分けてみます。どの2社も合計 32 をもらい、抜けたときの 30.272 を上回ります。1社だけで抜けても 6.224 です。<b>誰も抜けたくなりません。</b>空だったコアに、安定した分け方が入りました。このように計算し直した価値でのコアを<b>モラル・コア</b>と呼びます。</p>
+<figure><p class="ft">λ を動かして、2社で抜けたときの気持ちを確かめる</p>
+<label for="lam">感じやすさ λ = <b id="lamv"></b></label><input type="range" id="lam" min="0" max="0.012" step="0.0002" value="0.004">
+<div class="bars wide" id="m1"></div><p id="lamt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>1社あたりのモラル効用。2社で組むと 20 もらえますが、後ろめたさ 608λ が引かれます。</figcaption></figure>
+<div class="box"><p><b>論文の命題1</b></p><div class="eq mj"><math display="block"><mrow><msub><mi>v</mi><mrow><mi>λ</mi></mrow></msub><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi mathvariant="normal">Λ</mi><mrow><mi>S</mi></mrow></msub><mo stretchy="false">(</mo><msubsup><mi>ϕ</mi><mrow><mi>N</mi></mrow><mrow><mo>*</mo></mrow></msubsup><mo>−</mo><msubsup><mi>ϕ</mi><mrow><mi>S</mi></mrow><mrow><mo>*</mo></mrow></msubsup><mo stretchy="false">)</mo></mrow></math><span class=no>論文の式(9)</span></div><p><math><mrow><msub><mi>v</mi><mrow><mn>0</mn></mrow></msub><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></math> はもとの価値、<math><mrow><msub><mi>v</mi><mrow><mi>λ</mi></mrow></msub><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow></math> は後ろめたさを入れた価値です。<math><mrow><msub><mi mathvariant="normal">Λ</mi><mrow><mi>S</mi></mrow></msub></mrow></math>（大文字のラムダ）は、提携のメンバーの λ を全部足したものです。全員の λ が同じなら、「λ × 人数」になります。<math><mrow><msubsup><mi>ϕ</mi><mrow><mi>S</mi></mrow><mrow><mo>*</mo></mrow></msubsup></mrow></math> はその提携が自分たちで取れる最高点なので、かっこの中が「お手本との差」です。全体提携では差が 0 なので、値引きはありません。</p>
+<p>この式には条件があります。各提携で「いちばん稼げる成果」と「いちばん点数の高い成果」が<b>同じ</b>であることです。3社の例では、提携ごとに成果が1つしかないので自動的に成り立ちます。</p></div>
+
+<h2 id="s6">6. どれだけの強さが必要か</h2>
+<p>論文の中心は、必要な λ を計算する公式です。問いは2種類あります。</p>
+<h3>問い1：この分け方を守るには、λ はいくつ必要か</h3>
+<p>各提携について、次の割り算をします。</p>
+<p class="eq">必要な λ = <span class="fr"><span>不満（抜ければ増える額）</span><span>効き目（人数 × お手本との差）</span></span></p>
+<p>これを全部の提携で計算し、<b>いちばん大きい値</b>を採用します。最も不満の強い提携を引き止められれば、ほかの提携も抜けないからです。均等に 16 ずつ分ける場合、不満があるのは2社の提携だけです。</p>
+<p class="eq">λ* = <span class="fr"><span>40 − 32</span><span>2 × 608</span></span> = <span class="fr"><span>8</span><span>1216</span></span> = <span class="fr"><span>1</span><span>152</span></span> ≈ 0.0066</p>
+<h3>問い2：どんな分け方でもよいから、安定した分け方があるには</h3>
+<p>こちらは分け方を決めずに考えます。使うのは <b>Bondareva–Shapley の定理</b>です。大まかに言えば、「<b>メンバーが時間を分けて、いくつかの提携を掛け持ちしても、全員で協力するより多くは稼げない</b>」とき、そのときに限ってコアは空ではない、という定理です。</p>
+<p>3社がそれぞれ、時間の半分ずつを2つのペアに使うとします。すると稼ぎは ½ × 40 × 3 = 60 で、全員のときの 48 を 12 も上回ります。だからコアは空でした。後ろめたさを入れると、この 60 が 1824λ だけ下がります。60 − 1824λ が 48 以下になるのは、λ ≥ 12 ÷ 1824 = <b>1/152</b> のときです。</p>
+<p>この例では、2つの問いの答えが一致しました。一般には、問い1の答えは問い2の答えと同じか、それより大きくなります。決まった分け方を守るほうが、注文が厳しいからです。</p>
+<div class="box"><p><b>間違えやすいところ：0.0066 は「ごくわずか」なのか</b></p><p>λ の数字だけを見ると、とても小さく感じます。でも λ は、点数の差 608 にかける数です。2社で抜けた会社が感じる後ろめたさは 608 ÷ 152 = <b>4</b> で、もらえる 20 の<b>2割</b>にあたります。</p><p>λ の大きさは、点数のつけ方しだいで変わります。違うゲームの λ どうしを、そのまま比べることはできません。実際の重さを知りたいときは、<b>λ × 差</b>を取り分と比べます。</p><p class="src">この囲みは、論文の数値をもとにこの記事で補った説明です。</p></div>
+
+<h2 id="s7">7. 公平な分け方は守れるか</h2>
+<p>ここまで、3社の実力は同じでした。実力に差があるときは、貢献に応じて分けるのが公平だと考えられます。その代表が<b>シャープレイ値</b>です。</p>
+<p>考え方は「<b>全員が1人ずつ順番に加わるとして、自分が加わったときに増えた価値を、すべての順番で平均する</b>」です。次の例で計算してみましょう。</p>
+<p class="src">1社だけ：A 15、B 12、C 10　／　2社：AB 40、AC 38、BC 35　／　3社：48</p>
+<div class="scroll"><table><thead><tr><th>加わり方</th><th class="r">A の増やした分</th><th class="r">B</th><th class="r">C</th></tr></thead><tbody>
+<tr><td>最初に加わる（2通り）</td><td class="r">15, 15</td><td class="r">12, 12</td><td class="r">10, 10</td></tr>
+<tr><td>2番目に加わる（2通り）</td><td class="r">28, 28</td><td class="r">25, 25</td><td class="r">23, 23</td></tr>
+<tr><td>最後に加わる（2通り）</td><td class="r">13, 13</td><td class="r">10, 10</td><td class="r">8, 8</td></tr>
+<tr><td><b>6通りの平均</b></td><td class="r"><b>18.67</b></td><td class="r"><b>15.67</b></td><td class="r"><b>13.67</b></td></tr></tbody></table></div>
+<h3>公平に分けると、必要な後ろめたさは減る</h3>
+<p>均等に 16 ずつ分けると、強い2社 A と B の不満は 40 − 32 = 8 です。シャープレイ値で分けると、どの2社の不満も約 5.67 にそろいます。いちばん強い不満が小さくなるので、必要な λ も下がります。</p>
+<figure><p class="ft">この例では、公平に分けると必要な λ が 29% 減る</p><div class="bars wide" id="b1"></div><figcaption>論文の数値例と、発表スライドより。お手本との差は第5節と同じ値を使っています。</figcaption></figure>
+<h3>後ろめたさを入れても、公平な分け方は動かない</h3>
+<p>後ろめたさで各提携の価値が変わると、「公平な分け方」まで変わりそうです。ところが、次の2つが成り立つときは<b>まったく変わりません</b>（命題3）。</p>
+<ul><li>全員の λ が同じ</li><li>お手本との差が、提携の<b>人数だけ</b>で決まる</li></ul>
+<p>理由は簡単です。値引きは「誰がいるか」と関係なく人数だけで決まるので、全員に同じだけ影響します。しかも全体提携の値引きは 0 なので、影響の合計は 0 です。全員同じで合計 0 なら、1人あたりも 0 しかありません。</p>
+<p>公平さと安定は別の性質です。この論文は、<b>公平な分け方をそのままにして、安定だけを後から付け足せる</b>場合があることを示しました。</p>
+
+<h2 id="s8">8. 何と比べて恥じるのか</h2>
+<p>後ろめたさがあれば何でもよいわけではありません。2社で抜けた会社の気持ちを、2通り考えてみます。</p>
+<div class="two" style="margin:24px 0"><div><h3 class="key i">みんなの理想と比べる</h3><p>「3社なら 729 点を取れたのに、自分たちは 121 点しかない」</p><p>差は <b>608</b>。後ろめたさが生まれ、協力が守られる。</p></div><div><h3 class="key e">自分たちの最高と比べる</h3><p>「2社としては最高の 121 点を取った。よくやった」</p><p>差は <b>0</b>。後ろめたさはなく、コアは空のまま。</p></div></div>
+<p>右の基準では、どれだけ λ を大きくしても何も変わりません（命題4）。0 に何をかけても 0 だからです。協力を守るのは、感じやすさの強さだけではありません。<b>自分たちの行動を、全体の理想と結びつける基準</b>が必要です。</p>
+
+<h2 id="s9">9. 人によって強さが違うとき</h2>
+<p>現実には、感じやすさは人それぞれです。その場合は、提携の<b>メンバーの λ の合計</b>が効きます。3社で均等に分けるなら、どの2社についても、2社の λ の合計が 8 ÷ 608 = 1/76 以上あれば足ります。</p>
+<div class="scroll"><table><thead><tr><th>場合</th><th class="r">A</th><th class="r">B</th><th class="r">C</th><th class="r">3社の合計</th></tr></thead><tbody>
+<tr><td>全員が同じ</td><td class="r">1/152</td><td class="r">1/152</td><td class="r">1/152</td><td class="r">3/152</td></tr>
+<tr><td>A だけ損得で動く</td><td class="r">0</td><td class="r">2/152</td><td class="r">2/152</td><td class="r">4/152</td></tr>
+<tr><td>A も B も損得で動く</td><td class="r">0</td><td class="r">0</td><td class="r">いくつでも</td><td class="r">均等分配は守れない</td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の条件式を3社の例にあてはめた、説明用の計算です。</p>
+<p>1社が損得だけで動くなら、ほかの2社が2倍の感じやすさで埋め合わせることになります。損得で動く会社が2社いると、均等に分けるかぎり、その2社が組むのを止められません。</p>
+<p>条件がすべて1次の不等式なので、「<b>誰の λ を上げれば、いちばん安く協力を守れるか</b>」も、線形計画という標準的な方法で計算できます。全員の感じやすさを一律に上げる必要はなく、抜けそうな提携のメンバーに絞れます。</p>
+
+<h2 id="s10">10. 1500個のゲームで確かめる</h2>
+<p>3社の例だけの話かもしれません。そこで論文は、4人、5人、6人のゲームを500個ずつ、でたらめに作って試しました。抜け駆けしたくなりやすいように作ってあるので、後ろめたさなしではほとんどが不安定です。</p>
+<figure><p class="ft">λ を大きくするほど、安定した分け方のあるゲームが増える</p><p style="font-size:14.5px;margin:0 0 8px"><span class="key i">4人</span>　<span class="key n">5人</span>　<span class="key e">6人</span></p><div class="plot" id="c1"></div>
+<figcaption>縦軸は、500個のうちコアが空でないゲームの割合。論文の図2左と同じ実験データから描きました。</figcaption><details><summary>グラフの値を表で見る</summary><div class="scroll" id="t1"></div></details></figure>
+<ul><li><b>λ = 0</b>：安定しているのは、4人のゲームで 4.4%、5人と6人では 0% です。</li><li><b>λ = 0.2</b>：4人で 95.4%、5人で 94.0%、6人で 93.8% が安定します。</li><li><b>人数が増えると、必要な λ も増えます。</b>ちょうど真ん中のゲームで必要な λ は、4人で 0.086、5人で 0.112、6人で 0.136 です。抜け駆けの組み合わせが増えるからです。</li></ul>
+<p>この実験では、お手本との差を 0〜100 の範囲にそろえています。3社の例とは点数の付け方が違うので、0.2 と 0.0066 を比べて「30倍必要」と読むことはできません。0.2 も、この実験の設定での目安です。</p>
+
+<h2 id="s11">11. 使い道と、信じてよい範囲</h2>
+<h3>AIエージェントの設計に使う</h3>
+<p>人間の気持ちは簡単に変えられませんが、AIエージェントの目的は設計できます。発表スライドは、使い方を4段階で説明しています。</p>
+<ol class="steps i"><li><b>測る</b><br>各チームが自分たちだけで出せる成果を見積もる</li><li><b>理想を選ぶ</b><br>公平さや安全など</li><li><b>診断する</b><br>協力を壊すチームを探す</li><li class="d"><b>処方する</b><br>公式で λ を決める</li></ol>
+<p>監視役がいなくても協力が続き、「なぜこの強さなのか」を公式で説明できることが利点です。</p>
+<h3>気をつけること</h3>
+<ul><li><b>理想を間違えると危険です。</b>悪い協力、たとえば談合まで安定させるかもしれません。何を理想とするかは、公平さや安全といった、それ自体で正当化できる目標に結びつける必要があります。</li><li><b>公式には条件があります。</b>稼ぎと理想が同じ成果で最大になる場合の式です。両者がずれると、値引きは式より大きくなり、全体提携の価値まで下がることもあります。</li><li><b>全員がすべてを知っている前提です。</b>自分の λ をごまかす人がいる場合は扱っていません。</li><li><b>λ は外から与えています。</b>どう身につくか、学習できるかは今後の課題です。</li><li><b>点数のつけ方は1種類だけです。</b>かけ算なので、人数の多い提携ほど点が高くなりやすい性質もあります。</li><li><b>大人数の計算は大変です。</b>提携の数は、人数が1人増えるごとに約2倍になります。</li><li><b>人間で試した実験ではありません。</b>数式の証明と、コンピュータで作ったゲームでの結果です。</li></ul>
+
+<h2 id="s12">12. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>「コアが空」とは、どういう意味ですか？</summary><p>どんな分け方をしても、必ずどれかの提携が「自分たちだけのほうが得だ」と思ってしまう状態です。協力の価値がないという意味ではありません。3社の例でも、合計がいちばん大きいのは3社全員のときでした。</p></details>
+<details><summary>3社全員の価値が 54、2社の価値が 40 のままなら、均等分配を守るのに必要な λ はいくつですか？ お手本との差は 608 のままとします。</summary><p>1社あたり 18 なので、2社の合計は 36、不満は 40 − 36 = 4 です。効き目は 2 × 608 = 1216 なので、λ* = 4 ÷ 1216 = <b>1/304</b>（約 0.0033）です。不満が半分になったので、必要な λ も半分になりました。</p></details>
+<details><summary>「自分たちの最高」と比べる基準で、λ を100倍にしたらどうなりますか？</summary><p>何も変わりません。自分たちの最高を取れば差は 0 なので、λ がいくつでも後ろめたさは 0 のままです。</p></details>
+<details><summary>友人が「道徳的な人が集まれば、協力は必ずうまくいくんだね」と言いました。どこを直しますか？</summary><p>「必ず」ではありません。強さが足りること、全体の理想と比べていることが必要です。また、守られるのは「協力が安定すること」であって、その協力が社会にとってよいものかどうかは、理想の選び方にかかっています。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（京都大学）. Moral Utility for Stable Coalitions in Cooperative Games. PRICAI 2026（中国・広州）. 本文の数値と式は、最終原稿と照合しました。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>D.B. Gillies. Solutions to general non-zero-sum games. <i>Contributions to the Theory of Games IV</i>, pp. 47–85, 1959.（コア）<br>L.S. Shapley. A value for n-person games. <i>Contributions to the Theory of Games II</i>, pp. 307–317, 1953.（シャープレイ値）<br>L.S. Shapley. On balanced sets and cores. <i>Naval Research Logistics Quarterly</i>, 14(4), pp. 453–460, 1967.（コアが空でない条件）<br>D. Dillenberger, P. Sadowski. Ashamed to be selfish. <i>Theoretical Economics</i>, 7(1), pp. 99–124, 2012.（恥を効用に入れるモデル）</p>
+<p class="src">同じ「得から恥を引く」考え方を、会議での発言に使ったのが PRIMA 2026 の論文「Ashamed to Disagree」です（<a href="ashamed-to-disagree-j.html">やさしい解説</a>）。</p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const plot=(id,o)=>{const el=$(id);el.innerHTML='<svg role="img"></svg><div class="tip" hidden></div>';
+ const svg=el.firstChild,tip=el.lastChild,H=300,L=44,T=14,B=44;svg.setAttribute('aria-label',o.label);let W,R,x,y;
+ const draw=()=>{W=svg.clientWidth;if(!W)return;R=o.right;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  x=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R);y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-B-T);let s='';
+  if(o.band)s+=`<rect x="${x(o.band[0])}" y="${T}" width="${x(o.band[1])-x(o.band[0])}" height="${H-B-T}" fill="var(--pale)"/>`;
+  for(const v of o.yt)s+=`<path d="M${L} ${y(v)}H${W-R}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4.5}" text-anchor="end" font-size="13" style="fill:var(--sub)">${v.toFixed(o.dp)}</text>`;
+  for(const v of o.xt)s+=`<text x="${x(v)}" y="${H-B+20}" text-anchor="middle" font-size="13" style="fill:var(--sub)">${v}</text>`;
+  s+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle" font-size="13.5">${o.xl}</text><path id="${id}h" stroke="var(--sub)" fill="none"/>`;
+  for(const q of o.s){s+=`<path d="M${q.p.map(p=>x(p[0])+' '+y(p[1])).join('L')}" fill="none" stroke="${q.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+   if(o.dots)s+=q.p.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+   if(q.n){const e=q.p[q.p.length-1];s+=`<text x="${x(e[0])+8}" y="${y(e[1])+5}" font-size="14" font-weight="700">${q.n}</text>`}}
+  for(const n of o.notes||[])s+=`<text x="${x(n[0])}" y="${y(n[1])}" text-anchor="${n[3]||'middle'}" font-size="13.5" font-weight="700">${n[2]}</text>`;
+  svg.innerHTML=s};
+ const ro=new ResizeObserver(draw);ro.observe(svg);
+ svg.addEventListener('pointermove',e=>{if(!x)return;const m=e.clientX-svg.getBoundingClientRect().left,P=o.s[0].p;let k=0;P.forEach((p,j)=>{if(Math.abs(x(p[0])-m)<Math.abs(x(P[k][0])-m))k=j});
+  const px=x(P[k][0]);$(id+'h').setAttribute('d',`M${px} ${T}V${H-B}`);tip.hidden=false;tip.innerHTML=o.tip(k);tip.style.top=(H-B-T-tip.offsetHeight)+'px';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,px+(px>W/2?-tip.offsetWidth-10:10)))+'px'});
+ svg.addEventListener('pointerleave',()=>{tip.hidden=true;$(id+'h')?.removeAttribute('d')})};
+const row=(c,n,v,t,m)=>`<div class="b ${c}"><span>${n}</span><i style="--v:${v/m*100}"></i><span>${t}</span></div>`;
+$('b1').innerHTML='<div class="g">'+row('n','均等に分ける',8/1216,'0.0066',.0066)+row('i','シャープレイ値で分ける',17/3648,'0.0047',.0066)+'</div>';
+// 感じやすさのつまみ
+const lam=$('lam'),mv=()=>{const l=+lam.value,g=608*l,v=20-g;$('lamv').textContent=l.toFixed(4);
+ $('m1').innerHTML='<div class="g">'+row('i','3社のまま',16,'16.0',20)+row('e','2社で抜ける',v,v.toFixed(1),20)+'</div>';
+ $('lamt').innerHTML=`20 − ${g.toFixed(1)} = ${v.toFixed(1)}。`+(v>16?'<b>まだ抜けるほうが得</b>です。':'<b>抜けても得になりません。</b>協力が続きます。')};
+lam.addEventListener('input',mv);mv();
+// 1500個のゲーム
+const X=[0,.025,.05,.075,.1,.125,.15,.175,.2,.225,.25,.275,.3],
+ P4=[.044,.114,.232,.424,.606,.756,.846,.906,.954,.976,.986,.992,.994],P5=[0,.002,.056,.192,.406,.596,.764,.876,.94,.978,.99,.998,.998],P6=[0,0,.002,.016,.156,.392,.646,.838,.938,.974,.996,1,1];
+const pc=v=>(v*100).toFixed(1)+'%',z=a=>a.map((v,k)=>[X[k],v]);
+plot('c1',{label:'λを0から0.3まで上げると、コアが空でないゲームの割合が、ほぼ0から1まで上がる。4人、5人、6人の順に左から並ぶ',x:[0,.3],y:[0,1],yt:[0,.25,.5,.75,1],dp:2,xt:[0,.05,.1,.15,.2,.25,.3],xl:'感じやすさ λ',right:16,dots:1,
+ s:[{c:'var(--ic)',p:z(P4)},{c:'var(--nc)',p:z(P5)},{c:'var(--ec)',p:z(P6)}],
+ tip:k=>`λ = ${X[k]}<br><span class="key i">4人 ${pc(P4[k])}</span><br><span class="key n">5人 ${pc(P5[k])}</span><br><span class="key e">6人 ${pc(P6[k])}</span>`});
+$('t1').innerHTML='<table><thead><tr><th>λ</th><th class="r">4人</th><th class="r">5人</th><th class="r">6人</th></tr></thead><tbody>'+X.map((v,k)=>`<tr><td>${v}</td><td class="r">${pc(P4[k])}</td><td class="r">${pc(P5[k])}</td><td class="r">${pc(P6[k])}</td></tr>`).join('')+'</tbody></table>';
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>
