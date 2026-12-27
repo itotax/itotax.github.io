@@ -347,6 +347,7 @@ Bibliographic data for [1]–[23] follow https://takayuki-ito.com/publications.h
 - 2004: Super Creator Award, IPA Exploratory Software Creation Projects
 
 ## Recent news
+- 2026-12-26: Paper accepted: Tianyou Gao and Takayuki Ito, "Opinion-Regularized Influence Maximization," ACM Transactions on Knowledge Discovery from Data (TKDD), 2026
 - 2026-12-22: Paper accepted: Shun Okuhara and Takayuki Ito, "When Added Value Raises the Baseline: Selecting Mediator Interventions in Negotiation," Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027, Hanoi, Vietnam
 - 2026-12-22: Paper accepted: Shun Okuhara and Takayuki Ito and Pankaj Mishra, "Beyond the Fixed Agenda: Benchmarking Value Creation through Agenda Expansion in Automated Negotiation," Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027, Hanoi, Vietnam
 - 2026-12-22: Paper accepted: Takayuki Ito, "Competing to Be First: Social Recognition as a Goal-Setting Mechanism for Agent Societies," Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027, Hanoi, Vietnam
@@ -366,7 +367,6 @@ Bibliographic data for [1]–[23] follow https://takayuki-ito.com/publications.h
 - 2026-10-01: 🎤 Invited talk: "HyperDemocracy: Large-scale Consensus Support Platform based on AI Agents" at the Workshop with Glen Weyl, Faculty of Law and Faculty of Economics North Building, Kyoto University.
 - 2026-09-29: 🎤 Invited talk: "Supporting Human Consensus Building with AI Agents and Future Prospects" at the 18th Kyoto University Graduate School of Government – JIAM Joint Seminar "Human Capabilities in the Age of AI", followed by a panel discussion, HORIBA Symposium Hall, Kyoto University.
 - 2026-09-25: Paper accepted: Guoqing Zhang and Rafik Hadfi and Takayuki Ito, "Physics-Informed Multi-Agent Coordination for Hospital Patient Flow Optimization," The 27th International Conference on Principles and Practice of Multi-Agent Systems (PRIMA 2026), 2026, Kumamoto, Japan
-- 2026-09-25: Paper accepted: Takayuki Ito, "Ashamed to Disagree: A Dual-Utility Model of Opinion Dynamics and Consensus Formation among Moral Agents," The 27th International Conference on Principles and Practice of Multi-Agent Systems (PRIMA 2026), 2026, Kumamoto, Japan
 
 ## Papers at top-tier conferences (AAAI, IJCAI, AAMAS, ACL, EMNLP, ICML, KDD, SIGMOD, ACM CI)
 - Shun Okuhara and Takayuki Ito. "When Added Value Raises the Baseline: Selecting Mediator Interventions in Negotiation." Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027.
@@ -446,6 +446,7 @@ Bibliographic data for [1]–[23] follow https://takayuki-ito.com/publications.h
 - Takayuki Ito and Toramatsu Shintani. "Persuasion among Agents: An Approach to Implementing a Group Decision Support System Based on Multi-Agent Negotiation." Proceedings of the 15th International Joint Conference on Artificial Intelligence (IJCAI-97), 1997.
 
 ## English-language journal articles since 2020
+- Tianyou Gao and Takayuki Ito. "Opinion-Regularized Influence Maximization." ACM Transactions on Knowledge Discovery from Data (TKDD), 2026.
 - Wen Gu and Shinobu Hasegawa and Sebastian Stein and Takayuki Ito and Chunsheng Yang. "Automated Online Consensus Decision-making Support." AI & Society, 2026.
 - Tianyou Gao and Takayuki Ito. "Fast Computation of the Friedkin–Johnsen Steady State in Large-Scale Social Networks with Group-Mediated Interactions." Knowledge and Information Systems, 2026.
 - Shun Okuhara and Takayuki Ito. "On the Complexity and Encoding Footprint of Variable-Elimination Relaxation in Over-Constrained DisCSPs." IEICE Transactions on Information and Systems, 2026.
