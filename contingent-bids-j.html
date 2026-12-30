@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>評価が影響し合う品物を、正直な入札で売るには — 伊藤孝行</title>
+<meta name="description" content="AAMAS 2006 の論文「Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions」のやさしい解説。ほかの人の評価で値打ちが変わる品物を、条件付きの入札で正直に売る仕組みを、3社の計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/contingent-bids-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="評価が影響し合う品物を、正直な入札で売るには">
+<meta property="og:description" content="AAMAS 2006 の論文「Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions」のやさしい解説。ほかの人の評価で値打ちが変わる品物を、条件付きの入札で正直に売る仕組みを、3社の計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/contingent-bids-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>評価が影響し合う品物を、</span><span>正直な入札で売るには</span></h1>
+<p class="lead">ワインの本当の値打ちは、飲んだことのある人や評論を読んだ人の知識しだいです。自分の評価がほかの人の評価で変わる品物を売るとき、どうすれば全員に正直に入札してもらえるでしょうか。国際会議 AAMAS 2006 で最優秀論文賞（553本中1本）を受けたこの論文は、「あの人の評価が x なら、私は y を払う」という<b>条件付きの入札</b>を、実際に使える形にしました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito, David C. Parkes. Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions. AAMAS 2006, pp. 1151–1158.</p>
+<figure>
+<svg style="max-width:440px;margin:0 auto" viewBox="0 0 360 232" role="img" aria-label="会社1・2・3の関係の図。会社1は会社2の評価の0.3倍と会社3の評価の0.5倍を、会社2は会社1の評価の0.4倍と会社3の評価の0.4倍を、自分の評価に足す。会社3はほかを見ない。">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sub)"/></marker></defs>
+<g stroke="var(--sub)" stroke-width="1.8" fill="none" marker-end="url(#ah)"><path d="M163 70L80 150"/><path d="M197 70L280 150"/><path d="M272 162H90"/><path d="M88 182H270"/></g>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="106" y="104">0.5</text><text x="254" y="104">0.4</text><text x="180" y="154">0.3</text><text x="180" y="204">0.4</text></g>
+<circle cx="180" cy="48" r="26" fill="var(--nc)"/><circle cx="60" cy="172" r="26" fill="var(--ic)"/><circle cx="300" cy="172" r="26" fill="var(--ec)"/>
+<g font-size="20" font-weight="700" text-anchor="middle" style="fill:#fff"><text x="180" y="55" style="fill:#fff">3</text><text x="60" y="179" style="fill:#fff">1</text><text x="300" y="179" style="fill:#fff">2</text></g>
+<g font-size="13" text-anchor="middle"><text x="216" y="30" text-anchor="start">会社3：単独評価 70</text><text x="60" y="224">会社1：単独評価 50</text><text x="300" y="224">会社2：単独評価 60</text></g>
+</svg>
+<figcaption>論文の3社の例。矢印の数字は「相手の評価をどれだけ自分の評価に足すか」です。たとえば会社1は、会社2の評価の 0.3 倍と、会社3の評価の 0.5 倍を足します。会社3は、ほかの会社を見ません。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>ワインや電波の免許のように、<b>自分の評価がほかの人の評価で変わる品物</b>を扱います。</li>
+<li>入札は「<b>単独での評価 ＋ 重み × ほかの人の評価</b>」という簡単な式です。各人の重みの合計が 1 未満なら、全員の評価が<b>ただ1通りに決まる</b>ことを示しました。</li>
+<li>いちばん評価の高い人が勝ち、<b>「それでも勝てた最小の額」</b>を払います。こうすると、ほかの人が正直なら、自分も正直に入札するのがいちばん得になります。</li>
+<li>複数の品物の組み合わせを売る場合、全体の価値を最大にする決め方では正直さが崩れます。<b>1品あたりの評価が高い順に配る</b>決め方なら、正直さを保てます。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">値打ちがみんなの知識で決まる品物</a></li><li><a href="#s2">ふつうのオークションのおさらい</a></li><li><a href="#s3">素直なやり方の難点</a></li><li><a href="#s4">条件付きの入札</a></li><li><a href="#s5">全員の評価がつり合う点</a></li><li><a href="#s6">勝者と支払いを決める</a></li><li><a href="#s7">なぜ正直がいちばん得なのか</a></li><li><a href="#s8">売り手の収入を増やす工夫</a></li><li><a href="#s9">品物の組み合わせを売る</a></li><li><a href="#s10">信じてよい範囲</a></li><li><a href="#s11">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 値打ちがみんなの知識で決まる品物</h2>
+<p>年代物のワインが1ケース、オークションに出たとします。買い手の中には、似たワインを飲んだことのある人、評論を読んだ人、何も知らない人がいます。このワインの本当の値打ちは、<b>みんなの知識を合わせて</b>はじめてわかります。だから「詳しいあの人が高く買うなら、きっと良いワインだ。私ももう少し出してもよい」と考えるのは自然です。</p>
+<p>このように、<b>自分の評価がほかの人の持つ情報で変わる</b>ことを、論文は<b>相互依存する評価</b>（interdependent values）と呼びます。ほかにも例があります。</p>
+<ul><li><b>電波の免許</b>：残りの免許を、競合しない会社が取るなら、自分の免許の値打ちが上がる。</li><li><b>新しいデータを最初に使う権利</b>：研究チームにとっての価値は、ほかのチームの見立てを合わせないと正確にわからない。</li></ul>
+<p>反対に、自分の評価が自分だけで決まる場合を<b>私的な評価</b>といいます。古本屋で好きな作家の本を買うときなどがそうです。この論文は、相互依存する評価でも使える、正直なオークションを作ります。</p>
+<p>以下では、各人が持っている自分だけの情報を<b>シグナル</b>と呼びます。ワインを飲んだ経験や、読んだ評論の中身がシグナルです。</p>
+
+<h2 id="s2">2. ふつうのオークションのおさらい</h2>
+<p>まず、私的な評価のときに使われる<b>2位価格オークション</b>（ヴィックリー・オークション）を見ておきます。全員が金額を紙に書いて出し、<b>いちばん高い人が勝ち、2番目に高い金額を払う</b>方式です。</p>
+<p>たとえば評価が 100、80、60 の3人が正直に書けば、100 の人が勝って 80 を払い、20 得をします。このオークションでは、<b>自分の評価をそのまま書くのがいちばん得</b>です。</p>
+<ul><li><b>高めに書いても</b>得になりません。払う額は他人の金額で決まるので、勝てば払う額は同じです。高めに書いて新しく勝てるのは、評価より高い額を払う場合だけです。</li><li><b>低めに書いても</b>得になりません。払う額は変わらず、勝てたはずの場面で負けるだけです。</li></ul>
+<p>こうして、品物は<b>いちばん高く評価する人</b>に渡ります。これを<b>効率的</b>な割り当てといいます。この論文の目標は、相互依存する評価でも、この2つ（正直が得・効率的）を実現することです。</p>
+<div class="box"><p><b>押さえておく2つの仕組み</b></p><ol><li>払う額は、<b>自分の入札では決まらない</b>（他人の入札だけで決まる）。</li><li>自分の評価が上がるほど、勝ちやすくなる。</li></ol><p>この2つがそろうと、正直に書くのがいちばん得になります。第7節で、論文の方式でもこの2つが成り立つことを確かめます。</p></div>
+
+<h2 id="s3">3. 素直なやり方の難点</h2>
+<p>相互依存する評価でも、次のようなやり方なら正直さと効率を両立できることが知られていました。</p>
+<ol><li>主催者が、各人の評価がシグナルからどう計算されるか（評価の式）を<b>すべて知っている</b>。</li><li>各人は、自分のシグナルを主催者に申告する。</li><li>主催者が全員の評価を計算し、2位価格オークションと同じ考え方で勝者と支払いを決める。</li></ol>
+<p>しかし、これは現実には難しいやり方です。ワインの例なら、全員と主催者が「このワインの香りは……」と<b>シグナルを伝える共通の言葉</b>を持っていなければなりません。主催者が全員の評価の式を知っている必要もあります。</p>
+<p>そこで経済学者の Dasgupta と Maskin（2000年）は、シグナルの代わりに<b>「ほかの人の評価がこうなら、私の評価はこう」</b>という条件付きの入札を出してもらう案を出しました。ただし、その条件付きの入札をどう書けば理論の条件を満たすのかは、具体的に示されていませんでした。</p>
+<p>この論文は、その<b>具体的な書き方</b>を作り、条件を満たすことを証明しました。題名の Instantiating（具体化する）は、このことを指しています。</p>
+
+<h2 id="s4">4. 条件付きの入札</h2>
+<p>論文が選んだのは、いちばん簡単な<b>1次式</b>の入札です。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>=</mo><msub><mi>v</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub><mo>+</mo><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><msub><mi>α</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>v</mi><mi>j</mi></msub></mrow></math><span class="no">論文の式(6)</span></div>
+<p>言葉で言えば、<b>入札額 = 単独評価 ＋ 重み × ほかの人の評価（の合計）</b>です。</p>
+<div class="scroll"><table class="sym"><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+<tr><td><math><msub><mi>v</mi><mrow><mi>i</mi><mn>0</mn></mrow></msub></math></td><td><b>単独評価</b>。ほかの人の評価が 0 だとしたときの、自分の評価。シグナルの役割を果たす。</td></tr>
+<tr><td><math><msub><mi>α</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math></td><td><b>重み</b>（アルファ）。相手 <i>j</i> の評価を、どれだけ自分の評価に足すか。0 以上 1 未満。</td></tr>
+<tr><td><math><msub><mi>v</mi><mi>j</mi></msub></math></td><td>相手 <i>j</i> の評価。</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">冒頭の図の3社なら、入札は次のとおりです。</p>
+<div class="scroll"><table><thead><tr><th>会社</th><th>条件付きの入札</th><th>意味</th></tr></thead><tbody>
+<tr><td><span class="key i">会社1</span></td><td class="nw">50 + 0.3 × <i>v</i><sub>2</sub> + 0.5 × <i>v</i><sub>3</sub></td><td>会社2と会社3の評価を気にする</td></tr>
+<tr><td><span class="key e">会社2</span></td><td class="nw">60 + 0.4 × <i>v</i><sub>1</sub> + 0.4 × <i>v</i><sub>3</sub></td><td>会社1と会社3の評価を気にする</td></tr>
+<tr><td><span class="key n">会社3</span></td><td class="nw">70</td><td>ほかを気にしない</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">この書き方なら、シグナルの中身を言葉で説明する必要はありません。主催者も、各人の評価の式を知らなくて済みます。必要なのは数字だけです。</p>
+
+<h2 id="s5">5. 全員の評価がつり合う点</h2>
+<p>会社1の評価は会社2の評価で決まり、会社2の評価は会社1の評価で決まります。ぐるぐる回っているようですが、<b>全員の式を同時に満たす値</b>を探せば、評価が決まります。論文はこれを<b>評価のつり合い</b>（valuation equilibrium）と呼びます。数学では<b>不動点</b>といいます。</p>
+<h3>連立方程式で解く</h3>
+<ol><li>会社3はほかを見ないので、<i>v</i><sub>3</sub> = <b>70</b>。</li><li>会社1の式に入れると、<i>v</i><sub>1</sub> = 50 + 0.3<i>v</i><sub>2</sub> + 35 = 85 + 0.3<i>v</i><sub>2</sub>。</li><li>会社2の式に入れると、<i>v</i><sub>2</sub> = 60 + 0.4<i>v</i><sub>1</sub> + 28 = 88 + 0.4<i>v</i><sub>1</sub>。</li><li>2つを組み合わせると、<i>v</i><sub>1</sub> = 85 + 0.3 × (88 + 0.4<i>v</i><sub>1</sub>) = 111.4 + 0.12<i>v</i><sub>1</sub> なので、<i>v</i><sub>1</sub> = 111.4 ÷ 0.88 ≈ <b>126.6</b>。</li><li>すると <i>v</i><sub>2</sub> = 88 + 0.4 × 126.6 ≈ <b>138.6</b>。</li></ol>
+<h3>くり返し計算で近づく</h3>
+<p>連立方程式を解かなくても、<b>今の評価を式に入れて、新しい評価を計算する</b>ことをくり返せば、同じ答えに近づきます。全員 0 から始めると、次のようになります。</p>
+<div class="scroll"><table><thead><tr><th>回</th><th class="r"><span class="key i">会社1</span></th><th class="r"><span class="key e">会社2</span></th><th class="r"><span class="key n">会社3</span></th></tr></thead><tbody>
+<tr><td>0</td><td class="r">0</td><td class="r">0</td><td class="r">0</td></tr><tr><td>1</td><td class="r">50.0</td><td class="r">60.0</td><td class="r">70</td></tr><tr><td>2</td><td class="r">103.0</td><td class="r">108.0</td><td class="r">70</td></tr><tr><td>3</td><td class="r">117.4</td><td class="r">129.2</td><td class="r">70</td></tr><tr><td>4</td><td class="r">123.8</td><td class="r">135.0</td><td class="r">70</td></tr><tr><td>6</td><td class="r">126.3</td><td class="r">138.2</td><td class="r">70</td></tr><tr><td>8</td><td class="r">126.6</td><td class="r">138.6</td><td class="r">70</td></tr></tbody></table></div>
+<h3>答えがただ1つに決まる条件</h3>
+<p>くり返し計算は、いつでもうまくいくとは限りません。論文は、<b>各会社の重みの合計が 1 未満</b>なら、どこから始めても<b>同じ1つの点</b>に近づくことを証明しました（補題1）。会社1の重みの合計は 0.3 + 0.5 = 0.8、会社2は 0.4 + 0.4 = 0.8 なので、条件を満たします。</p>
+<p>理由はこうです。2つの出発点から同時に計算を始めると、1回の計算ごとに、評価の食い違いが<b>重みの合計の倍率（ここでは 0.8 倍）以下</b>に縮みます。縮み続けるので、食い違いは 0 に近づき、行き着く先は1つしかありません。これは<b>バナッハの不動点定理</b>という数学の定理を使った証明です。</p>
+<figure><p class="ft">重みを強くしたり弱くしたりして、評価がつり合う様子を見る</p>
+<label for="kk">重みの倍率 = <b id="kkv"></b>（会社1と会社2の重みの合計 = <b id="kks"></b>）</label><input type="range" id="kk" min="0" max="1.4" step="0.05" value="1">
+<p style="font-size:14.5px;margin:4px 0 8px"><span class="key i">会社1</span>　<span class="key e">会社2</span>　<span class="key n">会社3</span></p>
+<div class="plot" id="c1"></div>
+<p id="kkt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>全員 0 から始めて、くり返し計算した評価の動き。倍率 1 が論文の例です。倍率を上げて重みの合計が 1 以上になると、評価が増え続けて、つり合う点がなくなります。</figcaption></figure>
+<p>重みの合計が 1 以上だと、何が困るのでしょう。極端な例として、2社が互いに相手の評価を<b>そのまま</b>足すとします。「<i>v</i><sub>1</sub> = 10 + <i>v</i><sub>2</sub>」と「<i>v</i><sub>2</sub> = 10 + <i>v</i><sub>1</sub>」を同時に満たす数はありません。互いに「相手より 10 高い」と言い合うので、評価がどこまでも上がってしまいます。</p>
+
+<h2 id="s6">6. 勝者と支払いを決める</h2>
+<p>つり合いの点で評価がいちばん高い会社が勝ちます。例では、会社2（138.6）が勝ちます。</p>
+<p>では、会社2はいくら払うのでしょうか。2位価格オークションの考え方を広げて、<b>「条件を付けずに決まった額を入札したとして、勝てる最小の額」</b>を払います。</p>
+<ol><li>会社2の入札を、決まった額 <i>x</i> に置き換えます。</li><li>すると、会社3 = 70、会社1 = 50 + 0.3<i>x</i> + 35 = 85 + 0.3<i>x</i> です。</li><li>会社2が勝つには、<i>x</i> ≥ 85 + 0.3<i>x</i>、つまり 0.7<i>x</i> ≥ 85 が必要です。</li><li>よって <i>x</i> ≥ 850 ÷ 7 ≈ <b>121.4</b>。これが会社2の支払いです。</li></ol>
+<p>会社2の得は 138.6 − 121.4 = <b>17.2</b> です。</p>
+<div class="box"><p><b>間違えやすいところ：2位の評価を払うのではない</b></p><p>2番目に高い評価は会社1の 126.6 ですが、支払いは<b>それより低い 121.4</b> です。会社2が入札を下げると、会社2を見ている会社1の評価も一緒に下がるからです。2位の評価をそのまま払わせると、払いすぎになります。</p><p>反対に、誰もほかの人を見ない（重みがすべて 0 の）ときは、この方式はふつうの2位価格オークションと同じになります。</p></div>
+
+<h2 id="s7">7. なぜ正直がいちばん得なのか</h2>
+<p>第2節で見た2つの仕組みが、この方式でも成り立つかを確かめます。</p>
+<h3>仕組み1：払う額は、自分の入札で決まらない</h3>
+<p>会社2の支払い 121.4 の計算には、会社2自身の入札（60 や 0.4 という数字）は出てきませんでした。使ったのは会社1と会社3の入札だけです。</p>
+<h3>仕組み2：自分の単独評価が上がると、自分の評価がいちばん速く上がる</h3>
+<p>会社2の単独評価が 1 上がると、つり合いの点はこう動きます。</p>
+<div class="scroll"><table><thead><tr><th></th><th class="r">評価の増え方</th></tr></thead><tbody>
+<tr><td><span class="key e">会社2（自分）</span></td><td class="r"><b>+1.14</b>（= 1 ÷ 0.88）</td></tr><tr><td><span class="key i">会社1</span></td><td class="r">+0.34（= 0.3 × 1.14）</td></tr><tr><td><span class="key n">会社3</span></td><td class="r">+0</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">ほかの会社の評価も上がりますが、重み（1 未満）がかかるぶん、<b>自分ほどは上がりません</b>。論文はこれが一般に成り立つことを証明しました（補題2）。経済学では<b>シングル・クロッシング条件</b>と呼ばれます。</p>
+<p>このため、会社2の単独評価には<b>ちょうど1つの境目</b>があり、それより上なら勝ち、下なら負けます。例では、境目は単独評価 ≈ <b>44.9</b> です（このとき会社2と会社1の評価がどちらも 121.4 になります）。</p>
+<h3>2つを合わせると</h3>
+<p>2位価格オークションとまったく同じ理屈で、正直がいちばん得になります。単独評価をごまかして新しく勝てるのは、本当の評価が支払いより低い場合だけで、勝つと損をします。逆にごまかして負ければ、得られたはずの得を失います。重みをごまかしても得になりません。</p>
+<figure><p class="ft">会社2の立場で、単独評価をごまかしてみる</p>
+<label for="ts">本当の単独評価 = <b id="tsv"></b></label><input type="range" id="ts" min="20" max="100" step="1" value="60">
+<label for="rs">申告する単独評価 = <b id="rsv"></b></label><input type="range" id="rs" min="20" max="100" step="1" value="60">
+<div class="bars" id="b2" style="margin-top:14px"></div>
+<p id="tst" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>棒は、申告した入札から計算した、つり合いの点での評価です。会社1と会社3は正直に入札しているとします。どんなにつまみを動かしても、正直に申告したとき以上の得にはなりません。</figcaption></figure>
+<div class="box"><p><b>「どんな場合でも正直が得」ではない</b></p><p>この方式で正直が得なのは、<b>ほかの人も正直に入札している</b>ときです。ほかの人が正直なら、相手の本当の情報が何であっても、自分も正直がいちばん得です。これを<b>事後ナッシュ均衡</b>（ex post Nash equilibrium）といいます。</p><p>私的な評価の2位価格オークションでは、ほかの人が何をしても正直が得でした。相互依存する評価では、ほかの人の入札から自分の本当の評価を割り出すので、ほかの人が嘘をつくと、それに引きずられてしまいます。</p></div>
+
+<h2 id="s8">8. 売り手の収入を増やす工夫</h2>
+<p>ここまでの方式は「いちばん評価する人に渡す」ことを優先しました。でもワインの売り手は、<b>収入</b>も気にします。論文は、私的な評価で知られていた工夫を、相互依存する評価に広げました。</p>
+<ul><li><b>売り手の代わりの入札者</b>を1人加え、決まった額（最低価格の役割）で入札させる。売り手の代わりが勝ったら、売らない。</li><li>入札者ごとに<b>係数</b>をかけて、勝者を決める。もともと不利な入札者を少し有利にすると、強い入札者との競争が激しくなり、支払いが上がる。</li></ul>
+<p>この形でも、正直が得という性質は保たれます。さらに、どの入札者も<b>自分の評価より多く払うことはありません</b>。</p>
+<p>論文は、3〜10人のでたらめな入札者で、最低価格と係数の組み合わせを全部試し、収入がいちばん多くなるものを探しました。</p>
+<ul><li>入札者が<b>少ないとき</b>は収入が増えます。入札者ごとの強さに差がある3人の場合、論文の図から読むと、収入は約 2.8 倍になりました。そのかわり、いちばん評価する人に渡る割合は約 6 割に下がります。</li><li>入札者が<b>5人以上</b>になると、工夫の効果はほとんどなくなります。もともと競争が激しいからです。</li><li>うまくいく係数は、思ったとおり、<b>弱い入札者ほど大きい</b>ものでした。</li></ul>
+<p class="src">数値は論文の図1・図2から読み取った概数です。</p>
+
+<h2 id="s9">9. 品物の組み合わせを売る</h2>
+<p>ワインを1本ずつ出品し、買い手が好きな組み合わせで「自分のケース」を作れるとしたらどうでしょう。論文は、各買い手が<b>ほしい組み合わせを1つだけ</b>持つ場合（single-minded な買い手）を考えました。</p>
+<p>入札は「ほしい組み合わせ、単独評価、ほかの人への重み」に広がります。この場合も、重みの合計が 1 未満なら、つり合いの点はただ1つに決まります（定理5）。</p>
+<h3>全体の価値を最大にすると、正直さが崩れる</h3>
+<p>自然なのは、<b>勝者の評価の合計がいちばん大きくなる</b>ように配る方法です。ところが論文は、これでは正直が得にならない例を示しました。品物は A、B、C の3つ、買い手は5人です。</p>
+<ul><li>チームX：買い手1が AB、買い手2が C をほしい。</li><li>チームY：買い手4が A、買い手5が BC をほしい。</li><li>チームYの2人は、どちらも<b>買い手1の評価を 2/3 の重みで</b>見ている。</li></ul>
+<p>買い手1の単独評価が 1 上がると、チームXの合計は 1 しか増えません。ところがチームYの合計は、2/3 + 2/3 = <b>4/3</b> 増えます。<b>自分の評価が上がるほど、ライバルのチームのほうが有利になる</b>のです。</p>
+<p>実際、買い手1の本当の単独評価が 20 なら、正直に入札すると負けます。ところが、条件を付けずに 15 と入札すれば勝てて、支払いは 3 で済みます。これでは正直に入札する理由がありません。</p>
+<h3>1品あたりの評価が高い順に配る</h3>
+<p>そこで論文は、次の<b>貪欲な配り方</b>を提案しました。</p>
+<ol class="steps i"><li><b>並べる</b><br>評価をほしい品数の <i>c</i> 乗で割った値で、高い順に並べる</li><li><b>配る</b><br>上から順に、品物がまだ残っていれば渡す</li><li class="d"><b>払う</b><br>勝ち続けられる最小の額を払う</li></ol>
+<p>この方法では、各買い手は<b>同じ品物をほしい相手と1対1で</b>比べられるだけです。第7節の「自分の評価がいちばん速く上がる」性質がそのまま効くので、正直が得になります（定理7）。<i>c</i> = 1/2 にすると、品物が <i>m</i> 個のとき、評価の合計が最善の 1/√<i>m</i> 以上になることも保証されます。</p>
+<div class="scroll"><table><thead><tr><th>買い手</th><th>ほしい品物</th><th class="r">評価</th><th class="r">1品あたり</th><th>結果</th></tr></thead><tbody>
+<tr><td>4</td><td>A</td><td class="r">11</td><td class="r"><b>11</b></td><td>A をもらう（支払い 7.5）</td></tr>
+<tr><td>2</td><td>C</td><td class="r">10</td><td class="r"><b>10</b></td><td>C をもらう（支払い 4.6）</td></tr>
+<tr><td>1</td><td>A と B</td><td class="r">15</td><td class="r">7.5</td><td>A がもうないので、もらえない</td></tr>
+<tr><td>5</td><td>B と C</td><td class="r">11</td><td class="r">5.5</td><td>C がもうないので、もらえない</td></tr>
+<tr><td>3</td><td>A と B と C</td><td class="r">14</td><td class="r">4.7</td><td>もらえない</td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の例（<i>c</i> = 1）。評価は、つり合いの点で計算した値です。</p>
+<p>評価の合計は 11 + 10 = 21 で、最大の 25（買い手1に AB、買い手2に C）には届きません。正直さと引きかえに、効率を少しあきらめる設計です。</p>
+
+<h2 id="s10">10. 信じてよい範囲</h2>
+<ul><li><b>シグナルは1つの数で表せるとしています。</b>「データの新しさ」と「データの雑音」のように2種類の情報があると、正直で効率的なオークションは一般に作れないことが知られています。</li><li><b>入札は1次式に限っています。</b>単純なぶん扱いやすいのですが、実際の評価の関係を、すべて表せるとは限りません。</li><li><b>重みを書くには、ほかの人についての知識が必要です。</b>「あの人の評価をどれだけ信じるか」を、買い手が自分で決められる必要があります。</li><li><b>正直が得なのは、ほかの人も正直なときです</b>（第7節）。</li><li><b>収入の実験は小規模です。</b>入札者は最大10人で、組み合わせを全部試すやり方でした。</li><li><b>組み合わせの話は「ほしい組み合わせが1つ」の買い手に限ります。</b>もっと一般の場合も理論上は扱えますが、各買い手が「ほかの人の評価がとりうる範囲」まで申告しなければならず、現実的でないと論文は指摘しています。</li></ul>
+<p>それでも、相互依存する評価のオークションは「一般には無理」という結果が多い中で、<b>具体的に使える形で、正直さと効率を両立できる場合</b>を示したことが、この論文の大きな貢献です。</p>
+
+<h2 id="s11">11. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>3社の重みがすべて 0 なら、誰が勝って、いくら払いますか？</summary><p>評価は単独評価のまま（50、60、70）なので、会社3が勝ち、2番目の <b>60</b> を払います。重みがすべて 0 のとき、この方式はふつうの2位価格オークションと同じです。</p></details>
+<details><summary>入札が「会社1：50 + 0.5 × 会社2の評価」「会社2：60 + 0.5 × 会社1の評価」の2社なら、勝者と支払いは？</summary><p><i>v</i><sub>1</sub> = 50 + 0.5 × (60 + 0.5<i>v</i><sub>1</sub>) = 80 + 0.25<i>v</i><sub>1</sub> なので <i>v</i><sub>1</sub> ≈ 106.7、<i>v</i><sub>2</sub> = 60 + 0.5 × 106.7 ≈ 113.3。会社2が勝ちます。会社2の入札を <i>x</i> にすると会社1は 50 + 0.5<i>x</i> なので、<i>x</i> ≥ 50 + 0.5<i>x</i> から支払いは <b>100</b> です。2位の評価 106.7 より低くなります。</p></details>
+<details><summary>重みの合計が 1 未満でないと、何が困りますか？</summary><p>つり合いの点がなかったり、たくさんあったりして、評価が1つに決まらなくなります。たとえば「<i>v</i><sub>1</sub> = 10 + <i>v</i><sub>2</sub>」「<i>v</i><sub>2</sub> = 10 + <i>v</i><sub>1</sub>」には答えがありません。評価が決まらなければ、勝者も支払いも決められません。</p></details>
+<details><summary>友人が「この方式なら、どんなときでも正直に入札するのがいちばん得なんだね」と言いました。どこを直しますか？</summary><p>2点あります。正直が得なのは<b>ほかの人も正直なとき</b>です。また、品物の組み合わせを売るときに<b>全体の価値を最大にする配り方</b>を使うと、正直が得にならない場合があります。論文はそのために、1品あたりの評価が高い順に配る方法を使いました。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（名古屋工業大学、当時 MIT 滞在）, David C. Parkes（ハーバード大学）. Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions. <i>Proceedings of the Fifth International Joint Conference on Autonomous Agents and Multi-Agent Systems (AAMAS 2006)</i>, pp. 1151–1158, 2006（函館）. 最優秀論文賞（Best Paper Award、553本中1本）. <a href="https://doi.org/10.1145/1160633.1160842">doi:10.1145/1160633.1160842</a>　<a href="papers/itota-aamas2006-interdependent.pdf">論文 PDF</a></p>
+<p class="src">本文の数値と式は、論文の PDF と照合しました。第8節の数値は、論文の図から読み取った概数です。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>P. Dasgupta, E. Maskin. Efficient auctions. <i>The Quarterly Journal of Economics</i>, 115, pp. 341–388, 2000.（条件付きの入札）<br>V. Krishna. <i>Auction Theory</i>. Academic Press, 2002.（相互依存する評価の2位価格オークション）<br>R.B. Myerson. Optimal auction design. <i>Mathematics of Operations Research</i>, 6, pp. 58–73, 1981.（収入を最大にするオークション）<br>D. Lehmann, L.I. O’Callaghan, Y. Shoham. Truth revelation in rapid, approximately efficient combinatorial auctions. <i>Journal of the ACM</i>, 49, pp. 577–602, 2002.（貪欲な配り方）</p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// 3社の入札（会社1・2・3）
+const S0=[50,60,70],A0=[[0,.3,.5],[.4,0,.4],[0,0,0]];
+// (I − A) v = s を解く
+const solve=(A,s)=>{const n=s.length,M=A.map((r,i)=>[...r.map((a,j)=>(i===j?1:0)-a),s[i]]);
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];
+  for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}
+ return M.map((r,i)=>r[n]/r[i])};
+// 勝者 w の支払い：w の入札を決まった額 x にしたとき、勝てる最小の x
+const price=(A,s,w)=>{const o=[0,1,2].filter(j=>j!==w),f=x=>{const B=o.map(i=>o.map(j=>A[i][j])),t=o.map(i=>s[i]+A[i][w]*x);return solve(B,t)};
+ const a=f(0),b=f(1).map((v,k)=>v-a[k]);return Math.max(0,...a.map((v,k)=>v/(1-b[k])))};
+const C=['var(--ic)','var(--ec)','var(--nc)'],N=['会社1','会社2','会社3'],K=['i','e','n'];
+const row=(c,n,v,t,m)=>`<div class="b ${c}"><span>${n}</span><i style="--v:${Math.min(100,v/m*100)}"></i><span>${t}</span></div>`;
+// 図1：くり返し計算
+const el=$('c1');el.innerHTML='<svg role="img"></svg>';const svg=el.firstChild;let data=null;
+const draw=()=>{const W=svg.clientWidth;if(!W||!data)return;const H=300,L=44,R=14,T=14,B=44,ym=400;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const x=v=>L+v/20*(W-L-R),y=v=>H-B-Math.min(v,ym)/ym*(H-B-T);let s='';
+ for(const v of [0,100,200,300,400])s+=`<path d="M${L} ${y(v)}H${W-R}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4.5}" text-anchor="end" font-size="13" style="fill:var(--sub)">${v}</text>`;
+ for(const v of [0,5,10,15,20])s+=`<text x="${x(v)}" y="${H-B+20}" text-anchor="middle" font-size="13" style="fill:var(--sub)">${v}</text>`;
+ s+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle" font-size="13.5">くり返した回数</text>`;
+ [2,0,1].forEach(c=>{s+=`<path d="M${data.map((v,t)=>x(t)+' '+y(v[c])).join('L')}" fill="none" stroke="${C[c]}" stroke-width="2.5" stroke-linejoin="round"/>`});
+ svg.innerHTML=s};
+new ResizeObserver(draw).observe(svg);
+const kk=$('kk'),upd1=()=>{const k=+kk.value,A=A0.map(r=>r.map(a=>a*k)),sum=.8*k;$('kkv').textContent=k.toFixed(2);$('kks').textContent=sum.toFixed(2);
+ let v=[0,0,0];data=[v];for(let t=0;t<20;t++){v=[0,1,2].map(i=>S0[i]+A[i].reduce((q,a,j)=>q+a*v[j],0));data.push(v)}
+ svg.setAttribute('aria-label',`重みの倍率${k.toFixed(2)}でのくり返し計算。20回後の評価は会社1が${v[0].toFixed(1)}、会社2が${v[1].toFixed(1)}、会社3が70`);draw();
+ if(sum<1){const f=solve(A,S0),w=f.indexOf(Math.max(...f));$('kkt').innerHTML=`つり合いの点：会社1 = ${f[0].toFixed(1)}、会社2 = ${f[1].toFixed(1)}、会社3 = 70。<b>${N[w]}が勝ち、${price(A,S0,w).toFixed(1)} を払います。</b>`}
+ else $('kkt').innerHTML='<b>重みの合計が 1 以上です。</b>評価が増え続け、つり合う点がありません。'};
+kk.addEventListener('input',upd1);upd1();
+// 図2：会社2がごまかす
+const ts=$('ts'),rs=$('rs'),upd2=()=>{const t=+ts.value,r=+rs.value;$('tsv').textContent=t;$('rsv').textContent=r;
+ const tv=solve(A0,[50,t,70])[1],fv=solve(A0,[50,r,70]),win=fv[1]>=Math.max(fv[0],fv[2]),p=price(A0,S0,1);
+ const hv=solve(A0,[50,t,70]),hwin=hv[1]>=Math.max(hv[0],hv[2]),hu=hwin?tv-p:0,u=win?tv-p:0;
+ $('b2').innerHTML='<div class="g">'+fv.map((v,i)=>row(K[i],N[i],v,v.toFixed(1),200)).join('')+'</div>';
+ $('tst').innerHTML=(win?`会社2が勝ち、${p.toFixed(1)} を払います。本当の評価は ${tv.toFixed(1)} なので、得は <b>${u.toFixed(1).replace("-","−")}</b>。`:`会社2は負けます。得は <b>0</b>。`)+
+  ` 正直に申告した場合の得は <b>${hu.toFixed(1)}</b> です。`+(t===r?'':u<hu-1e-9?'<b>ごまかすと損をしました。</b>':'<b>ごまかしても得は増えません。</b>')};
+ts.addEventListener('input',upd2);rs.addEventListener('input',upd2);upd2();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>
