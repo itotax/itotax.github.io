@@ -7,7 +7,7 @@ Key facts:
 - Position: Professor, Kyoto University (since October 2020). Previously at Nagoya Institute of Technology (2003–2020; full professor from 2014) and JAIST (2001–2003).
 - Visiting positions: USC/ISI (2000–2001), Harvard University and MIT Center for Coordination Science (2005–2006), MIT Center for Collective Intelligence (2008–2010).
 - Selected awards: Prizes for Science and Technology by the Minister of MEXT (2013, 2026); MEXT Young Scientists' Prize (2007); JSPS Prize (2014); Best Paper Award at AAMAS 2006; 2023 Gregory Kersten GDN Journal Best Paper Award.
-- Service: board member of IFAAMAS; PC Chair of AAMAS 2013 and PRIMA 2009, General Chair of PRIMA 2014; Associate Member of the Science Council of Japan.
+- Service: board member of IFAAMAS; PC Chair of AAMAS 2013 and PRIMA 2009, General Chair of PRIMA 2014; Associate Member of the Science Council of Japan (since 2023; appointed for its 27th term in December 2026).
 - Identifiers: ORCID 0000-0001-5093-3886; DBLP pid 24/1535-1.
 - Contact: ito [at] i.kyoto-u.ac.jp
 
@@ -347,6 +347,7 @@ Bibliographic data for [1]–[23] follow https://takayuki-ito.com/publications.h
 - 2004: Super Creator Award, IPA Exploratory Software Creation Projects
 
 ## Recent news
+- 2026-12-28: 🏛️ Appointed as an Affiliate Member of the Science Council of Japan for its 27th term (decided on December 28, 2026; fields: Informatics and Economics).
 - 2026-12-26: Paper accepted: Tianyou Gao and Takayuki Ito, "Opinion-Regularized Influence Maximization," ACM Transactions on Knowledge Discovery from Data (TKDD), 2026
 - 2026-12-22: Paper accepted: Shun Okuhara and Takayuki Ito, "When Added Value Raises the Baseline: Selecting Mediator Interventions in Negotiation," Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027, Hanoi, Vietnam
 - 2026-12-22: Paper accepted: Shun Okuhara and Takayuki Ito and Pankaj Mishra, "Beyond the Fixed Agenda: Benchmarking Value Creation through Agenda Expansion in Automated Negotiation," Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027, Hanoi, Vietnam
@@ -366,7 +367,6 @@ Bibliographic data for [1]–[23] follow https://takayuki-ito.com/publications.h
 - 2026-10-03: 🎤 Special lecture: "Fundamentals and Applications of AI Agents: From Consensus-Building Support Systems to Societal Implementation" at the 206th Autumn Meeting (FY2026) of the Japan Society of Medical Imaging and Information Sciences (MII), Kyoto Prefectural University of Medicine, Kyoto.
 - 2026-10-01: 🎤 Invited talk: "HyperDemocracy: Large-scale Consensus Support Platform based on AI Agents" at the Workshop with Glen Weyl, Faculty of Law and Faculty of Economics North Building, Kyoto University.
 - 2026-09-29: 🎤 Invited talk: "Supporting Human Consensus Building with AI Agents and Future Prospects" at the 18th Kyoto University Graduate School of Government – JIAM Joint Seminar "Human Capabilities in the Age of AI", followed by a panel discussion, HORIBA Symposium Hall, Kyoto University.
-- 2026-09-25: Paper accepted: Guoqing Zhang and Rafik Hadfi and Takayuki Ito, "Physics-Informed Multi-Agent Coordination for Hospital Patient Flow Optimization," The 27th International Conference on Principles and Practice of Multi-Agent Systems (PRIMA 2026), 2026, Kumamoto, Japan
 
 ## Papers at top-tier conferences (AAAI, IJCAI, AAMAS, ACL, EMNLP, ICML, KDD, SIGMOD, ACM CI)
 - Shun Okuhara and Takayuki Ito. "When Added Value Raises the Baseline: Selecting Mediator Interventions in Negotiation." Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027), Findings, 2027.
