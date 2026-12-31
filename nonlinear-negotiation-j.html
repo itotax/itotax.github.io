@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>山がいくつもある交渉で、全員に良い合意を探すには — 伊藤孝行</title>
+<meta name="description" content="IJCAI 2007 の論文「Multi-issue Negotiation Protocol for Agents: Exploring Nonlinear Utility Spaces」のやさしい解説。論点どうしが影響し合う交渉で、各自が山の頂上を範囲で入札し、仲介者が重なりを探す仕組みを、2人の計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/nonlinear-negotiation-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="山がいくつもある交渉で、全員に良い合意を探すには">
+<meta property="og:description" content="IJCAI 2007 の論文「Multi-issue Negotiation Protocol for Agents: Exploring Nonlinear Utility Spaces」のやさしい解説。論点どうしが影響し合う交渉で、各自が山の頂上を範囲で入札し、仲介者が重なりを探す仕組みを、2人の計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/nonlinear-negotiation-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg button{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:40px}.seg button[aria-pressed=true]{background:var(--dis);color:var(--disink);border-color:var(--dis)}.seg button:focus-visible{outline:2px solid var(--ic);outline-offset:2px}
+label.ck{display:flex;align-items:center;gap:8px;margin-top:8px}label.ck input{width:20px;height:20px;accent-color:var(--ic)}#grid .cell{cursor:pointer}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>山がいくつもある交渉で、</span><span>全員に良い合意を探すには</span></h1>
+<p class="lead">車を共同で設計するとき、キャブレターの値打ちは、どのエンジンを選ぶかで大きく変わります。このように論点どうしが影響し合うと、交渉者の満足度は、山や谷がたくさんある「でこぼこ」の形になります。国際会議 IJCAI 2007 で発表されたこの論文は、各自が自分の山の頂上を探して入札し、仲介者が全員の入札が重なる場所を探す、という交渉の方法を提案しました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito, Mark Klein, Hiromitsu Hattori. Multi-issue Negotiation Protocol for Agents: Exploring Nonlinear Utility Spaces. IJCAI 2007, pp. 1347–1352.</p>
+<figure>
+<svg style="max-width:520px;margin:0 auto" viewBox="0 0 400 236" role="img" aria-label="20通りの契約について、エージェント1と2の満足度を棒で表した図。エージェント1のいちばん高い山は右寄りの契約にあるが、そこではエージェント2の満足度が低い。両者の合計がいちばん高いのは、真ん中より右の、2人とも中くらい以上の山がある契約。" id="hero"></svg>
+<figcaption>説明のための例。20通りの契約について、2人の満足度を棒で表しました。エージェント1の最高点（右寄り）では、エージェント2の満足度は低めです。2人の合計がいちばん大きいのは、色を付けた2つの契約です。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>論点どうしが影響し合う交渉では、満足度が<b>山や谷の多い形</b>になり、少しずつ改善していく従来の方法は、途中の小さな山で止まってしまいます。</li>
+<li>提案法では、各自が自分の満足度の<b>山の頂上を探し、その周りの範囲をまとめて入札</b>します。仲介者は、<b>全員の入札が重なる範囲</b>のうち、合計がいちばん大きいものを選びます。</li>
+<li>4人・論点10個の実験では、従来の方法は最善の<b>約4割</b>しか達成できませんでしたが、提案法は<b>約8割</b>に達しました。</li>
+<li>入札の組み合わせは人数とともに爆発的に増えるので、<b>計算時間</b>と<b>合意の良さ</b>の間に、かね合いがあります。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">部品どうしの相性がある交渉</a></li><li><a href="#s2">まず言葉の準備</a></li><li><a href="#s3">でこぼこの満足度</a></li><li><a href="#s4">2人の小さな例</a></li><li><a href="#s5">少しずつ改善する方法の弱点</a></li><li><a href="#s6">入札で交渉する方法</a></li><li><a href="#s7">計算の量という壁</a></li><li><a href="#s8">実験の結果</a></li><li><a href="#s9">オークションとどこが違うか</a></li><li><a href="#s10">信じてよい範囲</a></li><li><a href="#s11">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 部品どうしの相性がある交渉</h2>
+<p>交渉では、たいてい決めることが複数あります。家を借りるなら家賃・入居日・契約期間、仕事を頼むなら値段・納期・品質です。</p>
+<p>それまでの研究のほとんどは、論点が<b>互いに独立</b>だと考えていました。家賃が安いとうれしい、入居日が早いとうれしい、それぞれの満足度を<b>足し算</b>すれば全体の満足度になる、という考え方です。この場合、論点ごとに一番よい値を選んでいけば、全体でも一番よくなります。</p>
+<p>しかし現実はそうとは限りません。車の設計で、キャブレターの値打ちとエンジンの値打ちを、別々に足すことはできません。<b>組み合わせの相性</b>で値打ちが決まるからです。会議の日程調整でも、「月曜の午前」は良くても「月曜の午後」は困る、といった組み合わせの好みがあります。この論文は、このような<b>論点が影響し合う交渉</b>を扱います。</p>
+
+<h2 id="s2">2. まず言葉の準備</h2>
+<h3>エージェント</h3><p>人の代わりに交渉するプログラムです。この論文では、<i>n</i> 人のエージェントが1つの契約に合意しようとします。</p>
+<h3>論点と契約</h3><p>決めることを<b>論点</b>と呼びます。各論点は 0 から <i>X</i> までの整数の値をとります（実験では 0〜9）。全部の論点の値を決めたものが<b>契約</b>です。論点が2つなら、契約は (論点1の値, 論点2の値) の組になります。</p>
+<h3>効用</h3><p>契約に対する満足度を数で表したものです。</p>
+<h3>制約</h3><p>この論文では、効用を<b>制約</b>の組み合わせで表します。制約は「論点1が 3〜7 で、かつ論点2が 4〜6 なら 55 点」のように、<b>範囲と点数</b>の組です。契約がその範囲に入っていれば、点数がもらえます。</p>
+<figure><svg style="max-width:320px;margin:0 auto" viewBox="0 0 220 200" role="img" aria-label="横軸が論点1、縦軸が論点2の格子。論点1が3から7、論点2が4から6の長方形に色が付いていて、55点と書いてある。" id="cfig"></svg>
+<figcaption>論文の図1の制約。論点1が 3〜7、論点2が 4〜6 の範囲（色の付いた長方形）に入る契約は、55 点もらえます。</figcaption></figure>
+<p>エージェントの効用は、<b>その契約が満たす制約の点数の合計</b>です。制約はエージェントごとに違い、相手には見せません。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo movablelimits="false">∑</mo><mrow><msub><mi>c</mi><mi>k</mi></msub><mtext>が契約 </mtext><mi>s</mi><mtext> で満たされる</mtext></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>c</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow></math></div>
+<h3>目標：合計を最大にする</h3><p>この論文の交渉は、<b>全員の効用の合計がいちばん大きい契約</b>を探します。合計が最大の契約では、誰かの効用を上げるには、ほかの誰かの効用を下げるしかありません（パレート最適）。</p>
+<div class="eq mj"><math display="block"><mrow><munder><mrow><mi>arg</mi><mo lspace="0.17em" rspace="0">max</mo></mrow><mi>s</mi></munder><munder><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>N</mi></mrow></munder><msub><mi>u</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></math><span class="no">論文の式(1)</span></div>
+
+<h2 id="s3">3. でこぼこの満足度</h2>
+<p>制約を足し合わせた効用は、たくさんの制約が重なる所が<b>山</b>に、どの制約も満たさない所が<b>谷</b>になります。論点が独立なときの効用は、平らな板を傾けたような形で、頂上は1つだけでした。ところが論点が影響し合うと、<b>頂上がいくつもある</b>でこぼこの形になります。これを<b>非線形な効用</b>といいます。</p>
+<p>しかも、契約の数は膨大です。論点が10個で、それぞれ10通りの値をとるなら、契約は 10<sup>10</sup> 通り（100億通り）あります。エージェント自身も、全部の契約の効用を調べることはできません。</p>
+<p>1人で自分の最高点を探すだけなら、焼きなまし法などの最適化の手法が使えます。でも全員の合計を最大にするには、全員の効用を誰かに見せなければなりません。交渉相手に手の内を全部見せることは、ふつうありません。そこで、<b>手の内を全部は見せずに、合計の大きい契約を探す</b>方法が必要になります。</p>
+
+<h2 id="s4">4. 2人の小さな例</h2>
+<p>ここからは、この記事で作った小さな例で考えます。論点は2つ（それぞれ 0〜9）、エージェントは2人です。各エージェントは3つずつ制約を持っています。</p>
+<div class="scroll"><table><thead><tr><th>エージェント</th><th>制約の範囲</th><th class="r">点数</th></tr></thead><tbody>
+<tr><td rowspan="3"><span class="key i">エージェント1</span></td><td>論点1が 3〜7、論点2が 4〜6</td><td class="r">55</td></tr>
+<tr><td>論点1が 0〜2</td><td class="r">30</td></tr>
+<tr><td>論点2が 0〜3</td><td class="r">20</td></tr>
+<tr><td rowspan="3"><span class="key e">エージェント2</span></td><td>論点1が 5〜9、論点2が 5〜9</td><td class="r">50</td></tr>
+<tr><td>論点1が 0〜4、論点2が 0〜4</td><td class="r">40</td></tr>
+<tr><td>論点2が 6〜9</td><td class="r">15</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">いくつかの契約で、効用を計算してみます。</p>
+<div class="scroll"><table><thead><tr><th>契約 (論点1, 論点2)</th><th class="r"><span class="key i">エージェント1</span></th><th class="r"><span class="key e">エージェント2</span></th><th class="r">合計</th></tr></thead><tbody>
+<tr><td>(1, 2)</td><td class="r">30 + 20 = 50</td><td class="r">40</td><td class="r">90</td></tr>
+<tr><td>(6, 5)</td><td class="r">55</td><td class="r">50</td><td class="r">105</td></tr>
+<tr><td>(6, 6)</td><td class="r">55</td><td class="r">50 + 15 = 65</td><td class="r"><b>120</b></td></tr>
+<tr><td>(8, 8)</td><td class="r">0</td><td class="r">50 + 15 = 65</td><td class="r">65</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">100通りの契約を全部調べると、合計の最大は <b>120</b> で、(5, 6)、(6, 6)、(7, 6) の3つです。エージェント1には山が2つ（55 点の山と、50 点の山）、エージェント2にも山が2つ（65 点の山と、40 点の山）あります。</p>
+
+<h2 id="s5">5. 少しずつ改善する方法の弱点</h2>
+<p>比較のために、論文は<b>山登り</b>と呼ぶ方法を使いました。仲介者が案を1つ出し、それを少しずつ変えていく方法です。</p>
+<ol><li>仲介者が、でたらめに選んだ契約を最初の案にする。</li><li>論点を1つ選び、その値を別の値に変えた案を出す。</li><li><b>全員が受け入れたら</b>、新しい案に乗り換える。</li><li>どの論点のどの値も、1回ずつ試したら終わり。</li></ol>
+<p>論点が独立なら、この方法でほぼ最善に届きます。論点ごとに一番よい値を選べばよいからです。しかし、でこぼこの効用では違います。下の図で確かめてみましょう。</p>
+<figure><p class="ft">マスを選んで、山登りがどこで止まるかを見る</p>
+<div class="seg" role="group" aria-label="表示する効用"><button type="button" data-v="0" aria-pressed="false">エージェント1</button><button type="button" data-v="1" aria-pressed="false">エージェント2</button><button type="button" data-v="2" aria-pressed="true">合計</button></div>
+<label class="ck"><input type="checkbox" id="showbid"> 入札（第6節）を重ねて表示する</label>
+<svg id="grid" viewBox="0 0 340 352" style="max-width:460px;margin:8px auto 0" role="img" aria-label="論点1と論点2の10×10の格子。各マスに効用の値が書いてある。"></svg>
+<p id="gt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>マスの数字と色の濃さは効用です。マスを選ぶ（タップする）と、そこを最初の案として山登りをした道筋を表示します。この図では「受け入れる」を「誰も効用が下がらない」としています。</figcaption></figure>
+<p>たとえば (1, 2) から始めると、(2, 3) で止まり、合計は <b>90</b> です。どちらかの論点を1つだけ動かすと、必ずどちらかのエージェントの効用が下がるからです。(8, 8) から始めると (9, 9) で止まり、合計は <b>65</b> にしかなりません。100マスのどこから始めても、最善の 120 に届くのは <b>20マス</b>だけです。</p>
+<p>全員にとってもっと良い契約が別の場所にあっても、<b>誰か1人が小さな山の頂上に着いた時点で、交渉が進まなくなる</b>のです。</p>
+
+<h2 id="s6">6. 入札で交渉する方法</h2>
+<p>論文が提案するのは、次の4ステップの方法です。</p>
+<ol class="steps i"><li><b>サンプリング</b><br>自分の効用を、でたらめな点でいくつか調べる</li><li><b>調整</b><br>各点から、近くの山の頂上まで登る</li><li><b>入札</b><br>頂上の周りの範囲を、点数と一緒に出す</li><li class="d"><b>合意点探し</b><br>仲介者が、全員の入札が重なる範囲を選ぶ</li></ol>
+<h3>ステップ1・2：山の頂上を探す</h3>
+<p>各エージェントは、自分の効用をでたらめな点で調べ、そこから焼きなまし法で<b>近くの山の頂上</b>まで登ります。焼きなまし法を長く走らせすぎると、どの点からも一番高い山に行ってしまうので、短く走らせて<b>近くの山</b>で止めるのがコツです。こうして、いくつもの山の頂上が見つかります。</p>
+<h3>ステップ3：範囲で入札する</h3>
+<p>見つけた頂上で満たしている制約の範囲が<b>全部重なる部分</b>を、1つの入札にします。その範囲の中なら、どの契約でも同じ点数になるからです。点数が<b>最低ライン</b>（留保値）より低い入札は出しません。</p>
+<p>例でやってみます。最低ラインは 30 点とします。</p>
+<div class="scroll"><table><thead><tr><th>エージェント</th><th>見つかった頂上で満たす制約</th><th>入札する範囲</th><th class="r">点数</th></tr></thead><tbody>
+<tr><td rowspan="2"><span class="key i">エージェント1</span></td><td>55 点の制約</td><td>論点1が 3〜7、論点2が 4〜6</td><td class="r">55</td></tr>
+<tr><td>30 点と 20 点の制約</td><td>論点1が 0〜2、論点2が 0〜3</td><td class="r">50</td></tr>
+<tr><td rowspan="2"><span class="key e">エージェント2</span></td><td>50 点と 15 点の制約</td><td>論点1が 5〜9、論点2が 6〜9</td><td class="r">65</td></tr>
+<tr><td>40 点の制約</td><td>論点1が 0〜4、論点2が 0〜4</td><td class="r">40</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">山の頂上だけでなく、<b>頂上の周りの範囲</b>を出すのがポイントです。1点だけを出すと、相手の入札と重なる可能性がとても小さくなります。</p>
+<h3>ステップ4：重なる範囲を探す</h3>
+<p>仲介者は、<b>各エージェントから1つずつ</b>入札を選んだ組み合わせのうち、範囲が重なるものを探します。重なる組み合わせが複数あれば、点数の合計がいちばん大きいものを選びます。</p>
+<div class="scroll"><table><thead><tr><th>エージェント1の入札</th><th>エージェント2の入札</th><th>重なる範囲</th><th class="r">合計</th></tr></thead><tbody>
+<tr><td>55（3〜7, 4〜6）</td><td>65（5〜9, 6〜9）</td><td>論点1が 5〜7、論点2が 6</td><td class="r"><b>120</b></td></tr>
+<tr><td>55（3〜7, 4〜6）</td><td>40（0〜4, 0〜4）</td><td>論点1が 3〜4、論点2が 4</td><td class="r">95</td></tr>
+<tr><td>50（0〜2, 0〜3）</td><td>40（0〜4, 0〜4）</td><td>論点1が 0〜2、論点2が 0〜3</td><td class="r">90</td></tr>
+<tr><td>50（0〜2, 0〜3）</td><td>65（5〜9, 6〜9）</td><td>重ならない</td><td class="r">—</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">こうして、山登りでは届かなかった最善の 120 が見つかります。第5節の図で「入札を重ねて表示する」を選ぶと、入札の範囲と、選ばれた重なり（太枠）が見られます。</p>
+<p>2人とも、自分の効用の式そのものは見せていません。見せたのは「この範囲なら何点」という入札だけです。なお論文では、勝った入札の点数を仲介者に払う決まりにしていますが、選ばれる契約が全員の合計を最大にするのは、<b>全員が正直に入札する</b>と仮定した場合です。</p>
+<div class="box"><p><b>理論上は、必ず最善の契約が見つかる</b></p><p>もし各エージェントが全部の契約を調べ、最低ラインを 0 にして入札すれば、入札は効用の全体をそのまま表します。仲介者が全部の組み合わせを調べれば、合計が最大の契約が必ず見つかります。ただし、これは契約の数が少ないときにしか現実的ではありません。</p></div>
+
+<h2 id="s7">7. 計算の量という壁</h2>
+<p>仲介者が調べる組み合わせの数は、<b>1人あたりの入札数を、人数の回数だけかけた数</b>です。1人 50 件ずつなら、2人で 2,500 通り、4人で 625 万通りです。人数が増えると、あっという間に計算できなくなります。</p>
+<p>論文の計算機では、組み合わせが約 <b>640 万通り</b>までなら、待てる時間で答えが出ました。そこで、1人あたりの入札数に上限を設けます。上限を超えた分は、点数の低い入札から捨てます。</p>
+<figure><p class="ft">人数と論点の数を変えて、入札が上限に収まるかを見る</p>
+<label for="na">エージェントの人数 = <b id="nav"></b></label><input type="range" id="na" min="2" max="5" step="1" value="4">
+<label for="ni">論点の数 = <b id="niv"></b></label><input type="range" id="ni" min="2" max="10" step="1" value="4">
+<div class="bars wide" id="b3" style="margin-top:14px"></div>
+<p id="bt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>上限は、640 万の「人数乗根」です（4人なら 640 万の4乗根 ≈ 50 件）。1人あたりの入札数は、論文の表2の実測値です。</figcaption></figure>
+<p>4人の場合、上限は1人 50 件です。ところが論点が4個になると、1人あたり 114 件の入札が出るので、半分以上を捨てることになります。<b>捨てた入札の中に、最善の契約があったかもしれません。</b>入札数の上限は、計算時間と合意の良さの<b>かね合い</b>を決めるつまみなのです。</p>
+
+<h2 id="s8">8. 実験の結果</h2>
+<p>論文は、でたらめに作った効用で、条件ごとに100回ずつ交渉させました。効用の合計を最大にする契約は焼きなまし法で別に求め、それに対して何割を達成できたか（<b>最適率</b>）で比べています。</p>
+<h3>論点が独立なとき：山登りで十分</h3>
+<p>独立な論点（各論点についての制約だけ）では、山登りでも最適率が 0.97〜0.998 と、ほぼ最善でした（4人、論点1〜10個、論文の表1）。</p>
+<h3>論点が影響し合うとき：提案法が2倍</h3>
+<p>複数の論点にまたがる制約を入れると、話は一変します。4人・論点10個では、<b>山登りは最善の約4割</b>しか達成できませんでした。<b>提案法は約8割</b>で、山登りの2倍です。各エージェントが複数の山を入札するので、全員にとって良い契約が見つかりやすいのです。</p>
+<p>そのかわり、提案法は計算に時間がかかります。山登りの計算量は論点の数に比例して増えるだけですが、提案法の合意点探しは指数的に増えます。論点が5個を超えると最適率が下がり始めるのは、入札の上限で捨てる入札が増えるためです。それでも、論点8個程度までは、人数によって<b>9割以上</b>の最適率でした（論文の図7）。</p>
+<h3>たくさん調べるほど、合意に失敗しやすくなる</h3>
+<p>サンプリングの点を増やすと、最適率は上がりました。ところが意外なことに、<b>合意できない割合も増えました</b>。</p>
+<div class="scroll"><table><thead><tr><th>論点の数</th><th class="r">100点ずつ</th><th class="r">200点ずつ</th><th class="r">500点ずつ</th><th class="r">900点ずつ</th></tr></thead><tbody>
+<tr><td>4</td><td class="r">2%</td><td class="r">1%</td><td class="r">1%</td><td class="r">3%</td></tr>
+<tr><td>6</td><td class="r">4%</td><td class="r">11%</td><td class="r">13%</td><td class="r">19%</td></tr>
+<tr><td>8</td><td class="r">9%</td><td class="r">8%</td><td class="r">13%</td><td class="r">19%</td></tr>
+<tr><td>10</td><td class="r">7%</td><td class="r">11%</td><td class="r">26%</td><td class="r">31%</td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の表3から抜粋。合意に失敗した交渉の割合。列は、論点1個あたりのサンプリングの点の数です。</p>
+<p>たくさん調べると、各エージェントは<b>高いけれど細い山</b>を見つけやすくなります。入札の数には上限があるので、細い山ばかり入札すると、自分の効用のうち狭い範囲しかカバーできません。その結果、ほかのエージェントの入札と重ならなくなるのです。</p>
+
+<h2 id="s9">9. オークションとどこが違うか</h2>
+<p>入札を集めて組み合わせを選ぶ点は、複数の品物をまとめて売る<b>組合せオークション</b>に似ています。でも中身は逆です。</p>
+<div class="two" style="margin:24px 0"><div><h3 class="key n">組合せオークション</h3><p><b>分け合う問題</b>。1つの品物の勝者は1人だけ。全員が勝つ必要はない。</p></div><div><h3 class="key i">この論文の交渉</h3><p><b>重ね合わせる問題</b>。1つの契約に、<b>全員</b>が入札していなければならない。</p></div></div>
+<p>そのため、組合せオークションのための速い計算方法は、そのままでは使えません。制約を満たす点数の合計を最大にする「制約最適化」の手法も、「全員から1つずつ入札を選ぶ」という条件を扱えません。論文は、これを<b>新しい種類の問題</b>だと位置づけています。</p>
+
+<h2 id="s10">10. 信じてよい範囲</h2>
+<ul><li><b>コンピュータで作った効用での実験です。</b>実際の交渉相手の好みで試したものではありません。</li><li><b>正直な入札を前提にしています。</b>点数を水増しして得をしようとするエージェントへの対策は、この論文では扱っていません。</li><li><b>人数と論点が増えると計算が大変です。</b>合意点探しの計算量は指数的に増え、入札の上限で良い契約を見逃すことがあります。</li><li><b>最善の値も近似です。</b>比べる基準の「最善の契約」も、論点が多いと全部は調べられないので、焼きなまし法で求めています。</li><li><b>比較の相手は1種類です。</b>主に山登りとの比較で、山登りを何回もやり直して一番良い結果を選ぶ方法も考えられますが、「誰にとっての一番か」を決める難しさがあると論文は述べています。</li></ul>
+<p>論文は今後の課題として、入札と合意点探しの速い近似の方法や、何回かに分けて入札するやり方を挙げています。この論文を出発点に、論点が影響し合う交渉の研究が広がっていきました。</p>
+
+<h2 id="s11">11. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>論点が独立なとき、山登りでほぼ最善に届くのはなぜですか？</summary><p>効用が論点ごとの足し算なので、論点ごとに一番よい値を選んでいけば、全体でもほぼ一番よくなるからです。でこぼこの効用では、1つの論点だけを動かすと必ず誰かの効用が下がる場所（小さな山の頂上）で止まってしまいます。</p></details>
+<details><summary>第4節の例で、エージェント1に「論点2が 6〜9 なら 30 点」という制約が加わったら、合計の最大はいくつになりますか？</summary><p>(5〜7, 6) では、エージェント1が 55 + 30 = 85、エージェント2が 65 なので、合計 <b>150</b> です。ほかの契約はこれより小さくなります（たとえば (8, 8) は 30 + 65 = 95）。</p></details>
+<details><summary>エージェント1が「論点1が 0〜2、論点2が 3〜5」、エージェント2が「論点1が 0〜1、論点2が 2〜4」の範囲で入札しました。重なりますか？</summary><p>重なります。重なる範囲は「論点1が 0〜1、論点2が 3〜4」です。たとえば契約 (1, 4) は、どちらの入札の範囲にも入っています（論文の脚注の例）。</p></details>
+<details><summary>サンプリングの点を増やしたのに、合意できない交渉が増えたのはなぜですか？</summary><p>点を増やすと、高いけれど細い山を見つけやすくなります。入札の数には上限があるので、細い範囲の入札ばかりになり、自分の効用の狭い部分しかカバーできません。そのため、ほかのエージェントの入札と重なりにくくなります。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（名古屋工業大学）, Mark Klein, Hiromitsu Hattori（MIT）. Multi-issue Negotiation Protocol for Agents: Exploring Nonlinear Utility Spaces. <i>Proceedings of the Twentieth International Joint Conference on Artificial Intelligence (IJCAI 2007)</i>, pp. 1347–1352, 2007（インド・ハイデラバード）. <a href="https://ijcai.org/proceedings/2007/0217.pdf">論文 PDF（IJCAI）</a></p>
+<p class="src">本文の数値は、論文の PDF と照合しました。第4〜6節の2人の例と冒頭の図は、この記事で作った説明用の例です。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>H. Raiffa. <i>The Art and Science of Negotiation</i>. Belknap Press, 1982.（仲介者が1つの案を改善していく交渉）<br>M. Klein, P. Faratin, H. Sayama, Y. Bar-Yam. Negotiating complex contracts. <i>Group Decision and Negotiation</i>, 12(2), pp. 58–73, 2003.（論点が影響し合う交渉の難しさ）<br>T. Sandholm, S. Suri, A. Gilpin, D. Levine. Winner determination in combinatorial auction generalizations. AAMAS 2002, pp. 69–76.（組合せオークションの勝者決定）</p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// 冒頭の図：20通りの契約での2人の満足度
+{const a=[1,1,3,3,1,0,0,5,5,2,0,0,4,4,4,1,0,6,1,0],b=[0,4,4,0,0,2,2,1,0,0,3,0,5,5,1,0,0,2,0,0],bw=17,x0=40,h=11;let s='';
+ const best=a.map((v,k)=>v+b[k]),m=Math.max(...best);
+ a.forEach((v,k)=>{if(best[k]===m)s+=`<rect x="${x0+k*bw}" y="6" width="${bw}" height="204" fill="var(--pale)"/>`});
+ [[a,'var(--ic)',96,'エージェント1'],[b,'var(--ec)',196,'エージェント2']].forEach(([d,c,base,n])=>{s+=`<path d="M${x0} ${base}H${x0+20*bw}" stroke="var(--rule)"/><text x="${x0-6}" y="${base-30}" text-anchor="end" font-size="12" style="fill:var(--sub)" transform="rotate(-90 ${x0-6} ${base-30})">${n}</text>`;
+  d.forEach((v,k)=>{if(v)s+=`<rect x="${x0+k*bw+2}" y="${base-v*h}" width="${bw-4}" height="${v*h}" fill="${c}"/>`})});
+ s+=`<text x="${x0+10*bw}" y="228" text-anchor="middle" font-size="13" style="fill:var(--sub)">契約（20通り）</text>`;$('hero').innerHTML=s}
+// 制約の図
+{let s='';const o=30,c=17,Y=v=>170-(v+1)*c;for(let i=0;i<=10;i++){s+=`<path d="M${o+i*c} ${Y(9)} V170" stroke="var(--rule)"/><path d="M${o} ${170-i*c}H${o+10*c}" stroke="var(--rule)"/>`}
+ s+=`<rect x="${o+3*c}" y="${Y(6)}" width="${5*c}" height="${3*c}" fill="var(--ic)" fill-opacity=".35" stroke="var(--ic)" stroke-width="2"/><text x="${o+5.5*c}" y="${Y(6)+2*c-2}" text-anchor="middle" font-size="15" font-weight="700">55</text>`;
+ for(let i=0;i<10;i++)s+=`<text x="${o+i*c+c/2}" y="184" text-anchor="middle" font-size="10" style="fill:var(--sub)">${i}</text><text x="${o-5}" y="${Y(i)+c/2+3.5}" text-anchor="end" font-size="10" style="fill:var(--sub)">${i}</text>`;
+ s+=`<text x="${o+5*c}" y="198" text-anchor="middle" font-size="12">論点1</text><text x="8" y="${Y(5)}" font-size="12" transform="rotate(-90 8 ${Y(5)})" text-anchor="middle">論点2</text>`;$('cfig').innerHTML=s}
+// 2人の例
+const C=[[{x:[3,7],y:[4,6],w:55},{x:[0,2],y:[0,9],w:30},{x:[0,9],y:[0,3],w:20}],[{x:[5,9],y:[5,9],w:50},{x:[0,4],y:[0,4],w:40},{x:[0,9],y:[6,9],w:15}]];
+const u=(i,x,y)=>C[i].reduce((s,c)=>s+(x>=c.x[0]&&x<=c.x[1]&&y>=c.y[0]&&y<=c.y[1]?c.w:0),0),U=[(x,y)=>u(0,x,y),(x,y)=>u(1,x,y),(x,y)=>u(0,x,y)+u(1,x,y)];
+const bids=[[{x:[3,7],y:[4,6],w:55},{x:[0,2],y:[0,3],w:50}],[{x:[5,9],y:[6,9],w:65},{x:[0,4],y:[0,4],w:40}]];
+const climb=(x,y)=>{let p=[x,y];const path=[p];for(const i of [0,1])for(let j=0;j<10;j++){const q=[...p];q[i]=j;if(q[i]!==p[i]&&u(0,...q)>=u(0,...p)&&u(1,...q)>=u(1,...p)){p=q;path.push(p)}}return path};
+let view=2,start=null;const g=$('grid'),o=34,c=30,Y=v=>10+(9-v)*c,X=v=>o+v*c;
+const drawG=()=>{const f=U[view],mx=view===2?120:65;let s='';
+ for(let x=0;x<10;x++)for(let y=0;y<10;y++){const v=f(x,y),p=Math.round(v/mx*85);s+=`<rect class="cell" data-x="${x}" data-y="${y}" x="${X(x)}" y="${Y(y)}" width="${c}" height="${c}" fill="color-mix(in srgb, ${view===1?'var(--ec)':'var(--ic)'} ${p}%, var(--bg))" stroke="var(--bg)"/><text x="${X(x)+c/2}" y="${Y(y)+c/2+4}" text-anchor="middle" font-size="11" pointer-events="none" style="fill:${p>50?'#fff':'var(--ink)'}">${v}</text>`}
+ for(let i=0;i<10;i++)s+=`<text x="${X(i)+c/2}" y="${Y(-1)+16}" text-anchor="middle" font-size="11" style="fill:var(--sub)">${i}</text><text x="${o-6}" y="${Y(i)+c/2+4}" text-anchor="end" font-size="11" style="fill:var(--sub)">${i}</text>`;
+ s+=`<text x="${X(5)}" y="${Y(-1)+34}" text-anchor="middle" font-size="12.5">論点1</text><text x="9" y="${Y(4.5)}" font-size="12.5" text-anchor="middle" transform="rotate(-90 9 ${Y(4.5)})">論点2</text>`;
+ const R=(b,st,w,d)=>`<rect x="${X(b.x[0])+w/2}" y="${Y(b.y[1])+w/2}" width="${(b.x[1]-b.x[0]+1)*c-w}" height="${(b.y[1]-b.y[0]+1)*c-w}" fill="none" stroke="${st}" stroke-width="${w}" ${d?'stroke-dasharray="6 4"':''} pointer-events="none"/>`;
+ if($('showbid').checked){bids[0].forEach(b=>s+=R(b,'var(--ic)',2.5,1));bids[1].forEach(b=>s+=R(b,'var(--ec)',2.5,1));s+=R({x:[5,7],y:[6,6]},'var(--dis)',3.5,0)}
+ if(start){const P=climb(...start),pt=p=>`${X(p[0])+c/2} ${Y(p[1])+c/2}`;s+=`<path d="M${P.map(pt).join('L')}" fill="none" stroke="var(--dis)" stroke-width="3" pointer-events="none"/>`;
+  s+=`<circle cx="${X(P[0][0])+c/2}" cy="${Y(P[0][1])+c/2}" r="7" fill="var(--bg)" stroke="var(--dis)" stroke-width="3" pointer-events="none"/>`;const e=P[P.length-1];s+=`<circle cx="${X(e[0])+c/2}" cy="${Y(e[1])+c/2}" r="7" fill="var(--dis)" pointer-events="none"/>`;
+  const t=U[2](...e);$('gt').innerHTML=`(${start.join(", ")}) から始めると、(${e.join(", ")}) で止まります。合計は <b>${t}</b>（エージェント1：${u(0,...e)}、エージェント2：${u(1,...e)}）。`+(t===120?'<b>最善の 120 に届きました。</b>':`最善の 120 には届きません。`)}
+ else $('gt').innerHTML='マスを選ぶと、山登りの道筋を表示します。';
+ if($('showbid').checked)$('gt').innerHTML+=' 点線は入札の範囲（青：エージェント1、橙：エージェント2）、太枠は選ばれた重なり（合計 120）です。';
+ g.innerHTML=s};
+g.addEventListener('click',e=>{const r=e.target.closest('.cell');if(!r)return;start=[+r.dataset.x,+r.dataset.y];drawG()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{view=+b.dataset.v;document.querySelectorAll('.seg button').forEach(z=>z.setAttribute('aria-pressed',z===b));drawG()}));
+$('showbid').addEventListener('change',drawG);start=[1,2];drawG();
+// 入札数の上限
+const T2={2:14,3:49,4:114,5:193,6:274,7:338,8:393,9:448,10:493};
+const na=$('na'),ni=$('ni'),row=(c,n,v,t,m)=>`<div class="b ${c}"><span>${n}</span><i style="--v:${Math.min(100,v/m*100)}"></i><span>${t}</span></div>`;
+const upd=()=>{const n=+na.value,k=+ni.value,L=Math.floor(6400000**(1/n)+1e-9),B=T2[k],m=Math.max(L,B,60);$('nav').textContent=n;$('niv').textContent=k;
+ $('b3').innerHTML='<div class="g">'+row('n','上限（1人あたり）',Math.min(L,m),L.toLocaleString(),m)+row(B>L?'e':'i','出る入札（1人あたり）',B,B,m)+'</div>';
+ $('bt').innerHTML=B>L?`<b>上限を超えます。</b>1人あたり ${B} 件のうち、点数の低い ${B-L} 件を捨てます。`:`<b>上限に収まります。</b>全部の入札を調べられます。`};
+na.addEventListener('input',upd);ni.addEventListener('input',upd);upd();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>
