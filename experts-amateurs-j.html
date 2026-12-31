@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>本物か偽物か、目利きに正直に言ってもらう仕組み — 伊藤孝行</title>
+<meta name="description" content="AAMAS 2002 の論文「Designing an Auction Protocol under Asymmetric Information on Nature's Selection」のやさしい解説。品物の品質を専門家だけが知っているオークションで、専門家に本当のことを言わせる仕組みを、計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/experts-amateurs-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="本物か偽物か、目利きに正直に言ってもらう仕組み">
+<meta property="og:description" content="AAMAS 2002 の論文「Designing an Auction Protocol under Asymmetric Information on Nature's Selection」のやさしい解説。品物の品質を専門家だけが知っているオークションで、専門家に本当のことを言わせる仕組みを、計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/experts-amateurs-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg button{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:40px}.seg button[aria-pressed=true]{background:var(--dis);color:var(--disink);border-color:var(--dis)}.seg button:focus-visible{outline:2px solid var(--ic);outline-offset:2px}
+label.ck{display:flex;align-items:center;gap:8px;margin-top:8px}label.ck input{width:20px;height:20px;accent-color:var(--ic)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:15.5px;margin-top:8px}label.rb{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:15.5px}label.rb input{width:18px;height:18px;accent-color:var(--ic)}
+#pt select{font:inherit;font-size:14.5px;padding:5px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);min-height:36px}#pt td{vertical-align:middle}.sub{color:var(--sub);font-size:13.5px}
+.tag{margin-left:6px;white-space:nowrap}.pd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:15px}.pmx th,.pmx td{text-align:center}.pmx td.on{background:var(--dis);color:var(--disink);font-weight:700}
+@media(max-width:620px){.pd{grid-template-columns:minmax(0,1fr)}#pt{font-size:13.5px}#pt th,#pt td{padding:7px 3px}#pt select{font-size:13.5px;padding:4px 2px}.tag{display:block;margin:2px 0 0}#pt th:first-child,#pt td:first-child{width:26px;min-width:0}.dt{display:none}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>本物か偽物か、</span><span>目利きに正直に</span><span>言ってもらう仕組み</span></h1>
+<p class="lead">ネットオークションに絵が出品されました。本物なら高く、偽物なら安い品です。でも本物かどうかを見分けられるのは、一部の目利きだけ。目利きは、黙っていれば安く買えるかもしれないので、わざわざ本当のことを言いません。国際会議 AAMAS 2002 で発表されたこの論文は、<b>目利きにとって本当のことを言うのがいちばん得になる</b>オークションを作りました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito, Makoto Yokoo, Shigeo Matsubara. Designing an Auction Protocol under Asymmetric Information on Nature's Selection. AAMAS 2002, pp. 61–68.<br>原論文：<a href="https://doi.org/10.1145/544741.544759">DOI: 10.1145/544741.544759</a>・<a href="papers/itota-aamas2002.pdf">PDF</a></p>
+<figure>
+<svg style="max-width:480px;margin:0 auto" viewBox="0 0 360 210" role="img" aria-label="中央に額縁の絵があり、左の目利き2人には絵が本物か偽物かが見え、右の素人2人と主催者には見えない様子の図。">
+<rect x="150" y="30" width="60" height="74" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="158" y="38" width="44" height="58" fill="var(--pale)"/><text x="180" y="74" text-anchor="middle" font-size="22" font-weight="700">?</text>
+<text x="180" y="124" text-anchor="middle" font-size="13">出品された絵</text>
+<g fill="var(--ic)"><circle cx="66" cy="56" r="17"/><circle cx="66" cy="120" r="17"/></g>
+<g fill="var(--nc)"><circle cx="294" cy="56" r="17"/><circle cx="294" cy="120" r="17"/></g>
+<g stroke="var(--ic)" stroke-width="2.2" fill="none"><path d="M86 60L144 66"/><path d="M86 116L144 86"/></g>
+<g stroke="var(--nc)" stroke-width="2.2" fill="none" stroke-dasharray="5 5"><path d="M274 60L216 66"/><path d="M274 116L216 86"/></g>
+<text x="66" y="164" text-anchor="middle" font-size="13" font-weight="700">専門家（目利き）</text><text x="66" y="182" text-anchor="middle" font-size="12.5">本物か偽物かがわかる</text>
+<text x="294" y="164" text-anchor="middle" font-size="13" font-weight="700">素人・主催者</text><text x="294" y="182" text-anchor="middle" font-size="12.5">見分けられない</text>
+</svg>
+<figcaption>この論文の状況。品物の品質（本物か偽物か）を知っているのは専門家だけで、素人も、オークションの主催者も知りません。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>品物の品質を<b>専門家だけが知っていて、素人と主催者は知らない</b>オークションを考えます。</li>
+<li>素人は「本物なら6,000ドル、偽物なら40ドルまで」のような<b>条件付きの入札</b>ができます。品質の判定は、専門家の申告から行います。</li>
+<li>「本物だ」と言う専門家が<b>2人以上</b>なら本物と判定し、<b>1人だけ</b>なら特別な扱いをします。さらに偽物の値段に<b>上限</b>を設けます。こうすると、専門家にとって<b>本当のことを言うのが、ほかの人が何をしても得</b>（支配戦略）になります。</li>
+<li>専門家どうしは<b>囚人のジレンマ</b>に置かれます。口裏を合わせて「偽物だ」と言えば安く買えそうなのに、それぞれにとっては裏切って本当のことを言うほうが得になるのです。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">本物か偽物か、わからない品物</a></li><li><a href="#s2">まず言葉の準備</a></li><li><a href="#s3">素直なやり方の落とし穴</a></li><li><a href="#s4">提案する仕組み：3つの場合</a></li><li><a href="#s5">計算例</a></li><li><a href="#s6">偽物の値段に上限を設ける理由</a></li><li><a href="#s7">自分で試すオークション</a></li><li><a href="#s8">専門家どうしの囚人のジレンマ</a></li><li><a href="#s9">素人や、合理的でない参加者</a></li><li><a href="#s10">品質が3段階以上のとき</a></li><li><a href="#s11">信じてよい範囲</a></li><li><a href="#s12">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 本物か偽物か、わからない品物</h2>
+<p>ネットオークションでは、知らない人どうしが売り買いします。素人には、品物の品質を正しく見分けるのが難しいことがよくあります。品質を見誤って、質の悪い品を高い値段で買えば損をします。主催者が品質を確かめてくれればよいのですが、それができるとは限りませんし、費用もかかります。</p>
+<p>論文は、絵画のオークションを例に考えます。絵は本物か偽物かのどちらかで、どちらになるかは偶然で決まっています。ゲーム理論では、このように偶然で決まることを<b>「自然」が選んだ</b>と表現します。</p>
+<ul><li><b>専門家</b>（目利き）は、絵が本物か偽物かを見分けられる。</li><li><b>素人</b>と<b>主催者</b>は、見分けられない。</li></ul>
+<p>このように、知っている情報が人によって違うことを<b>情報の非対称性</b>といいます。題名の「自然の選択についての非対称な情報」は、この状況を指しています。</p>
+<p>素人にとっては、「<b>本物なら最大6,000ドル、偽物なら40ドルまで払う</b>」という条件付きの入札ができると便利です。専門家は、品質がわかっているので「本物だと確信している。5,000ドルまで払う」と入札できます。オークションが申告から品質を正しく判定できれば、素人も損をせずに買えます。</p>
+<p>問題は、専門家が<b>自分の情報を、ただでは明かさない</b>ことです。品質を知っていることは、素人に対する大きな強みだからです。</p>
+
+<h2 id="s2">2. まず言葉の準備</h2>
+<h3>評価値と効用</h3><p>品物にいくらまで払ってよいかを<b>評価値</b>といいます。この論文では、評価値が品質によって変わります。たとえば本物なら 400 ドル、偽物なら 300 ドル、のようにです。品物を手に入れたときの得（<b>効用</b>）は、本当の品質での評価値から、支払った額を引いたものです。手に入らなければ効用は 0 です。</p>
+<p>論文は「品質が良いほど、誰にとっても評価値は下がらない」と仮定します（仮定1）。ただし、ある人の偽物への評価が、別の人の本物への評価より高いことはあってもかまいません。</p>
+<h3>2位価格オークション</h3><p>全員が金額を書いて出し、いちばん高い人が勝って、<b>2番目に高い金額</b>を払う方式です。品質がわかっていれば、自分の評価値をそのまま書くのがいちばん得になります。これを一般にした仕組みは<b>クラーク・メカニズム</b>（VCG）と呼ばれます。</p>
+<h3>支配戦略</h3><p>ほかの人がどんな行動をとっても、それより損にならない行動を<b>支配戦略</b>といいます。「本当のことを言うのが支配戦略」なら、相手の出方を読む必要はありません。</p>
+<h3>パレート効率</h3><p>品物が、<b>本当の品質での評価値がいちばん高い人</b>に渡ることです。全員の得の合計が最大になります。</p>
+
+<h2 id="s3">3. 素直なやり方の落とし穴</h2>
+<p>まず思いつくのは、「専門家の申告で品質を判定し、その品質の評価値で2位価格オークションをする」方法です。論文の表1の例で、うまくいかないことを確かめます。</p>
+<div class="scroll"><table><thead><tr><th>参加者</th><th class="r">偽物なら</th><th class="r">本物なら</th></tr></thead><tbody>
+<tr><td>θ<sub>1</sub>（素人）</td><td class="r">300</td><td class="r">400</td></tr>
+<tr><td>θ<sub>2</sub>（専門家）</td><td class="r">500</td><td class="r">650</td></tr>
+<tr><td>θ<sub>3</sub>（専門家）</td><td class="r">700</td><td class="r">800</td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の表1（単位：ドル）。θ<sub>2</sub> の偽物への評価 500 が、θ<sub>1</sub> の本物への評価 400 より高い点に注意してください。</p>
+<p>θ<sub>2</sub> が「本物だ、650 ドル」、θ<sub>3</sub> が「偽物だ、700 ドル」と申告したとします。2人の言うことが食い違っています。</p>
+<ul><li><b>θ<sub>2</sub> を信じて本物と判定</b>すると、本物の評価値 400 と 650 で比べ、θ<sub>2</sub> が 400 ドルで買います。もし絵が実は偽物なら、θ<sub>2</sub> にとっての値打ちは 500 なので、<b>100 ドル得</b>をします。</li><li><b>θ<sub>3</sub> を信じて偽物と判定</b>すると、偽物の評価値 300 と 700 で比べ、θ<sub>3</sub> が 300 ドルで買います。もし絵が実は本物なら、θ<sub>3</sub> にとっての値打ちは 800 なので、<b>500 ドル得</b>をします。</li></ul>
+<p>どちらを信じても、<b>嘘をついた専門家が得をする</b>可能性があります。これでは、専門家は本当のことを言いません。</p>
+<h3>クラーク・メカニズムもそのままでは使えない</h3>
+<p>クラーク・メカニズムは、品物を誰に渡すと全員の得の合計が最大になるかを計算して使います。でも主催者は品質を知らないので、その合計を計算できません。</p>
+<p>「申告された中でいちばん良い品質を信じる」ように直し、品質を明かして全体の得を増やした専門家に<b>ほうび</b>を払う案も考えられます。しかし論文は、これにも2つの問題があると指摘しました。ほうびが売上より大きくなって主催者が損をするかもしれないこと、そして、ほうび欲しさに<b>品質を高めに言う</b>動機が生まれることです。</p>
+
+<h2 id="s4">4. 提案する仕組み：3つの場合</h2>
+<p>品質が「本物」か「偽物」の2段階の場合で説明します。専門家は「品質と、その品質での評価値」を申告し、素人は「本物なら」「偽物なら」の両方の評価値を申告します。主催者は、参加者が専門家か素人かを区別できません。</p>
+<p>さらに、<b>偽物の評価値の上限 α（アルファ）</b>を、オークションの前に決めておきます。偽物には、誰も α より高い値は付けない、という額です。</p>
+<div class="scroll"><table><thead><tr><th>「本物だ」と言った専門家</th><th>判定</th><th>勝者と支払い</th></tr></thead><tbody>
+<tr><td><b>0人</b>（場合1）</td><td>偽物</td><td>偽物の評価値で2位価格オークション。いちばん高い人が勝ち、2番目の額を払う。</td></tr>
+<tr><td><b>1人</b>（場合2）</td><td>判定しない</td><td>その専門家の本物の評価値が、ほかの人の偽物の評価値の最大より高ければ、その専門家が勝ち、<b>偽物の評価値の最大</b>を払う。そうでなければ売らない。</td></tr>
+<tr><td><b>2人以上</b>（場合3）</td><td>本物</td><td>本物の評価値と <b>α</b> を並べて2位価格オークション。α がいちばん高ければ売らない。</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">場合2が工夫の中心です。「本物だ」と言ったのが1人だけなら、本物かどうかは確かめられません。そこで、その専門家に<b>偽物の値段で</b>売ります。本当に本物なら、専門家は安く買えて大きな得をします。これが、本当のことを言う<b>ごほうび</b>の役割を果たします。</p>
+
+<h2 id="s5">5. 計算例</h2>
+<p>論文の表2の値を使います。絵は本物とします。</p>
+<div class="scroll"><table><thead><tr><th>参加者</th><th class="r">偽物なら</th><th class="r">本物なら</th></tr></thead><tbody>
+<tr><td>θ<sub>1</sub></td><td class="r">30</td><td class="r">11,000</td></tr><tr><td>θ<sub>2</sub></td><td class="r">40</td><td class="r">12,000</td></tr><tr><td>θ<sub>3</sub></td><td class="r">50</td><td class="r">15,000</td></tr><tr><td>上限 α</td><td class="r">100</td><td class="r"></td></tr></tbody></table></div>
+<h3>例1：専門家が1人だけ（θ<sub>3</sub>）</h3>
+<p>θ<sub>1</sub> と θ<sub>2</sub> は素人です。専門家 θ<sub>3</sub> が「本物だ」と言うと、「本物だ」と言った専門家は1人なので<b>場合2</b>です。θ<sub>3</sub> の本物の評価値 15,000 は、ほかの人の偽物の評価値の最大 40 より高いので、θ<sub>3</sub> が勝ち、<b>40 ドル</b>を払います。</p>
+<h3>例2：専門家が2人（θ<sub>2</sub> と θ<sub>3</sub>）</h3>
+<p>θ<sub>1</sub> は素人です。専門家 2人がどちらも「本物だ」と言うと、<b>場合3</b>です。本物の評価値 11,000、12,000、15,000 と α = 100 を並べると、θ<sub>3</sub> が勝ち、2番目の <b>12,000 ドル</b>を払います。品物は評価値がいちばん高い人に、本物にふさわしい値段で渡ります。</p>
+<div class="box"><p><b>間違えやすいところ：専門家が1人だと、売り手は損をする</b></p><p>例1で、θ<sub>3</sub> は 15,000 ドルの値打ちの絵を 40 ドルで買えました。売り手にとっては大損です。これは、専門家が1人しかいないと品質を確かめる手段がなく、本当のことを言ってもらうためのごほうびが必要になるからです。論文がパレート効率を保証するのは、<b>正直に行動する専門家が2人以上いる</b>場合です（第9節）。</p></div>
+
+<h2 id="s6">6. 偽物の値段に上限を設ける理由</h2>
+<p>上限 α がなぜ必要なのかを、論文の表3の例で見ます。今度は絵が<b>偽物</b>で、3人とも専門家です。</p>
+<div class="scroll"><table><thead><tr><th>参加者</th><th class="r">偽物なら</th><th class="r">本物なら</th><th>申告</th></tr></thead><tbody>
+<tr><td>θ<sub>1</sub>（専門家）</td><td class="r">300</td><td class="r">450</td><td>「本物だ、450」（嘘）</td></tr>
+<tr><td>θ<sub>2</sub>（専門家）</td><td class="r">500</td><td class="r">850</td><td>「本物だ、850」（嘘）</td></tr>
+<tr><td>θ<sub>3</sub>（専門家）</td><td class="r">800</td><td class="r">1,000</td><td>「偽物だ、800」（正直）</td></tr>
+<tr><td>上限 α</td><td class="r">800</td><td class="r"></td><td></td></tr></tbody></table></div>
+<p style="margin-top:1.1em">「本物だ」と言った専門家が2人なので、場合3が使われ、本物の評価値で比べます。</p>
+<ul><li><b>上限がない</b>と、450 と 850 で比べて θ<sub>2</sub> が勝ち、<b>450 ドル</b>を払います。絵は偽物なので、θ<sub>2</sub> にとっての値打ちは 500。嘘で <b>50 ドル得</b>をします。正直に「偽物だ」と言っていたら、「本物だ」が θ<sub>1</sub> の1人だけになって場合2となり、θ<sub>2</sub> は勝てませんでした。</li><li><b>上限 α = 800 がある</b>と、450、850、800 で比べて θ<sub>2</sub> が勝ちますが、支払いは2番目の <b>800 ドル</b>です。値打ち 500 の偽物に 800 を払うので、<b>300 ドルの損</b>になります。</li></ul>
+<p>上限 α は、どの参加者の偽物の評価値よりも高く決めます。すると、偽物なのに「本物だ」と言って勝っても、支払いは少なくとも α になり、偽物の値打ちを必ず上回ります。<b>品質を高めに言う嘘が、割に合わなくなる</b>のです。</p>
+
+<h2 id="s7">7. 自分で試すオークション</h2>
+<p>参加者の立場と申告を変えて、どの場合が使われ、誰がいくらで買うかを確かめてみましょう。</p>
+<figure><p class="ft">役割と申告を選んで、オークションの結果を見る</p>
+<div class="seg" role="group" aria-label="例を選ぶ"><button type="button" data-p="1">例1</button><button type="button" data-p="2">例2</button><button type="button" data-p="3">例3</button></div>
+<div class="ctl"><span>本当の品質：</span><label class="rb"><input type="radio" name="tq" value="R"> 本物</label><label class="rb"><input type="radio" name="tq" value="I"> 偽物</label></div>
+<div class="ctl"><span>評価値：</span><label class="rb"><input type="radio" name="vs" value="2"> 表2（α = 100）</label><label class="rb"><input type="radio" name="vs" value="3"> 表3（α = 800）</label></div>
+<label class="ck"><input type="checkbox" id="ua"> 上限 α を使う</label>
+<div class="scroll"><table id="pt"></table></div>
+<div id="res" aria-live="polite" class="box" style="margin-top:14px"></div>
+<figcaption>専門家は、申告した品質での自分の評価値を出すとします。素人は品質を申告せず、両方の評価値を出します。得は、本当の品質での評価値から支払いを引いた額です。</figcaption></figure>
+<p>例3を選んでから、θ<sub>2</sub> の申告を「偽物」に変えたり、「上限 α を使う」を外したりしてみてください。上限があるときは、嘘をついても正直なとき以上の得にならないことがわかります。</p>
+
+<h2 id="s8">8. 専門家どうしの囚人のジレンマ</h2>
+<p>この仕組みの面白いところは、専門家どうしが<b>囚人のジレンマ</b>に置かれることです。論文の例で見ます。絵は本物で、専門家が2人います。2人とも本物の評価値は 101 ドルです。素人は、本物なら 60 ドル、偽物なら 0 ドルと評価しています。</p>
+<p>2人の専門家が口裏を合わせて「偽物だ、1 ドル」と言えば、場合1で偽物と判定され、1 ドルで買えます（2人で得を分け合うとします）。片方が裏切って「本物だ、101 ドル」と言えば、場合2で、裏切った方が 1 ドルで買えます。2人とも本当のことを言えば、場合3で 101 ドルを払うことになり、得は 0 です。</p>
+<figure><p class="ft">専門家1と専門家2の申告を選ぶ</p>
+<div class="pd"><div><b>専門家1</b><div class="seg" role="group" aria-label="専門家1の申告"><button type="button" data-a="0" data-v="I">偽物だ（嘘）</button><button type="button" data-a="0" data-v="R">本物だ（正直）</button></div></div>
+<div><b>専門家2</b><div class="seg" role="group" aria-label="専門家2の申告"><button type="button" data-a="1" data-v="I">偽物だ（嘘）</button><button type="button" data-a="1" data-v="R">本物だ（正直）</button></div></div></div>
+<div class="scroll"><table id="pm" class="pmx"></table></div>
+<p id="pmt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>論文の表4。表の数字は（専門家1の得, 専門家2の得）で、単位はドルです。</figcaption></figure>
+<p>相手が「偽物だ」と言うなら、自分は「本物だ」と言えば得が 50 から 100 に増えます。相手が「本物だ」と言うなら、自分が「偽物だ」と言っても勝てないので、「本物だ」と言っても損はしません。どちらの場合も、<b>本当のことを言うのが得</b>です。こうして、口裏合わせは崩れ、正しい品質が明らかになります。</p>
+
+<h2 id="s9">9. 素人や、合理的でない参加者</h2>
+<p>論文は、次のことを証明しました。</p>
+<ul><li><b>専門家にとって、本当のことを言うのが（弱い意味の）支配戦略</b>（定理1）。嘘をついても、得がプラスにならないか、支払いが正直なときと同じかのどちらかです。</li><li><b>素人にとって、本当のことを言うのが最善の対応</b>（定理2）。ただし、<b>正直に行動する専門家が2人以上いて</b>、支配戦略を選ばない「合理的でない参加者」が1人以下という条件（仮定2）の下でです。素人が専門家のふりをしても、得はしません。</li><li>同じ条件の下で、<b>品物は評価値がいちばん高い人に渡る</b>（定理3、パレート効率）。正直な専門家が2人以上いれば、場合2は起こらないからです。</li><li>合理的でない参加者が1人いても、<b>ほかの合理的な参加者が損をすることはない</b>（定理4）。</li></ul>
+<p>ほうびを別に払う必要がないのも利点です。著者の一人の以前の研究では、情報を明かした人に補償金を払う仕組みでしたが、この論文の仕組みは補償金なしで動きます。</p>
+
+<h2 id="s10">10. 品質が3段階以上のとき</h2>
+<p>論文は、品質が3段階以上ある場合にも仕組みを広げました。「本物か偽物か」の代わりに、品質 <i>q</i><sub>1</sub> &lt; <i>q</i><sub>2</sub> &lt; … を考え、各段階に上限を設けます。そして「2人以上」の代わりに、あらかじめ決めた<b>しきい値 <i>k</i> 人以上</b>の専門家が同じ最高の品質を申告したら、その品質と判定します。1人だけのとき、2人以上 <i>k</i> 人未満のときにも、それぞれ決まった扱いがあります。この場合も、専門家にとって本当のことを言うのが支配戦略になります（定理5）。</p>
+<p>この「専門家と素人」の考え方は、のちに、自分の評価がほかの人の評価で変わる場合を扱った AAMAS 2006 の論文（<a href="contingent-bids-j.html">やさしい解説</a>）でも、先行研究として取り上げられています。</p>
+
+<h2 id="s11">11. 信じてよい範囲</h2>
+<ul><li><b>理論の研究です。</b>実際のオークションや人で試した実験はありません。</li><li><b>効率が保証されるのは、正直な専門家が十分いるときです。</b>専門家が1人だけだと、その専門家に偽物の値段で売ることになり、効率的とは限りません（例1）。</li><li><b>上限 α を適切に決める必要があります。</b>主催者は、どの参加者の偽物の評価値よりも高い額を前もって決めなければなりません。高すぎて誰の本物の評価値も α に届かないと、売れなくなります。</li><li><b>品質は1列に並べられるとしています。</b>「良い・悪い」の順が全員で共通という仮定（仮定1）です。</li><li><b>品物は1つだけです。</b></li></ul>
+
+<h2 id="s12">12. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>表2の値で、θ<sub>1</sub>・θ<sub>2</sub>・θ<sub>3</sub> の全員が素人だったら、誰がいくらで買いますか？ 絵は本物とします。</summary><p>「本物だ」と言う専門家が0人なので場合1になり、偽物と判定されます。偽物の評価値 30、40、50 で比べて、θ<sub>3</sub> が <b>40 ドル</b>で買います。本物なのに偽物の値段で売られてしまいます。専門家がいないと、品質は明らかになりません。</p></details>
+<details><summary>第8節の例で、相手の専門家が「本物だ」と言うとき、自分が「偽物だ」と言うとどうなりますか？</summary><p>「本物だ」と言った専門家が相手の1人だけになるので場合2になり、相手が 1 ドルで買います。自分は勝てず、得は 0 です。「本物だ」と言っても得は 0 なので、本当のことを言って損はしません。</p></details>
+<details><summary>例3で上限 α がないとき、θ<sub>2</sub> が嘘で得をするのはなぜですか？</summary><p>場合3で本物の評価値どうしを比べるので、支払いは2番目の 450 ドルになります。絵は偽物で、θ<sub>2</sub> にとっての値打ちは 500 なので、50 ドル得をします。α = 800 があれば支払いは 800 になり、300 ドルの損になります。</p></details>
+<details><summary>友人が「この仕組みなら、専門家が1人でもいれば、品物は必ずいちばん評価する人に渡るね」と言いました。どこを直しますか？</summary><p>専門家が1人だと場合2になり、その専門家に偽物の値段で売ります。品質は確かめられず、いちばん評価する人に渡るとは限りません。パレート効率が保証されるのは、正直に行動する専門家が2人以上（一般にはしきい値 <i>k</i> 人以上）いるときです。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（北陸先端科学技術大学院大学）, Makoto Yokoo, Shigeo Matsubara（NTT コミュニケーション科学基礎研究所）. Designing an Auction Protocol under Asymmetric Information on Nature's Selection. <i>Proceedings of the First International Joint Conference on Autonomous Agents and Multi-Agent Systems (AAMAS 2002)</i>, pp. 61–68, 2002（イタリア・ボローニャ）. <a href="papers/itota-aamas2002.pdf">論文 PDF</a></p>
+<p class="src">本文の数値と例は、論文の PDF と照合しました。第7節の図では、専門家は申告した品質での自分の評価値を出すとしています。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>A. Mas-Colell, M.D. Whinston, J.R. Green. <i>Microeconomic Theory</i>. Oxford University Press, 1995.（クラーク・メカニズム）<br>E. Rasmusen. <i>Games and Information</i>. Blackwell, 1994.（自然の選択と情報の非対称性）<br>R.D. Luce, H. Raiffa. <i>Games and Decisions</i>. Dover, 1989.（囚人のジレンマ）<br>S. Matsubara. Accelerating information revelation in ascending-bid auctions. EC 2001.（情報を明かした人に補償金を払う仕組み）</p>
+<p class="src">業績リストでの掲載：<a href="publications-j.html">論文一覧</a>・<a href="publications-top-confs-j.html">難関国際会議</a>・<a href="papers/itota-aamas2002.html">この論文のページ</a>・<a href="explainers-j.html">ほかのやさしい解説</a></p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const VS={2:{T:[[30,11000],[40,12000],[50,15000]],a:100},3:{T:[[300,450],[500,850],[800,1000]],a:800}};
+const PRE={1:{tq:'R',vs:2,ua:true,P:[['N','R'],['N','R'],['E','R']]},2:{tq:'R',vs:2,ua:true,P:[['N','R'],['E','R'],['E','R']]},3:{tq:'I',vs:3,ua:true,P:[['E','R'],['E','R'],['E','I']]}};
+let st={tq:'R',vs:2,ua:true,P:[['N','R'],['N','R'],['E','R']]};
+const fmt=v=>v.toLocaleString('ja-JP'),N=i=>`θ<sub>${i+1}</sub>`;
+// 論文の仕組み（品質2段階、k = 2）
+const run=()=>{const T=VS[st.vs].T,a=st.ua?VS[st.vs].a:null,P=st.P.map((p,i)=>({role:p[0],d:p[1],vI:T[i][0],vR:T[i][1]}));
+ const R=P.map((p,i)=>i).filter(i=>P[i].role==='E'&&P[i].d==='R');
+ if(R.length===0){const pool=P.map((p,i)=>[p.vI,i]).sort((x,y)=>y[0]-x[0]);return {c:1,w:pool[0][1],pay:pool[1][0],P,why:'「本物だ」と言った専門家は0人なので<b>場合1</b>（偽物と判定）。偽物の評価値で2位価格オークションをします。'}}
+ if(R.length===1){const e=R[0],M=Math.max(...P.map((p,i)=>i).filter(i=>i!==e).map(i=>P[i].vI));const why=`「本物だ」と言った専門家は ${N(e)} の1人なので<b>場合2</b>。${N(e)} の本物の評価値 ${fmt(P[e].vR)} と、ほかの人の偽物の評価値の最大 ${fmt(M)} を比べます。`;
+  return P[e].vR>M?{c:2,w:e,pay:M,P,why}:{c:2,w:-1,P,why}}
+ const pool=[];P.forEach((p,i)=>{if(p.role==='N'||p.d==='R')pool.push([p.vR,i])});if(a!=null)pool.push([a,-2]);pool.sort((x,y)=>y[0]-x[0]);
+ const why=`「本物だ」と言った専門家は${R.length}人なので<b>場合3</b>（本物と判定）。本物の評価値${a!=null?'と上限 α = '+fmt(a):''}を並べます：${pool.map(x=>fmt(x[0])).join('、')}。`;
+ if(pool[0][1]===-2)return {c:3,w:-1,P,why:why+'α がいちばん高いので売りません。'};return {c:3,w:pool[0][1],pay:pool[1][0],P,why}};
+const draw=()=>{document.querySelectorAll('input[name=tq]').forEach(r=>r.checked=r.value===st.tq);document.querySelectorAll('input[name=vs]').forEach(r=>r.checked=+r.value===st.vs);$('ua').checked=st.ua;
+ const T=VS[st.vs].T;
+ $('pt').innerHTML='<thead><tr><th><span class="dt">参加者</span></th><th class="r">偽物なら</th><th class="r">本物なら</th><th>役割</th><th>申告</th></tr></thead><tbody>'+st.P.map((p,i)=>`<tr><td>${N(i)}</td><td class="r">${fmt(T[i][0])}</td><td class="r">${fmt(T[i][1])}</td><td><select data-i="${i}" data-k="0" aria-label="θ${i+1}の役割"><option value="N"${p[0]==='N'?' selected':''}>素人</option><option value="E"${p[0]==='E'?' selected':''}>専門家</option></select></td><td>${p[0]==='E'?`<select data-i="${i}" data-k="1" aria-label="θ${i+1}の申告"><option value="R"${p[1]==='R'?' selected':''}>本物</option><option value="I"${p[1]==='I'?' selected':''}>偽物</option></select><span class="sub tag">${p[1]===st.tq?'正直':'嘘'}</span>`:'<span class="sub">両方の値を出す</span>'}</td></tr>`).join('')+'</tbody>';
+ const r=run();let s=`<p>${r.why}</p>`;
+ if(r.w<0)s+='<p><b>誰も買いません。</b></p>';
+ else{const v=st.tq==='R'?T[r.w][1]:T[r.w][0],u=v-r.pay;s+=`<p><b>${N(r.w)} が ${fmt(r.pay)} ドルで買います。</b>絵は${st.tq==='R'?'本物':'偽物'}なので ${N(r.w)} にとっての値打ちは ${fmt(v)}、得は <b>${u<0?'−'+fmt(-u):fmt(u)}</b> ドルです。</p>`;
+  const best=Math.max(...T.map(t=>st.tq==='R'?t[1]:t[0]));s+=v===best?'<p>本当の品質での評価値がいちばん高い人に渡りました。</p>':'<p>本当の品質での評価値がいちばん高い人には渡っていません。</p>'}
+ $('res').innerHTML=s};
+$('pt').addEventListener('change',e=>{const t=e.target;if(t.tagName!=='SELECT')return;st.P[+t.dataset.i][+t.dataset.k]=t.value;draw()});
+document.querySelectorAll('input[name=tq]').forEach(r=>r.addEventListener('change',()=>{st.tq=r.value;draw()}));
+document.querySelectorAll('input[name=vs]').forEach(r=>r.addEventListener('change',()=>{st.vs=+r.value;draw()}));
+$('ua').addEventListener('change',()=>{st.ua=$('ua').checked;draw()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const p=PRE[b.dataset.p];st={tq:p.tq,vs:p.vs,ua:p.ua,P:p.P.map(x=>[...x])};document.querySelectorAll('[data-p]').forEach(z=>z.setAttribute('aria-pressed',z===b));draw()}));
+document.querySelector('[data-p="1"]').setAttribute('aria-pressed','true');draw();
+// 囚人のジレンマ（論文の表4）
+const PM={II:[50,50],IR:[0,100],RI:[100,0],RR:[0,0]},L={I:'偽物だ（嘘）',R:'本物だ（正直）'},ch=['I','I'];
+const WHY={II:'2人とも「偽物だ、1 ドル」：場合1で偽物と判定され、1 ドルで買えます。得 100 を2人で分けます。',IR:'専門家2だけが「本物だ」：場合2で、専門家2が 1 ドルで買います。',RI:'専門家1だけが「本物だ」：場合2で、専門家1が 1 ドルで買います。',RR:'2人とも「本物だ、101 ドル」：場合3で本物と判定され、101 ドルを払うので得は 0 です。'};
+const drawPM=()=>{const k=ch.join('');document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',ch[+b.dataset.a]===b.dataset.v));
+ $('pm').innerHTML='<thead><tr><th></th><th>専門家2<br>偽物だ</th><th>専門家2<br>本物だ</th></tr></thead><tbody>'+['I','R'].map(a=>`<tr><th>専門家1<br>${a==='I'?'偽物だ':'本物だ'}</th>`+['I','R'].map(b=>`<td class="${a+b===k?'on':''}">(${PM[a+b].join(', ')})</td>`).join('')+'</tr>').join('')+'</tbody>';
+ const alt1=(ch[0]==='I'?'R':'I')+ch[1],alt2=ch[0]+(ch[1]==='I'?'R':'I');
+ $('pmt').innerHTML=WHY[k]+`<br>専門家1が申告を変えると得は ${PM[k][0]} → ${PM[alt1][0]}、専門家2が変えると ${PM[k][1]} → ${PM[alt2][1]}。`+(k==='RR'?'<b>どちらも、変えても得は増えません。</b>':'')};
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{ch[+b.dataset.a]=b.dataset.v;drawPM()}));drawPM();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>

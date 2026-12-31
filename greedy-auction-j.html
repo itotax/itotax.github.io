@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>品物の組み合わせを、速く正直に売るオークション — 伊藤孝行</title>
+<meta name="description" content="AAAI 2005 の論文「A New Strategyproof Greedy-Allocation Combinatorial Auction Protocol and its Extension to Open Ascending Auction Protocol」のやさしい解説。品物1個あたりの評価で値段を決める、正直が得で計算の軽い組合せオークションを、計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/greedy-auction-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="品物の組み合わせを、速く正直に売るオークション">
+<meta property="og:description" content="AAAI 2005 の論文「A New Strategyproof Greedy-Allocation Combinatorial Auction Protocol and its Extension to Open Ascending Auction Protocol」のやさしい解説。品物1個あたりの評価で値段を決める、正直が得で計算の軽い組合せオークションを、計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/greedy-auction-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>品物の組み合わせを、</span><span>速く正直に売るオークション</span></h1>
+<p class="lead">「AとBを両方買えるなら高く払う」という買い手がいると、オークションの計算はとたんに難しくなります。国際会議 AAAI 2005 で発表されたこの論文は、<b>正直に入札するのがいちばん得</b>で、しかも<b>難しい最適化の計算をしなくて済む</b>オークションを新しく作りました。値段をだんだん上げていく「競り上げ式」に作り直す方法も示しています。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito, Makoto Yokoo, Shigeo Matsubara, Atsushi Iwasaki. A New Strategyproof Greedy-Allocation Combinatorial Auction Protocol and its Extension to Open Ascending Auction Protocol. AAAI 2005, pp. 261–266.<br>原論文：<a href="papers/itota-aaai2005.pdf">PDF</a></p>
+<figure>
+<svg style="max-width:500px;margin:0 auto" viewBox="0 0 400 210" role="img" aria-label="品物1・2・3の3つの箱。買い手Xは3つまとめて9、買い手Yは品物1だけを6、買い手Zは品物2だけを5で欲しがっている。">
+<g font-size="14" font-weight="700" text-anchor="middle">
+<rect x="70" y="80" width="70" height="56" rx="8" fill="var(--pale)" stroke="var(--sub)"/><text x="105" y="114">品物1</text>
+<rect x="165" y="80" width="70" height="56" rx="8" fill="var(--pale)" stroke="var(--sub)"/><text x="200" y="114">品物2</text>
+<rect x="260" y="80" width="70" height="56" rx="8" fill="var(--pale)" stroke="var(--sub)"/><text x="295" y="114">品物3</text></g>
+<rect x="58" y="68" width="284" height="80" rx="14" fill="none" stroke="var(--ec)" stroke-width="2.4" stroke-dasharray="7 5"/>
+<g font-size="13.5" text-anchor="middle"><text x="200" y="56" style="fill:var(--ec)" font-weight="700">X：3つまとめて 9</text>
+<text x="105" y="176" style="fill:var(--ic)" font-weight="700">Y：品物1を 6</text><text x="200" y="176" style="fill:var(--ic)" font-weight="700">Z：品物2を 5</text></g>
+<g stroke="var(--ic)" stroke-width="2"><path d="M105 160V140"/><path d="M200 160V140"/></g>
+</svg>
+<figcaption>この記事で作った説明用の例。Y と Z に売れば合計 11、X にまとめて売れば 9 です。値段の決め方しだいで、どちらになるかが変わります（第6節）。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>品物の組み合わせに入札できる<b>組合せオークション</b>では、ふつう「誰に何を配るか」の計算がとても重くなります。</li>
+<li>論文の新しい方式（AM-MB）は、<b>品物1個あたりの評価</b>で値段を決め、各自が自分で一番得な組み合わせを選ぶだけで、矛盾のない配り方になります。<b>正直に入札するのがいちばん得</b>です。</li>
+<li>それまでの方式（M-MB）は組み合わせの値段を高く見積もりがちで、小さな組み合わせを欲しい人が買えないことがありました。実験では、新しい方式のほうが、ほとんどの場合で全体の満足度も売り手の収入も高くなりました。</li>
+<li>同じ結果を、値段をだんだん上げる<b>競り上げ式</b>でも実現できます。毎回伝えるのは値段1つだけなので、やりとりが少なくて済みます。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">組み合わせで買いたい人がいる</a></li><li><a href="#s2">まず言葉の準備</a></li><li><a href="#s3">正直が得になる値段の付け方</a></li><li><a href="#s4">それまでの方式 M-MB</a></li><li><a href="#s5">新しい方式 AM-MB</a></li><li><a href="#s6">2つの方式を比べる</a></li><li><a href="#s7">値段を上げていく競り上げ式</a></li><li><a href="#s8">実験の結果</a></li><li><a href="#s9">信じてよい範囲</a></li><li><a href="#s10">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 組み合わせで買いたい人がいる</h2>
+<p>電波の免許や、空港の発着枠のように、品物を<b>組み合わせで</b>欲しい買い手がいます。東京の免許だけ、大阪の免許だけでは役に立たないが、両方そろえば全国サービスができる、という場合です。このように組み合わせ（<b>バンドル</b>）に入札できるオークションを、<b>組合せオークション</b>といいます。</p>
+<p>組合せオークションの代表的な方式に、<b>VCG方式</b>があります。正直に入札するのがいちばん得で、全体の満足度も最大になる、理想的な方式です。ただし大きな弱点があります。</p>
+<ul><li>「全体の満足度が最大になる配り方」を探す計算は、品物が増えるととても重くなります。</li><li>しかも VCG方式では、支払いを決めるために、この重い計算を<b>勝者の数 + 1 回</b>もくり返す必要があります。</li></ul>
+<p>この論文の目標は、<b>正直が得という性質を保ちながら、重い計算をしなくて済む</b>オークションを作ることです。</p>
+
+<h2 id="s2">2. まず言葉の準備</h2>
+<h3>評価</h3><p>買い手がその組み合わせに払ってもよい最大の額です。論文では、評価は本人だけが知っていて、ほかの人の評価には左右されないとしています（<b>私的な評価</b>）。また、品物が増えても評価は下がらないとします。</p>
+<h3>効用</h3><p>評価から支払いを引いた、買い手の得です。</p>
+<h3>極小バンドル</h3><p>その組み合わせから品物を1つでも抜くと評価が下がる、という組み合わせです。言いかえると、「本当に欲しいひとまとまり」です。たとえば品物1と2をセットで欲しい人にとって、{1, 2} は極小バンドルですが、{1, 2, 3} は品物3がなくても評価が変わらないので、極小ではありません。</p>
+<h3>正直が得（耐戦略性）</h3><p>ほかの人がどう入札しても、自分の評価をそのまま申告するのがいちばん得、という性質です。この論文ではこれを strategyproof と呼び、日本語では<b>耐戦略性</b>といいます。</p>
+<h3>社会的余剰</h3><p>品物を受け取った人たちの評価の合計です。全体としての満足度を表します。</p>
+
+<h2 id="s3">3. 正直が得になる値段の付け方</h2>
+<p>論文の方式は、横尾真（論文の共著者）が2003年に示した <b>PORF</b> という枠組みの一種です。PORF の決まりは2つだけです。</p>
+<div class="box"><ol><li>各買い手に、<b>組み合わせごとの値段</b>を示す。その値段は、<b>本人の入札とは関係なく</b>、ほかの人の入札だけで決める。</li><li>各買い手は、示された値段で<b>自分にとって一番得な組み合わせ</b>を受け取る。ほかの人が何を受け取るかは気にしない。</li></ol></div>
+<p>値段が自分の入札で動かないので、ごまかしても値段は下がりません。そして正直に申告すれば、示された値段の中から一番得な組み合わせが選ばれます。だから<b>正直に申告するのがいちばん得</b>です。</p>
+<p>難しいのは、2番目の「各自が勝手に選ぶ」です。2人が同じ品物を選んでしまったら困ります。値段をうまく付けて、<b>各自が勝手に選んでも、選んだ組み合わせが重ならない</b>ようにしなければなりません。この条件を満たす値段の付け方を見つけることが、この種の研究の中心です。</p>
+
+<h2 id="s4">4. それまでの方式 M-MB</h2>
+<p>横尾が2003年に提案した <b>M-MB</b>（Max-Minimal-Bundle）方式では、組み合わせ <i>B</i> の値段を次のように決めます。</p>
+<p class="eq">値段 = 「<i>B</i> と品物が1つでも重なる、ほかの人の極小バンドル」の<b>評価の最大値</b></p>
+<p>M-MB には、架空の名前で何人分も入札する不正（<b>架空名義入札</b>）にも強い、という優れた性質があります。しかし、値段が<b>高くなりすぎる</b>という問題がありました。品物1つだけ欲しい人も、その品物を含む大きな組み合わせの評価をまるごと値段として突きつけられるからです。そのため、その品物を一番高く評価している人でも、買えないことがあります。</p>
+
+<h2 id="s5">5. 新しい方式 AM-MB</h2>
+<p>論文が提案する <b>AM-MB</b>（Average-Max-Minimal-Bundle）方式は、組み合わせ全体ではなく、<b>品物1個あたり</b>で値段を考えます。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>p</mi><mtext>po</mtext></msub><mo stretchy="false">(</mo><mi>B</mi><mo>,</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>w</mi><mi>B</mi></msub><munder><mo lspace="0" movablelimits="false">max</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder><mfrac><mrow><mi>v</mi><mo stretchy="false">(</mo><msub><mi>B</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><msub><mi>w</mi><msub><mi>B</mi><mi>j</mi></msub></msub></mfrac></mrow></math><span class="no">論文の定義4</span></div>
+<p>言葉で言えば、<b>値段 = 品物の数 × 「重なるほかの人の極小バンドルの、1個あたりの評価」の最大値</b>です。<i>w</i><sub><i>B</i></sub> は組み合わせ <i>B</i> の品物の数です。</p>
+<p>見方を変えると、AM-MB は次のような<b>貪欲な配り方</b>になっています。</p>
+<div class="box"><p>各品物について、その品物を含む極小バンドルの中で、<b>1個あたりの評価がいちばん高い人</b>だけが、その品物を買う権利を持つ。</p></div>
+<p>全体の満足度を最大にする組み合わせを探す計算はしません。各自について、ほかの人の極小バンドルと比べるだけです。最悪の場合でも、重い最適化の計算は出てきません。各自が選んだ組み合わせが重ならないことも、論文で示されています（定理1）。</p>
+<p class="src">1個あたりの評価で並べる考え方は、Lehmann らの貪欲な組合せオークションと同じ発想です。翌年の AAMAS 2006 の論文でも、評価が影響し合う場合に、この並べ方が使われています（<a href="contingent-bids-j.html">やさしい解説</a>の第9節）。</p>
+
+<h2 id="s6">6. 2つの方式を比べる</h2>
+<p>冒頭の図の例で計算します。品物は3つ、買い手は3人で、それぞれ欲しい組み合わせは1つだけです。</p>
+<div class="scroll"><table><thead><tr><th>買い手</th><th>欲しい組み合わせ</th><th class="r">評価</th><th class="r">1個あたり</th></tr></thead><tbody>
+<tr><td><span class="key e">X</span></td><td>品物1・2・3</td><td class="r">9</td><td class="r">3</td></tr>
+<tr><td><span class="key i">Y</span></td><td>品物1</td><td class="r">6</td><td class="r">6</td></tr>
+<tr><td><span class="key i">Z</span></td><td>品物2</td><td class="r">5</td><td class="r">5</td></tr></tbody></table></div>
+<h3>M-MB の場合</h3>
+<ul><li>Y の値段：品物1が重なる X の評価 9。Y の評価 6 では買えない。</li><li>Z の値段：同じく 9。Z も買えない。</li><li>X の値段：重なる Y と Z の評価の最大 6。X は 9 − 6 = 3 得をするので、<b>X が 6 で全部買う</b>。</li></ul>
+<h3>AM-MB の場合</h3>
+<ul><li>Y の値段：品物1個 × X の1個あたり 3 = 3。Y は 6 − 3 = 3 得をするので、<b>Y が 3 で買う</b>。</li><li>Z の値段：1個 × 3 = 3。<b>Z も 3 で買う</b>。</li><li>X の値段：3個 × max(6, 5) = 18。評価 9 では買えない。</li></ul>
+<div class="scroll"><table><thead><tr><th></th><th>買う人</th><th class="r">社会的余剰</th><th class="r">売り手の収入</th></tr></thead><tbody>
+<tr><td>M-MB</td><td>X</td><td class="r">9</td><td class="r">6</td></tr>
+<tr><td>AM-MB</td><td>Y と Z</td><td class="r"><b>11</b></td><td class="r">6</td></tr>
+<tr><td>最善の配り方</td><td>Y と Z</td><td class="r">11</td><td class="r">—</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">M-MB では、品物1と2を一番高く評価している Y と Z が、X の大きな評価 9 を突きつけられて買えませんでした。AM-MB では、1個あたりで比べるので、Y と Z が買えます。</p>
+<figure><p class="ft">評価を動かして、2つの方式の結果を比べる</p>
+<label for="vx">X（品物1・2・3）の評価 = <b id="vxv"></b></label><input type="range" id="vx" min="0" max="24" step="1" value="9">
+<label for="vy">Y（品物1）の評価 = <b id="vyv"></b></label><input type="range" id="vy" min="0" max="12" step="1" value="6">
+<label for="vz">Z（品物2）の評価 = <b id="vzv"></b></label><input type="range" id="vz" min="0" max="12" step="1" value="5">
+<div class="scroll" id="cmp" style="margin-top:14px"></div>
+<p id="cmpt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>説明用の例。どちらの方式も、評価が値段を上回る（ちょうど同じなら買わない）ときに買います。最善の配り方は、全部の配り方を調べて求めています。</figcaption></figure>
+<div class="box"><p><b>いつも AM-MB が勝つわけではない</b></p><p>上の図で X の評価を 12 にすると、最善は X にまとめて売る（12）ですが、AM-MB は Y と Z に売り、余剰は 11 です。M-MB は X に売るので 12 になります。</p><p>論文の例（第7節）でも、M-MB の決まりで計算すると、A が {2, 3} を 49 で買い、余剰は 100 になります。AM-MB では A は {1, 2} を 6 で買い、余剰は 10 です。AM-MB がよいというのは、実験の条件で<b>平均すると</b>そうだった、という意味です。</p><p class="src">この囲みの計算は、論文の定義をもとにこの記事で行ったものです。</p></div>
+
+<h2 id="s7">7. 値段を上げていく競り上げ式</h2>
+<p>現実のオークションでは、紙に金額を書いて一度に出す方式（封印入札）より、値段をだんだん上げていく<b>競り上げ式</b>のほうがよく使われます。わかりやすく、自分の評価を全部さらさなくて済むからです。論文は、AM-MB と同じ結果になる競り上げ式を作りました。</p>
+<ol><li>主催者が「品物1個あたりの値段」<i>p</i><sub><i>t</i></sub> を1つだけ発表する（最初は 0）。組み合わせの値段は、品物の数 × <i>p</i><sub><i>t</i></sub>。</li><li>各買い手は、今の値段でも得をする極小バンドルに含まれる品物を申告する。</li><li>ある品物を申告したのが<b>1人だけ</b>になったら、その品物の<b>基準価格</b>を今の値段に決め、その人に「基準価格で買う権利（オプション）」を与える。</li><li>申告が誰とも重ならなくなったら、値上げをやめる。</li><li>権利を持つ人は、組み合わせの値段 =「品物の数 × 含まれる品物の基準価格の最大値」で、一番得な組み合わせを買う。</li></ol>
+<p>論文の例で、値段を動かして確かめてみましょう。品物は3つ、買い手は2人です。</p>
+<div class="scroll"><table><thead><tr><th>買い手</th><th>極小バンドルと評価</th></tr></thead><tbody>
+<tr><td>A</td><td>{1, 2} が 10、{2, 3} が 100</td></tr><tr><td>B</td><td>{2} が 3、{3} が 49</td></tr></tbody></table></div>
+<figure><p class="ft">1個あたりの値段を上げて、競り上げの進み方を見る</p>
+<label for="pt">1個あたりの値段 <i>p</i><sub><i>t</i></sub> = <b id="ptv"></b></label><input type="range" id="pt" min="0" max="55" step="1" value="0">
+<div class="scroll" id="asc" style="margin-top:10px"></div>
+<p id="asct" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>論文の表1の例を、値段を 1 ずつ上げて再現しました。買い手は、今の値段で得をする（評価が値段より大きい）極小バンドルの品物を申告します。</figcaption></figure>
+<p>値段 49 で B が申告をやめると、申告が重ならなくなり、競り上げが終わります。基準価格は品物1が 0、品物2が 3、品物3が 49 です。A にとって {1, 2} の値段は 2 × max(0, 3) = 6 で得は 4、{2, 3} の値段は 2 × max(3, 49) = 98 で得は 2 です。A は {1, 2} を 6 で買います。第6節の封印入札の AM-MB で計算しても、同じ結果になります。</p>
+<h3>競り上げ式の性質</h3>
+<ul><li>値上げの幅が十分小さければ、基準価格は封印入札の AM-MB の値段と一致します（定理4）。</li><li>ほかの人が素直に入札していれば、自分も各回で素直に申告するのがいちばん得です（定理5、<b>事後ナッシュ均衡</b>）。ただし、前の回の申告と矛盾する申告をさせないルールか、代わりに入札する代理エージェントを使うことが前提です。</li><li>毎回伝えるのは値段1つだけで、買い手は品物の集合を答えるだけです。VCG方式のように、2<sup><i>m</i></sup> 通り（<i>m</i> は品物の数）の組み合わせすべての評価を申告する必要はありません。</li><li>権利を持っていても何も買わない、という逃げ道を使うと、わざと高い値段まで申告を続ける作戦が成り立ってしまいます。そこで、申告を続けた人は何か買わなければならない、という決まりを入れています。</li></ul>
+
+<h2 id="s8">8. 実験の結果</h2>
+<p>論文は、品物7個（組み合わせは 2<sup>7</sup> = 128 通り）、買い手は欲しい組み合わせを1つだけ持つ、という条件で、1,000 個の問題を作って比べました。小さな組み合わせほど作られやすくし、評価は組み合わせの大きさに応じてでたらめに決めています。インターネットのオークションで、多くの人が小さな組み合わせに入札する状況を想定したものです。</p>
+<ul><li><b>社会的余剰</b>：AM-MB は、最善（VCG方式で計算）の <b>85〜95%</b> を達成しました。ほとんどの場合で M-MB より高く、とくに買い手が 20〜40 人のときに差が大きくなりました。</li><li><b>売り手の収入</b>：AM-MB の収入も、ほとんどの場合で M-MB より多く、最大で M-MB の <b>1.25倍</b>でした。どちらの方式も、値段を高めに見積もるため、VCG方式より収入が多くなりました。</li><li>競り上げ式も、封印入札の AM-MB と同じ余剰と収入になりました。</li></ul>
+<p>買い手が 40 人を超えると、AM-MB の余剰の割合は少し下がりました。買い手が多くなると、VCG方式や M-MB でもうまく配れるようになるためだ、と論文は説明しています。</p>
+
+<h2 id="s9">9. 信じてよい範囲</h2>
+<ul><li><b>最善の配り方は保証しません。</b>計算を軽くするかわりに、余剰は最善の 85〜95% でした（実験の条件で）。</li><li><b>架空名義入札には弱くなります。</b>M-MB は架空の名前を使った不正に強いのですが、AM-MB はこの性質を失います。</li><li><b>いつも M-MB より良いわけではありません</b>（第6節の囲み）。</li><li><b>実験は「欲しい組み合わせが1つ」の買い手だけです。</b>品物7個という小さな規模でもあります。</li><li><b>同点のとき品物が売れ残ることがあります。</b>たとえば A が {1, 2}、B が {2, 3} を同じ 10 で欲しいと、品物2は誰にも配られません。論文は、これを改善する変更も示しています。</li><li><b>私的な評価を前提にしています。</b>ほかの人の評価で自分の評価が変わる場合は、今後の課題とされています（翌年の AAMAS 2006 の論文がこの方向に進みました）。</li></ul>
+
+<h2 id="s10">10. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>PORF の枠組みで、正直に申告するのがいちばん得なのはなぜですか？</summary><p>示される値段が本人の入札とは関係なく決まるので、ごまかしても値段は下がりません。そして正直に申告すれば、その値段の中で自分にとって一番得な組み合わせが選ばれるからです。</p></details>
+<details><summary>X（品物1・2・3）の評価が 12、Y（品物1）が 6、Z（品物2）が 5 のとき、AM-MB では誰が何を買い、余剰はいくつですか？</summary><p>X の1個あたりは 4 なので、Y と Z の値段はどちらも 4 です。Y と Z が 4 ずつで買います。X の値段は 3 × 6 = 18 で、買えません。余剰は 6 + 5 = <b>11</b>、収入は 8 です。最善は X にまとめて売る 12 なので、この場合は最善に届きません。</p></details>
+<details><summary>競り上げ式で、やりとりが少なくて済むのはなぜですか？</summary><p>主催者が毎回伝えるのは1個あたりの値段1つだけで、買い手は「今の値段でも欲しい品物」の集合を答えるだけだからです。すべての組み合わせの評価を申告する必要がありません。</p></details>
+<details><summary>友人が「AM-MB は M-MB の上位互換だね」と言いました。どこを直しますか？</summary><p>2点あります。AM-MB が余剰や収入で上回ったのは実験の条件での平均で、例によっては M-MB のほうが良くなります。また、M-MB が持っている架空名義入札への強さを、AM-MB は失っています。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（名古屋工業大学、当時ハーバード大学滞在）, Makoto Yokoo, Atsushi Iwasaki（九州大学）, Shigeo Matsubara（NTT コミュニケーション科学基礎研究所）. A New Strategyproof Greedy-Allocation Combinatorial Auction Protocol and its Extension to Open Ascending Auction Protocol. <i>Proceedings of the Twentieth National Conference on Artificial Intelligence (AAAI 2005)</i>, pp. 261–266, 2005. <a href="papers/itota-aaai2005.pdf">論文 PDF</a></p>
+<p class="src">本文の数値と式は、論文の PDF と照合しました。第6節の3人の例と冒頭の図は、この記事で作った説明用の例です。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>M. Yokoo. The characterization of strategy/false-name proof combinatorial auction protocols: Price-oriented, rationing-free protocol. IJCAI 2003, pp. 733–739.（PORF と M-MB）<br>L.M. Ausubel. An efficient ascending-bid auction for multiple objects. <i>American Economic Review</i>, 2002.（競り上げ式の利点）<br>D.C. Parkes, L.H. Ungar. Iterative combinatorial auctions: Theory and practice. AAAI 2000, pp. 74–81.（競り上げ式の組合せオークション）<br>Y. Fujishima, K. Leyton-Brown, Y. Shoham. Taming the computational complexity of combinatorial auctions. IJCAI 1999, pp. 548–553.（実験の問題の作り方）</p>
+<p class="src">業績リストでの掲載：<a href="publications-j.html">論文一覧</a>・<a href="publications-top-confs-j.html">難関国際会議</a>・<a href="papers/itota-aaai2005.html">この論文のページ</a>・<a href="explainers-j.html">ほかのやさしい解説</a></p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const inter=(a,b)=>a.some(x=>b.includes(x));
+// 図1：M-MB と AM-MB の比較（欲しい組み合わせが1つの買い手）
+const run=B=>{const o={};for(const m of ['mmb','am']){const r=B.map((x,i)=>{let p=0;B.forEach((y,j)=>{if(j!==i&&inter(x.b,y.b))p=Math.max(p,m==='mmb'?y.v:x.b.length*y.v/y.b.length)});return {w:x.v>p,p}});
+ o[m]={r,ss:r.reduce((s,q,i)=>s+(q.w?B[i].v:0),0),rev:r.reduce((s,q)=>s+(q.w?q.p:0),0)}}
+ let best=0,bs=[];for(let s=0;s<1<<B.length;s++){const id=B.map((_,i)=>i).filter(i=>s>>i&1);if(id.some(i=>id.some(j=>i<j&&inter(B[i].b,B[j].b))))continue;const t=id.reduce((a,i)=>a+B[i].v,0);if(t>best){best=t;bs=id}}
+ o.best=best;o.bs=bs;return o};
+const nm=['X','Y','Z'],f=v=>Number.isInteger(v)?v:v.toFixed(1);
+const upd1=()=>{const v=['vx','vy','vz'].map(i=>+$(i).value);['vx','vy','vz'].forEach((i,k)=>$(i+'v').textContent=v[k]);
+ const B=[{b:[1,2,3],v:v[0]},{b:[1],v:v[1]},{b:[2],v:v[2]}],o=run(B);
+ const who=r=>{const w=nm.filter((_,i)=>r[i].w);return w.length?w.map(n=>`${n}（${f(r[nm.indexOf(n)].p)}）`).join('、'):'なし'};
+ $('cmp').innerHTML=`<table><thead><tr><th>方式</th><th>買う人（支払い）</th><th class="r">社会的余剰</th><th class="r">収入</th></tr></thead><tbody>
+<tr><td>M-MB</td><td>${who(o.mmb.r)}</td><td class="r">${o.mmb.ss}</td><td class="r">${f(o.mmb.rev)}</td></tr>
+<tr><td>AM-MB</td><td>${who(o.am.r)}</td><td class="r">${o.am.ss}</td><td class="r">${f(o.am.rev)}</td></tr>
+<tr><td>最善の配り方</td><td>${o.bs.length?o.bs.map(i=>nm[i]).join('、'):'なし'}</td><td class="r">${o.best}</td><td class="r">—</td></tr></tbody></table>`;
+ const a=o.am.ss,m=o.mmb.ss;$('cmpt').innerHTML=a>m?'<b>AM-MB のほうが余剰が大きくなりました。</b>':a<m?'<b>この例では M-MB のほうが余剰が大きくなりました。</b>':'2つの方式の余剰は同じです。'};
+['vx','vy','vz'].forEach(i=>$(i).addEventListener('input',upd1));upd1();
+// 図2：競り上げ式（論文の表1の例）
+const BD={A:[{b:[1,2],v:10},{b:[2,3],v:100}],B:[{b:[2],v:3},{b:[3],v:49}]},P=['A','B'];
+const dem=(k,t)=>[...new Set(BD[k].filter(x=>x.v>t*x.b.length).flatMap(x=>x.b))].sort();
+const sim=T=>{const base={},opt={},log=[];let end=null;
+ for(let t=0;t<=T;t++){const d={A:dem('A',t),B:dem('B',t)};const disj=!inter(d.A,d.B);
+  for(const l of [1,2,3]){if(l in base)continue;const who=P.filter(k=>d[k].includes(l));if(who.length===1){base[l]=t;opt[l]=who[0];log.push(`値段 ${t}：品物${l}を申告したのが ${who[0]} だけになり、基準価格 ${t} で ${who[0]} が買う権利を得る`)}}
+  if(disj){end=t;log.push(`値段 ${t}：申告が重ならなくなったので、競り上げを終える`);break}}
+ return {base,opt,log,end}};
+const S=a=>a.length?'{'+a.join(', ')+'}':'なし';
+const upd2=()=>{const t=+$('pt').value;$('ptv').textContent=t;const s=sim(t),T=s.end===null?t:s.end;
+ $('asc').innerHTML=`<table><thead><tr><th>品物</th><th class="r">1</th><th class="r">2</th><th class="r">3</th></tr></thead><tbody>
+<tr><td>基準価格</td>${[1,2,3].map(l=>`<td class="r">${l in s.base?s.base[l]:'未定'}</td>`).join('')}</tr>
+<tr><td>買う権利</td>${[1,2,3].map(l=>`<td class="r">${s.opt[l]||'—'}</td>`).join('')}</tr></tbody></table>
+<p style="margin:10px 0 0;font-size:15px">値段 ${T} での申告：A ${S(dem('A',T))}、B ${S(dem('B',T))}</p>
+<ul style="font-size:15px;margin:8px 0 0">${s.log.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ if(s.end!==null){const pr=b=>b.length*Math.max(...b.map(l=>s.base[l])),c=BD.A.map(x=>({x,p:pr(x.b),u:x.v-pr(x.b)})),best=c.reduce((a,b)=>b.u>a.u?b:a);
+  $('asct').innerHTML=`A の組み合わせの値段：${c.map(q=>`${S(q.x.b)} は ${q.p}（得 ${q.u}）`).join('、')}。<b>A が ${S(best.x.b)} を ${best.p} で買います。</b>`}
+ else $('asct').innerHTML='まだ申告が重なっているので、値段を上げ続けます。'};
+$('pt').addEventListener('input',upd2);upd2();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>

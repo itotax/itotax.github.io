@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>AIが司会をすると、民族を越えた対話で偏見は減るか — 伊藤孝行</title>
+<meta name="description" content="Communications Psychology（2024）の論文「E-contact facilitated by conversational agents reduces interethnic prejudice and anxiety in Afghanistan」のやさしい解説。AIの司会者がいるオンライン対話で、民族間の偏見と不安が減るかを確かめた実験を、計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/e-contact-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIが司会をすると、民族を越えた対話で偏見は減るか">
+<meta property="og:description" content="Communications Psychology（2024）の論文「E-contact facilitated by conversational agents reduces interethnic prejudice and anxiety in Afghanistan」のやさしい解説。AIの司会者がいるオンライン対話で、民族間の偏見と不安が減るかを確かめた実験を、計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/e-contact-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg button{font:inherit;font-size:14.5px;line-height:1.4;padding:7px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:40px}.seg button[aria-pressed=true]{background:var(--dis);color:var(--disink);border-color:var(--dis)}.seg button:focus-visible{outline:2px solid var(--ic);outline-offset:2px}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>AIが司会をすると、</span><span>民族を越えた対話で</span><span>偏見は減るか</span></h1>
+<p class="lead">違う集団の人と交流すると、偏見が減る。心理学では古くから知られた考え方ですが、対立の歴史が長い地域では、交流がかえって緊張を高めることもあります。この論文は、アフガニスタンの3つの民族の若者128人にオンラインで話し合ってもらい、<b>AIの司会者がいると偏見や不安が減るか</b>を実験で確かめました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Sofia Sahab, Jawad Haqbeen, Rafik Hadfi, Takayuki Ito, Richard Eke Imade, Susumu Ohnuma, Takuya Hasegawa. E-contact facilitated by conversational agents reduces interethnic prejudice and anxiety in Afghanistan. <i>Communications Psychology</i>, 2, 22, 2024.<br>原論文：<a href="https://doi.org/10.1038/s44271-024-00070-z">DOI: 10.1038/s44271-024-00070-z</a>（オープンアクセス）</p>
+<figure>
+<svg style="max-width:520px;margin:0 auto" viewBox="0 0 400 210" role="img" aria-label="4人の参加者がオンラインの議論の場に集まり、中央のAI司会者が論点を整理している図">
+<rect x="110" y="20" width="180" height="130" rx="14" fill="var(--pale)" stroke="var(--rule)"/>
+<text x="200" y="42" text-anchor="middle" font-size="13" style="fill:var(--sub)">オンラインの議論の場</text>
+<circle cx="200" cy="92" r="30" fill="var(--ic)"/><text x="200" y="99" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">AI</text>
+<g fill="var(--dis)"><circle cx="48" cy="58" r="20"/><circle cx="48" cy="132" r="20"/><circle cx="352" cy="58" r="20"/><circle cx="352" cy="132" r="20"/></g>
+<g font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--disink)"><text x="48" y="63" style="fill:var(--disink)">A</text><text x="48" y="137" style="fill:var(--disink)">B</text><text x="352" y="63" style="fill:var(--disink)">C</text><text x="352" y="137" style="fill:var(--disink)">D</text></g>
+<g stroke="var(--sub)" stroke-width="1.6" stroke-dasharray="4 4"><path d="M68 62L110 76"/><path d="M68 128L110 112"/><path d="M332 62L290 76"/><path d="M332 128L290 112"/></g>
+<text x="48" y="178" text-anchor="middle" font-size="12.5">パシュトゥン</text><text x="352" y="178" text-anchor="middle" font-size="12.5">タジク または</text><text x="352" y="194" text-anchor="middle" font-size="12.5">ハザラ</text>
+<text x="200" y="178" text-anchor="middle" font-size="12.5">論点・案・賛否を整理して問いかける</text>
+</svg>
+<figcaption>実験の1グループの様子（説明のための図）。4人のうち2人がパシュトゥン、2人がタジクまたはハザラの人で、名前は伏せて「Mr. A」のように表示されました。AIの司会者は、どの民族にも属さない立場として加わります。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>オンラインで違う集団の人と交流することを<b>E-コンタクト</b>といいます。この論文は、その場に<b>AIの司会者</b>を置く効果を調べました。</li>
+<li>アフガニスタンのパシュトゥン・タジク・ハザラの128人を、AIの司会があるグループと、ないグループに<b>くじ引きで</b>分けて、3日あまり話し合ってもらいました。</li>
+<li>AIの司会があるグループでは、<b>出したアイデアが多く、発言も長く</b>なりました。相手の民族への<b>偏見と不安が減り</b>、司会なしのグループでは減りませんでした。</li>
+<li>効果の大きさは「小〜中くらい」で、これまでの研究のまとめと同じくらいでした。司会のやり方を3通りに変えても、差は見られませんでした。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">交流で偏見は減るのか</a></li><li><a href="#s2">舞台はアフガニスタン</a></li><li><a href="#s3">AIの司会者</a></li><li><a href="#s4">実験の組み立て</a></li><li><a href="#s5">偏見と不安の測り方</a></li><li><a href="#s6">結果1：発言が増えた</a></li><li><a href="#s7">結果2：偏見と不安が減った</a></li><li><a href="#s8">効果の大きさの読み方</a></li><li><a href="#s9">司会のやり方による違い</a></li><li><a href="#s10">これからの課題</a></li><li><a href="#s11">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 交流で偏見は減るのか</h2>
+<p>心理学者オルポートは1954年に、対立する集団どうしも、<b>交流すれば偏見や不安が減る</b>と考えました。これを<b>接触仮説</b>といいます。ただし、うまくいくには条件があります。</p>
+<ul><li>お互いが<b>対等な立場</b>であること</li><li><b>協力</b>して取り組むこと</li><li>共通の<b>目標</b>があること</li><li>制度や権威が交流を<b>後押し</b>していること</li></ul>
+<p>ところが、条件がそろわない交流は、かえって偏見を強めることもあります。分断の長い地域では、嫌な体験のほうが強く記憶に残りやすいとも言われます。</p>
+<p>そこで注目されているのが、インターネットを通じた交流、<b>E-コンタクト</b>（電子的な接触）です。会わずに話せるので、安全で、移動の手間もかかりません。それでも、<b>誰も見守っていない</b>交流では、言い争いになるおそれがあります。この論文は、その見守り役を<b>AIの司会者</b>に任せたらどうなるかを調べました。</p>
+
+<h2 id="s2">2. 舞台はアフガニスタン</h2>
+<p>アフガニスタンには、憲法で認められた14の民族がいます。論文によれば、主な民族のあいだには、長い分断と対立の歴史があり、2021年8月以降は緊張がさらに高まりました。この実験は、そのうち人数の多い<b>パシュトゥン・タジク・ハザラ</b>の3つの民族の人に参加してもらいました。</p>
+<p>このような地域で、見守りのない対面の交流をすると、かえって緊張を高めるおそれがあります。そこで論文は、<b>どの民族にも属さない中立のAI</b>が司会をするオンラインの話し合いを選びました。接触仮説の条件のうち「権威の後押し」を、AIの司会者が担うという考え方です。</p>
+<p>これまでの接触仮説の研究は、欧米の比較的安定した社会で行われたものが中心でした。<b>紛争の影響を受けた地域で確かめた</b>ことも、この研究の特徴です。</p>
+
+<h2 id="s3">3. AIの司会者</h2>
+<p>話し合いには、京都大学の伊藤研究室が開発した議論の場 <b>D-Agree</b> を使いました。AIの司会者は、参加者の書き込みを読み取り、次の4種類に分類して、木の形に整理します。この整理の仕方を <b>IBIS</b> といいます。</p>
+<div class="scroll"><table><thead><tr><th>種類</th><th>意味</th></tr></thead><tbody>
+<tr><td>論点</td><td>解決すべき問い</td></tr><tr><td>アイデア</td><td>問いへの答えの案</td></tr><tr><td>賛成</td><td>アイデアを支える理由</td></tr><tr><td>反対</td><td>アイデアに反対する理由</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">そのうえで、決まったルールに従って、話し合いを進める問いかけを書き込みます。論文に載っている例は、次のような流れです。</p>
+<div class="box"><p><b>参加者A</b>：多様な社会で、文化への理解をどう深めればよいでしょうか。<br><span class="src">（AIは「論点」と分類して記録）</span></p><p><b>参加者B</b>：文化交流のプログラムが役に立つと思います。<br><span class="src">（AIは「アイデア」と分類し、Aの論点につなげる）</span></p><p><b>AI</b>：このアイデアのよい点は何でしょうか。</p><p><b>参加者C</b>：生徒が違う文化を理解し、互いを受け入れやすくなる点です。<br><span class="src">（AIは「賛成」と分類）</span></p></div>
+<p>AIの書き込みは、参加者の書き込み3件に対して1件までにしました。AIの司会者には3つのやり方を用意しました。</p>
+<ul><li><b>ふつうの司会</b>：論点・アイデア・賛否のすべてに問いかける。</li><li><b>論点を促す司会</b>：アイデアや賛否に対して、関係する論点を出すよう促す。</li><li><b>アイデアを促す司会</b>：論点に対して、アイデアを出すよう促す。</li></ul>
+<p>AIのプロフィールには「AI facilitator」と書かれ、AIであることがはっきりわかるようにしていました。参加者には、AIが司会に加わることを事前に伝えています。</p>
+
+<h2 id="s4">4. 実験の組み立て</h2>
+<h3>参加者を選ぶ</h3>
+<p>2022年3月に、アフガニスタン国内の求人サイトで参加者を募集し、3,021人が登録しました。そこから、次のように絞り込みました。</p>
+<div class="scroll"><table><thead><tr><th>段階</th><th class="r">人数</th></tr></thead><tbody>
+<tr><td>登録</td><td class="r">3,021</td></tr>
+<tr><td>登録が不完全・重複、国外在住、対象外の民族、英語力の不足などを除く</td><td class="r">−1,532</td></tr>
+<tr><td>「対等な立場」の条件をそろえるため、23〜37歳・学士か修士に限る</td><td class="r">−263</td></tr>
+<tr><td>残った人</td><td class="r">1,226</td></tr>
+<tr><td>民族と性別ごとに、くじ引きで選んだ人</td><td class="r"><b>128</b></td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の図1による。話し合いは英語で行ったので、英語力も条件にしました。</p>
+<h3>グループと条件</h3>
+<p>128人を4人ずつ32グループに分けました。どのグループも、<b>パシュトゥン2人と、タジクまたはハザラ2人</b>で、男女は分けました。32グループを、くじ引きで4つの条件に8グループずつ割り当てました。</p>
+<div class="scroll"><table><thead><tr><th>条件</th><th class="r">グループ数</th><th class="r">人数</th></tr></thead><tbody>
+<tr><td>AIの司会なし（比べるための群）</td><td class="r">8</td><td class="r">32</td></tr>
+<tr><td>ふつうの司会</td><td class="r">8</td><td class="r">32</td></tr>
+<tr><td>論点を促す司会</td><td class="r">8</td><td class="r">32</td></tr>
+<tr><td>アイデアを促す司会</td><td class="r">8</td><td class="r">32</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">以下では、AIの司会がある3つの条件をまとめて<b>司会あり（96人）</b>、司会のない条件を<b>司会なし（32人）</b>と呼びます。くじ引きで分けるので、もともとの考え方の違いは両方の群に同じように散らばると期待できます。これを<b>ランダム化比較試験</b>といいます。</p>
+<h3>話し合いの流れ</h3>
+<ol class="steps i"><li><b>時点1</b><br>話し合いの前にアンケート</li><li><b>2時間の話し合い</b><br>凍結された国の資産の使い道を提案する</li><li><b>時点2</b><br>アンケート</li><li><b>3日間の話し合い</b><br>好きな時間に書き込む。非公式な居住地の改善策を提案する</li><li class="d"><b>時点3</b><br>アンケート</li></ol>
+<p>実験は2022年5月23日から6月9日にかけて行いました。どちらの話し合いも、全員で1つの提案をまとめる<b>協力</b>の課題です。参加者の報酬は30ドルでした。</p>
+
+<h2 id="s5">5. 偏見と不安の測り方</h2>
+<h3>偏見：社会的距離の尺度</h3>
+<p>偏見は、相手の民族の人と<b>どこまで近い関係になってよいか</b>で測りました。ボガーダスが1925年に考えた<b>社会的距離の尺度</b>です。パシュトゥンの参加者なら、同じグループにいたハザラ（またはタジク）の人との関係を答えます。</p>
+<figure><p class="ft">社会的距離の尺度に答えてみる</p>
+<div class="seg" role="group" aria-label="受け入れてよい、いちばん近い関係" id="sd"></div>
+<p id="sdt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>選択肢は論文の尺度のとおりです。いちばん近い関係を1つ選ぶと、それより遠い関係はすべて受け入れることになります。点数が<b>小さいほど偏見が少ない</b>ことを表します。</figcaption></figure>
+<h3>不安：6組の形容詞</h3>
+<p>相手の民族の人ばかりのグループに、自分だけが入って活動するとしたら、どう感じるかを答えてもらいました。「くつろぐ ― 緊張する」「うれしい ― 心配だ」のような6組の言葉について、1〜5の5段階で答え、その平均を不安の点数にしました。点数が<b>大きいほど不安が強い</b>ことを表します。</p>
+<h3>発言の量</h3>
+<p>3日間の話し合いについて、各参加者が出した<b>アイデアの数</b>と、<b>書き込んだ単語の数</b>も数えました。話し合いにどれだけ積極的に関わったかの目安です。参加者128人のうち90人が、2時間の話し合いより3日間の話し合いのほうがよいと答えたので、こちらを分析しました。</p>
+
+<h2 id="s6">6. 結果1：発言が増えた</h2>
+<div class="scroll"><table><thead><tr><th></th><th class="r">司会あり（96人）</th><th class="r">司会なし（32人）</th><th class="r">効果量 <i>d</i></th></tr></thead><tbody>
+<tr><td>アイデアの数（平均）</td><td class="r">26.28</td><td class="r">19.81</td><td class="r">0.426</td></tr>
+<tr><td>単語の数（平均）</td><td class="r">1,908.56</td><td class="r">1,503.69</td><td class="r">0.437</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">どちらも、司会ありのほうが多く、統計的に意味のある差でした（アイデアは <i>p</i> = 0.039、単語は <i>p</i> = 0.034）。</p>
+<div class="box"><p><b>計算してみる：効果量 <i>d</i></b></p><p>平均の差だけでは、差が大きいのか小さいのか判断できません。そこで、差を<b>ばらつき（標準偏差）</b>で割った<b>効果量 <i>d</i></b>（コーエンの <i>d</i>）を使います。</p>
+<ol><li>アイデアの数の差：26.28 − 19.81 = <b>6.47</b></li><li>ばらつき：司会ありの標準偏差は 15.54、司会なしは 14.008。人数で重みを付けて合わせると、約 <b>15.18</b></li><li><i>d</i> = 6.47 ÷ 15.18 ≈ <b>0.426</b></li></ol>
+<p>論文の値と一致します。「平均が、ばらつきの約4割ぶん違う」という意味です。</p>
+<p class="src">ばらつきの合わせ方：√((95 × 15.54² + 31 × 14.008²) ÷ 126) ≈ 15.18。この囲みの計算は、論文の数値からこの記事で確かめたものです。</p></div>
+<p><i>p</i> 値は、「本当は差がないのに、偶然これくらいの差が出る確率」の目安です。慣例として 0.05 より小さければ、偶然とは考えにくい差だとみなします。</p>
+
+<h2 id="s7">7. 結果2：偏見と不安が減った</h2>
+<p>3つの時点の平均の点数は、次のとおりです（論文の表2）。</p>
+<figure><p class="ft">時点ごとの平均の点数</p>
+<div class="seg" role="group" aria-label="表示する指標" id="msel"><button type="button" data-m="0" aria-pressed="true">偏見（1〜7）</button><button type="button" data-m="1" aria-pressed="false">不安（1〜5）</button></div>
+<p style="font-size:14.5px;margin:4px 0 8px"><span class="key i">司会あり（96人）</span>　<span class="key e">司会なし（32人）</span></p>
+<div class="plot" id="c1"></div>
+<p id="ct" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>点数が小さいほど、偏見や不安が少ないことを表します。縦軸は、違いが見えるように一部だけを拡大しています。</figcaption>
+<details><summary>表で見る</summary><div class="scroll"><table><thead><tr><th></th><th class="r">時点1</th><th class="r">時点2</th><th class="r">時点3</th></tr></thead><tbody>
+<tr><td>偏見・司会あり</td><td class="r">3.04</td><td class="r">2.94</td><td class="r">2.78</td></tr><tr><td>偏見・司会なし</td><td class="r">2.50</td><td class="r">2.84</td><td class="r">3.00</td></tr>
+<tr><td>不安・司会あり</td><td class="r">1.34</td><td class="r">1.22</td><td class="r">1.17</td></tr><tr><td>不安・司会なし</td><td class="r">1.20</td><td class="r">1.24</td><td class="r">1.20</td></tr></tbody></table></div></details></figure>
+<h3>偏見</h3>
+<p>司会ありの群では、偏見の点数が時点1の 3.04 から時点3の 2.78 へ下がりました。この下がり方は統計的に意味のあるものでした（<i>p</i> = 0.036、<i>d</i> = 0.217）。司会なしの群では、2.50 から 3.00 へ少し上がりましたが、統計的に意味のある変化ではありませんでした（<i>p</i> = 0.069）。</p>
+<h3>不安</h3>
+<p>司会ありの群では、不安の点数が 1.34 から、時点2で 1.22、時点3で 1.17 へ下がりました（どちらも <i>p</i> &lt; 0.001、<i>d</i> は 0.374 と 0.381）。司会なしの群では、1.20 → 1.24 → 1.20 で、変化は見られませんでした。</p>
+<div class="box"><p><b>大事なのは「変わり方の違い」</b></p><p>論文が確かめたのは、司会ありと司会なしで、<b>時間とともに変わる様子が違うか</b>です（統計の言葉で「交互作用」）。偏見でも不安でも、この違いは統計的に意味のあるものでした（偏見 <i>p</i> = 0.012、不安 <i>p</i> = 0.040）。</p><p>変化を引き算で比べると、偏見は司会ありで −0.26、司会なしで +0.50 です。不安は司会ありで −0.17、司会なしで ±0 です。</p><p class="src">引き算はこの記事で補った説明です。論文の検定は、反復測定の分散分析という方法で行われています。</p></div>
+<p>なお、時点1の偏見は、司会ありのほうが高め（3.04 と 2.50）でした。くじ引きで分けたあとの確認では、この差は統計的に意味のあるものではありませんでした（<i>p</i> = 0.070）。民族ごとの比較でも、時点1の偏見や不安に意味のある差は見られませんでした。</p>
+
+<h2 id="s8">8. 効果の大きさの読み方</h2>
+<p>効果量 <i>d</i> は、0.2 くらいで「小」、0.5 くらいで「中」、0.8 くらいで「大」と読むのが目安です。この研究の効果量は 0.2〜0.4 くらいで、論文は<b>小〜中くらい</b>と述べています。</p>
+<p>小さく見えるかもしれませんが、論文は、対立の続く地域では交流がかえって偏見を強めたり、効果がはっきりしなかったりした研究もあると指摘しています。さらに、接触仮説の研究をまとめた分析（メタ分析）と比べても、同じくらいの大きさです。オンラインの交流を調べた23の研究のまとめでは、効果量は <i>d</i> = 0.36 でした。</p>
+<figure><p class="ft"><i>d</i> を動かして、2つの群の分布の重なりを見る</p>
+<label for="dd">効果量 <i>d</i> = <b id="ddv"></b></label><input type="range" id="dd" min="0" max="1.2" step="0.001" value="0.426">
+<div class="seg" role="group" aria-label="この研究の値" id="dpre"><button type="button" data-d="0.217">偏見の減少 0.217</button><button type="button" data-d="0.381">不安の減少 0.381</button><button type="button" data-d="0.426">アイデアの数 0.426</button><button type="button" data-d="0.36">メタ分析 0.36</button></div>
+<p style="font-size:14.5px;margin:4px 0 0"><span class="key e">比べる群</span>　<span class="key i">平均が <i>d</i> だけ右にずれた群</span></p><div class="plot fun" id="c2"></div>
+<p id="dt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>2つの群の点数が、同じ形の山（正規分布）に分かれていると仮定した図です。重なりの割合と「ランダムに1人ずつ選んだとき、右の群の人のほうが高い確率」は、標準的な公式で計算しました。この図は、この記事で補った説明です。</figcaption></figure>
+<p><i>d</i> = 0.426 でも、2つの山の大部分は重なっています。「司会ありの全員が、司会なしの全員より積極的だった」わけではなく、<b>平均して少し多い</b>という意味です。</p>
+
+<h2 id="s9">9. 司会のやり方による違い</h2>
+<p>3通りの司会のやり方（ふつう・論点を促す・アイデアを促す）を比べると、偏見でも不安でも、<b>統計的に意味のある違いは見られませんでした</b>。</p>
+<p>研究者たちは、論点ばかり出させる司会は、かえって偏見や不安を強めるかもしれないと考えていました。しかし結果は、やり方にかかわらず、<b>中立で評価をしない司会者がいること</b>自体がよい方向に働いた、と論文は解釈しています。AIの司会者が研究機関とつながった存在であることが、オルポートのいう「権威の後押し」として働いた可能性もある、と論文は述べています。ただし、それが本当の仕組みかどうかは今後の研究が必要だとしています。</p>
+
+<h2 id="s10">10. これからの課題</h2>
+<p>論文では、さらに実験を行うことで、結果をさらに確かなものにしたいと述べています。そのうえで、AIの司会者を使った交流は、ほかのさまざまな集団どうしの関係にも役立つ可能性があるとまとめています。</p>
+<h3>倫理への配慮</h3>
+<p>研究は京都大学大学院情報学研究科の倫理委員会の承認を受け、参加者からは3つの時点で同意を得ました。参加者の名前は伏せ、AIであることを隠さないようにしました。論文は、AIが社会の偏りを強めてしまう危険や、見られていることを意識して望ましい答えをしてしまう可能性にも触れ、AIの司会者を使い続けるなら、そのふるまいを点検し続ける必要があると述べています。</p>
+
+<h2 id="s11">11. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>社会的距離の尺度で「隣人」を選んだ人の点数はいくつで、どの関係までを受け入れていますか？</summary><p>点数は <b>3</b> です。隣人・同僚・同じ国の市民・自国への訪問者は受け入れますが、親しい友人や結婚相手としては受け入れない、という答えになります。点数が小さいほど偏見が少ないと読みます。</p></details>
+<details><summary>平均が 10 と 12、どちらの群も標準偏差が 4 のとき、効果量 <i>d</i> はいくつですか？</summary><p>(12 − 10) ÷ 4 = <b>0.5</b> です。「中くらい」の目安にあたります。この研究のアイデアの数の効果量（0.426）より少し大きい値です。</p></details>
+<details><summary>この実験で、AIの司会の効果を確かめるために、くじ引きで条件を分けたのはなぜですか？</summary><p>くじ引きで分けると、もともと偏見の強い人や話し好きな人が、どちらの条件にも同じように散らばると期待できます。そうすれば、あとで見られた違いを、AIの司会の有無によるものと考えやすくなります。</p></details>
+<details><summary>友人が「AIの司会者を使えば、どこでも民族の対立が解消するんだね」と言いました。どこを直しますか？</summary><p>この研究が示したのは、英語のできる若者128人による3日あまりのオンラインの話し合いで、<b>偏見と不安のアンケートの点数が小〜中くらい下がった</b>ことです。対立の「解消」や、長く続く効果、ほかの地域や人々への当てはまりは、まだ確かめられていません。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Sofia Sahab, Jawad Haqbeen, Rafik Hadfi, Takayuki Ito（京都大学）, Richard Eke Imade（名古屋大学）, Susumu Ohnuma（北海道大学）, Takuya Hasegawa（名古屋工業大学）. E-contact facilitated by conversational agents reduces interethnic prejudice and anxiety in Afghanistan. <i>Communications Psychology</i>, 2, 22, 2024（2024年3月21日公開、オープンアクセス）. <a href="https://doi.org/10.1038/s44271-024-00070-z">doi:10.1038/s44271-024-00070-z</a></p>
+<p class="src">本文の数値は、論文の PDF と照合しました。冒頭の図、効果量の分布の図、引き算による比較は、この記事で補った説明です。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>G.W. Allport. <i>The Nature of Prejudice</i>. Addison-Wesley, 1954.（接触仮説）<br>T.F. Pettigrew, L.R. Tropp. A meta-analytic test of intergroup contact theory. <i>Journal of Personality and Social Psychology</i>, 90, pp. 751–783, 2006.（接触仮説のメタ分析）<br>E.S. Bogardus. Measuring social distance. <i>Journal of Applied Sociology</i>, 9, pp. 299–308, 1925.（社会的距離の尺度）<br>T. Ito, R. Hadfi, S. Suzuki. An agent that facilitates crowd discussion. <i>Group Decision and Negotiation</i>, 31, pp. 621–647, 2022.（AIの司会者 D-Agree）</p>
+<p class="src">業績リストでの掲載：<a href="publications-j.html">論文一覧</a>・<a href="explainers-j.html">ほかのやさしい解説</a></p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// 社会的距離の尺度
+const SD=['結婚相手','親しい友人','隣人','同僚','同じ国の市民','自国への訪問者','自国から追い出したい'];
+$('sd').innerHTML=SD.map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===2}">${k+1}. ${t}</button>`).join('');
+const sdu=k=>{document.querySelectorAll('#sd button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+ $('sdt').innerHTML=`点数は <b>${k+1}</b>。`+(k===6?'どの関係も受け入れない、という答えです。':`受け入れる関係：${SD.slice(k,6).join('・')}。`)+(k>0&&k<6?`受け入れない関係：${SD.slice(0,k).join('・')}。`:'')};
+$('sd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)sdu(+b.dataset.k)});sdu(2);
+// 共通の折れ線グラフ
+const mk=(id,H)=>{const el=$(id);el.innerHTML='<svg role="img"></svg>';const svg=el.firstChild;let o=null;
+ const draw=()=>{const W=svg.clientWidth;if(!W||!o)return;const L=44,R=o.right||16,T=14,B=40;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+  const x=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R),y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-B-T);let s='';
+  for(const v of o.yt)s+=`<path d="M${L} ${y(v)}H${W-R}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4.5}" text-anchor="end" font-size="13" style="fill:var(--sub)">${o.yf?o.yf(v):v}</text>`;
+  for(const [v,t] of o.xt)s+=`<text x="${x(v)}" y="${H-B+20}" text-anchor="middle" font-size="13" style="fill:var(--sub)">${t}</text>`;
+  for(const q of o.s){s+=`<path d="M${q.p.map(p=>x(p[0])+' '+y(p[1])).join('L')}" fill="${q.fill||'none'}" fill-opacity="${q.fo||1}" stroke="${q.c}" stroke-width="2.5" stroke-linejoin="round"/>`;
+   if(q.dots)s+=q.p.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="${q.c}" stroke="var(--bg)" stroke-width="2"/><text x="${x(p[0])}" y="${y(p[1])+(q.lab<0?20:-10)}" text-anchor="middle" font-size="12.5" font-weight="700">${p[1].toFixed(2)}</text>`).join('')}
+  svg.innerHTML=s;svg.setAttribute('aria-label',o.label)};
+ new ResizeObserver(draw).observe(svg);return v=>{o=v;draw()}};
+// 表2
+const D=[{n:'偏見',ca:[3.04,2.94,2.78],no:[2.50,2.84,3.00],y:[2.2,3.4],yt:[2.2,2.6,3.0,3.4]},{n:'不安',ca:[1.34,1.22,1.17],no:[1.20,1.24,1.20],y:[1.1,1.4],yt:[1.1,1.2,1.3,1.4]}];
+const c1=mk('c1',280);
+const mu=m=>{const d=D[m];document.querySelectorAll('#msel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+ const lab=(a,b)=>a.map((v,k)=>v>=b[k]?1:-1);
+ c1({x:[0.7,3.3],y:d.y,yt:d.yt,yf:v=>v.toFixed(1),xt:[[1,'時点1'],[2,'時点2'],[3,'時点3']],right:16,label:`${d.n}の平均。司会ありは${d.ca.join('、')}、司会なしは${d.no.join('、')}`,
+  s:[{c:'var(--ic)',p:d.ca.map((v,k)=>[k+1,v]),dots:1,lab:d.ca[2]>=d.no[2]?1:-1},{c:'var(--ec)',p:d.no.map((v,k)=>[k+1,v]),dots:1,lab:d.no[2]>d.ca[2]?1:-1}]});
+ const f=a=>{const v=Math.round((a[2]-a[0])*100)/100;return (v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(2)};
+ $('ct').innerHTML=`時点1から時点3への変化：司会あり <b>${f(d.ca)}</b>、司会なし <b>${f(d.no)}</b>。`};
+document.querySelectorAll('#msel button').forEach(b=>b.addEventListener('click',()=>mu(+b.dataset.m)));mu(0);
+// 効果量の図
+const erf=x=>{const t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y},Phi=z=>.5*(1+erf(z/Math.SQRT2));
+const pdf=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI),c2=mk('c2',240),dd=$('dd');
+const du=()=>{const d=+dd.value;$('ddv').textContent=d.toFixed(3);const X=[];for(let z=-3.5;z<=4.7;z+=.1)X.push(z);
+ c2({x:[-3.5,4.7],y:[0,.42],yt:[0],yf:()=>'',xt:[],right:8,label:`平均がばらつきの${d.toFixed(2)}倍ずれた2つの分布`,
+  s:[{c:'var(--ec)',fill:'var(--ec)',fo:.15,p:X.map(z=>[z,pdf(z)])},{c:'var(--ic)',fill:'var(--ic)',fo:.15,p:X.map(z=>[z,pdf(z-d)])}]});
+ $('dt').innerHTML=`2つの分布の重なり：約 <b>${Math.round(2*Phi(-d/2)*100)}%</b>。ランダムに1人ずつ選んだとき、<span class="key i">右の群</span>の人のほうが高い確率：約 <b>${Math.round(Phi(d/Math.SQRT2)*100)}%</b>（差がなければ 50%）。`;
+ document.querySelectorAll('#dpre button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.d-d)<.001))};
+dd.addEventListener('input',du);document.querySelectorAll('#dpre button').forEach(b=>b.addEventListener('click',()=>{dd.value=b.dataset.d;du()}));dd.value=0.426;du();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>
