@@ -656,6 +656,7 @@ function renderEntry(e) {
   const badgeHTML = prominentBadges.map(b =>
     `<span class="badge badge-${b.kind}">${escapeHTML(b.text)}</span>`
   ).join('') + doi + url
+    + (e.explainer ? `<span class="badge badge-url"><a href="${e.explainer}">やさしい解説</a></span>` : '')
     + (e.abstract ? `<button type="button" class="badge badge-abs" onclick="toggleBib('${bibId}-abs', this)">要旨</button>` : '')
     + bibBtn;
   const absBlock = e.abstract ? `<div class="abs-block" id="${bibId}-abs" hidden>${escapeHTML(e.abstract)}</div>` : '';

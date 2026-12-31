@@ -273,7 +273,7 @@
 <li>2010 — <strong>1st Place (Winner)</strong>, Automated Negotiating Agent Competition (ANAC2010) at AAMAS2010</li>
 <li>2007 — <strong>Young Scientists' Prize</strong>, Commendation for Science and Technology by the Minister of MEXT — "Study on Negotiation Mechanism for Multi-Agent Systems"</li>
 <li>2007 — <strong>Nagao Special Researcher Award</strong>, Information Processing Society of Japan — "On Cooperation and Negotiation Mechanisms based on Computational Mechanism Design"</li>
-<li>2006 — <strong>Best Paper Award</strong>, AAMAS2006 (1/553 papers) — Ito &amp; Parkes, "Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions"</li>
+<li>2006 — <strong>Best Paper Award</strong>, AAMAS2006 (1/553 papers) — Ito &amp; Parkes, "Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions" <a href="contingent-bids-j.html">Explainer (Japanese)</a></li>
 <li>2005 — <strong>Best Paper Award</strong>, Japan Society for Software Science and Technology</li>
 <li>2004 — <strong>Super Creator Award</strong>, IPA Exploratory Software Creation Projects</li>
 </ul>
@@ -339,7 +339,8 @@ function render() {
 function rowHTML(e) {
   const tag  = e.tag || 'other';
   const body = bodyOf(e);
-  const link = e.link ? ` <a href="${e.link}" target="_blank" rel="noopener">${linkLabel(e)}</a>` : '';
+  const link = (e.link ? ` <a href="${e.link}" target="_blank" rel="noopener">${linkLabel(e)}</a>` : '')
+    + (e.explainer ? ` <a href="${e.explainer}">Explainer (Japanese)</a>` : '');
   return `
   <div class="award-row">
     <span class="award-tag tag-${tag}">${TAG_LABEL[tag] || tag}</span>

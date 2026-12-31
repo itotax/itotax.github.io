@@ -209,7 +209,8 @@ function awardsHTML(lang, limit) {
   if (limit) all = all.slice(0, limit);
   return '<ul>\n' + all.map(e => {
     const body = lang === 'ja' ? (e.ja || e.en || '') : (e.en || e.ja || '');
-    const link = e.link ? ` <a href="${attr(e.link)}">${lang === 'ja' ? (e.link_ja || 'リンク') : (e.link_en || 'Link')}</a>` : '';
+    const link = (e.link ? ` <a href="${attr(e.link)}">${lang === 'ja' ? (e.link_ja || 'リンク') : (e.link_en || 'Link')}</a>` : '')
+      + (e.explainer ? ` <a href="${attr(e.explainer)}">${lang === 'ja' ? 'やさしい解説' : 'Explainer (Japanese)'}</a>` : '');
     return `<li>${esc(yearOf(e))} — ${body}${link}</li>`;
   }).join('\n') + '\n</ul>';
 }
@@ -397,7 +398,8 @@ ${ld}
   ${e.abstract ? `<h2 style="font-size:1rem;color:#0f2044;margin:0 0 .4rem">Abstract</h2>\n  <p style="margin:0 0 1.5rem">${esc(e.abstract)}</p>` : ''}
   <p class="links">
     <a class="btn fill" href="${esc(path.basename(e.url))}">PDF</a>
-    ${e.doi ? `<a class="btn" href="https://doi.org/${attr(e.doi)}">DOI</a>` : ''}
+    ${e.doi ? `<a class="btn" href="https://doi.org/${attr(e.doi)}">DOI</a>` : ''}${e.explainer ? `
+    <a class="btn" href="../${attr(e.explainer)}">${lang === 'ja' ? 'やさしい解説' : 'Plain-language explainer (Japanese)'}</a>` : ''}
   </p>
 </main>
 </body>
