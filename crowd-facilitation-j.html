@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>大勢のオンライン議論を、AIの進行役が支える — 伊藤孝行</title>
+<meta name="description" content="Group Decision and Negotiation の論文「An Agent that Facilitates Crowd Discussion: A Crowd Discussion Support System based on an Automated Facilitation Agent」のやさしい解説。オンラインの市民議論で、投稿を分類して議論の木を作り、進行のメッセージを出すAIエージェントの仕組みと実験結果を、計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/crowd-facilitation-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="大勢のオンライン議論を、AIの進行役が支える">
+<meta property="og:description" content="Group Decision and Negotiation の論文「An Agent that Facilitates Crowd Discussion: A Crowd Discussion Support System based on an Automated Facilitation Agent」のやさしい解説。オンラインの市民議論で、投稿を分類して議論の木を作り、進行のメッセージを出すAIエージェントの仕組みと実験結果を、計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/crowd-facilitation-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+:root{--pc:light-dark(#2e9e57,#3fb86b);--cc:light-dark(#8a55c8,#a978e0);--nac:light-dark(#9aa1ab,#7d8592)}
+.is{--c:var(--ic)}.id{--c:var(--ec)}.pr{--c:var(--pc)}.co{--c:var(--cc)}.na{--c:var(--nac)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg button{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:40px}.seg button[aria-pressed=true]{background:var(--dis);color:var(--disink);border-color:var(--dis)}.seg button:focus-visible,.btn2:focus-visible{outline:2px solid var(--ic);outline-offset:2px}
+.btn2{font:inherit;font-size:14.5px;padding:7px 14px;border:1px solid var(--rule);background:var(--pale);color:var(--ink);border-radius:6px;cursor:pointer;min-height:40px}
+.sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}.simh{font-size:14px;font-weight:700;margin:0 0 6px;color:var(--sub)}
+.log{list-style:none;padding:8px;margin:0;height:300px;overflow-y:auto;border:1px solid var(--rule);font-size:14px;line-height:1.6}.log li{margin:0 0 6px}.log li.ag{background:var(--pale);padding:4px 6px}
+.tree{height:300px;overflow:auto;border:1px solid var(--rule);padding:8px;font-size:14px;line-height:1.6}.tree ul{list-style:none;margin:2px 0 2px 4px;padding-left:12px;border-left:1.5px solid var(--rule)}.tree li{margin:3px 0}.tree .root{font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);padding:0 6px;margin-right:6px;border-radius:3px;line-height:1.7}.tag.is{background:var(--ic)}.tag.id{background:light-dark(#b84a12,#f58a52)}.tag.pr{background:var(--pc)}.tag.co{background:var(--cc)}.tag.na{background:var(--nac)}.tag.ag{background:var(--dis);color:var(--disink)}
+@media(max-width:620px){.sim{grid-template-columns:minmax(0,1fr)}.log,.tree{height:240px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>大勢のオンライン議論を、</span><span>AIの進行役が支える</span></h1>
+<p class="lead">市民が何百人も集まってオンラインで話し合うとき、議論を整理して次の発言を促す「進行役（ファシリテーター）」が大切です。でも人間の進行役だけでは、発言が多すぎて手が回りません。この論文は、投稿を読み取って議論の構造をつかみ、自動で進行のメッセージを出すエージェントを作り、名古屋市の実際の市民議論で試しました。学術誌 <i>Group Decision and Negotiation</i> の2023年の最優秀論文賞を受けた論文です。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Takayuki Ito, Rafik Hadfi, Shota Suzuki. An Agent that Facilitates Crowd Discussion: A Crowd Discussion Support System based on an Automated Facilitation Agent. <i>Group Decision and Negotiation</i>, 31, pp. 621–647, 2022.</p>
+<figure>
+<svg style="max-width:500px;margin:0 auto" viewBox="0 0 400 230" role="img" aria-label="議論の木の図。いちばん上に議論のテーマ、その下に論点、その下にアイデア、さらにその下に賛成と反対がつながっている。右側でAIの進行役が「このアイデアの良いところは？」と問いかけている。">
+<g stroke="var(--sub)" stroke-width="1.6" fill="none"><path d="M140 44V66"/><path d="M140 92V114"/><path d="M140 140L90 166"/><path d="M140 140L190 166"/></g>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="70" y="18" width="140" height="26" rx="5" fill="var(--pale)" stroke="var(--rule)"/><text x="140" y="36">議論のテーマ</text>
+<rect x="95" y="66" width="90" height="26" rx="5" fill="var(--ic)"/><text x="140" y="84" style="fill:#fff">論点</text>
+<rect x="95" y="114" width="90" height="26" rx="5" fill="var(--ec)"/><text x="140" y="132" style="fill:#fff">アイデア</text>
+<rect x="50" y="166" width="80" height="26" rx="5" fill="var(--pc)"/><text x="90" y="184" style="fill:#fff">賛成</text>
+<rect x="150" y="166" width="80" height="26" rx="5" fill="var(--cc)"/><text x="190" y="184" style="fill:#fff">反対</text></g>
+<path d="M252 104h132a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H262l-14 14 4-14a8 8 0 0 1-8-8v-40a8 8 0 0 1 8-8z" fill="var(--bg)" stroke="var(--dis)" stroke-width="1.6"/>
+<text x="318" y="128" text-anchor="middle" font-size="13">このアイデアの</text><text x="318" y="147" text-anchor="middle" font-size="13">良いところは？</text>
+<text x="318" y="92" text-anchor="middle" font-size="12.5" font-weight="700">AIの進行役</text>
+<path d="M248 127H190" stroke="var(--dis)" stroke-width="1.4" stroke-dasharray="4 4"/>
+<text x="140" y="218" text-anchor="middle" font-size="12" style="fill:var(--sub)">投稿から自動で作る「議論の木」</text>
+</svg>
+<figcaption>この論文のエージェントは、投稿を「論点・アイデア・賛成・反対」に分類して議論の木を作り、足りない部分を補う発言を促します。図は論文の図1と図3をもとに描いた模式図です。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>オンラインの市民議論を支える「D-agree」というシステムと、その中で働く<b>自動ファシリテーション（進行役）エージェント</b>を作りました。</li>
+<li>エージェントは投稿を<b>論点・アイデア・賛成・反対</b>に分類して議論の木を作り、決まりに従って進行のメッセージを出します。</li>
+<li>名古屋市の総合計画づくりで市民が参加した実験では、エージェントが進行したテーマで<b>参加者の投稿が多く</b>、人間とエージェントが<b>一緒に</b>進行したテーマで、投稿の数・満足度・アイデアの数がいちばん高くなりました。</li>
+<li>大学院生による比較実験では、エージェントは人間の進行役の約 1.4 倍発言し、返答までの時間は約6分の1でした。一方で「進行役が必要だ」という評価は、人間のほうが高めでした。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">大勢で話し合うときの悩み</a></li><li><a href="#s2">議論を木で表す（IBIS）</a></li><li><a href="#s3">AIの進行役の仕組み</a></li><li><a href="#s4">確かめたい3つの仮説</a></li><li><a href="#s5">名古屋市での大規模な実験</a></li><li><a href="#s6">結果1：投稿の数と満足度</a></li><li><a href="#s7">結果2：議論の中身と進行の効き目</a></li><li><a href="#s8">小規模な比較実験</a></li><li><a href="#s9">アンケートでの評価</a></li><li><a href="#s10">信じてよい範囲</a></li><li><a href="#s11">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 大勢で話し合うときの悩み</h2>
+<p>まちの将来計画のように、たくさんの市民の意見を集めたい場面があります。昼間に開かれる対面の説明会には、時間に余裕のある年配の人が集まりやすく、若い人の声は届きにくいものです。インターネット上で話し合えば、もっと多くの人が、好きな時間に参加できます。</p>
+<p>ところが、人数が増えると<b>議論の整理</b>が難しくなります。話し合いを整理し、意見を引き出す<b>ファシリテーター</b>（進行役）が必要ですが、著者らが以前に使った議論システム COLLAGREE では、1つの話題に<b>1000件を超える意見</b>が投稿されたこともありました。人間の進行役が、全部を読んで適切に声をかけるのは無理があります。</p>
+<p>そこでこの論文は、<b>進行役の仕事の一部をAIのエージェントに任せる</b>ことにしました。新しい議論システム <b>D-agree</b> の中で、エージェントが投稿を読み、議論の構造を取り出し、進行のメッセージを投稿します。</p>
+
+<h2 id="s2">2. 議論を木で表す（IBIS）</h2>
+<p>エージェントが議論を「理解」するには、議論を整理する枠組みが必要です。この論文は、1970年に提案された <b>IBIS</b>（Issue-Based Information System）という枠組みを使います。投稿を次の4種類に分けます。</p>
+<div class="scroll"><table><thead><tr><th>種類</th><th>意味</th><th>例（論文の図1より）</th></tr></thead><tbody>
+<tr><td><span class="key is">論点</span></td><td>解決したい問題や問い</td><td>名古屋市の渋滞をどう解決するか？</td></tr>
+<tr><td><span class="key id">アイデア</span></td><td>論点への答えや提案</td><td>渋滞税を導入してはどうか？</td></tr>
+<tr><td><span class="key pr">賛成</span></td><td>アイデアの良い点</td><td>それは良いアイデアだ</td></tr>
+<tr><td><span class="key co">反対</span></td><td>アイデアの悪い点や心配</td><td>（論文の図1では、ほかの参加者の発言から論拠を取り出しています）</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">これらをつなぐと、テーマを根にした<b>木</b>になります。論点の下にアイデアがつき、アイデアの下に賛成と反対がつきます。反対意見から新しい論点やアイデアが生まれ、木はさらに伸びていきます。</p>
+<p>木にしておくと、<b>どこが足りないか</b>が見えます。たとえば「賛成が1つもないアイデア」や「アイデアが出ていない論点」です。そこを狙って声をかければ、議論を深められます。</p>
+
+<h2 id="s3">3. AIの進行役の仕組み</h2>
+<p>エージェントは、次の4つの仕事をくり返します。</p>
+<ol class="steps i"><li><b>見る</b><br>参加者の投稿を読む</li><li><b>取り出す</b><br>論点・アイデア・賛成・反対を見分け、木につなぐ</li><li><b>考える</b><br>決まりに従って、進行のメッセージを選ぶ</li><li class="d"><b>投稿する</b><br>議論の場にメッセージを出す</li></ol>
+<h3>投稿を見分ける</h3>
+<p>投稿の種類の見分けには、深層学習の一種である <b>BiLSTM</b> という文章の分類器を使います。著者らの以前の研究では、論点を取り出す精度（F値）が <b>0.80 を超え</b>、つながりを見分ける精度（適合率）は約 <b>0.88</b> でした。分類器を学習させるために、38件の議論データに人手で印を付けています。</p>
+<h3>決まりに従って声をかける</h3>
+<p>メッセージは、プロの進行役に相談して作った<b>約200の決まり</b>から選びます。たとえば次のような決まりです。</p>
+<ul><li>新しい投稿が<b>論点</b>なら、「それを解決するには、どうすればよいでしょうか？」と問いかける。</li><li><b>賛成が少ないアイデア</b>には、「このアイデアの良いところは何でしょうか？」と問いかける。</li><li>アイデアには、「良い視点ですね。ほかにこのアイデアに賛成の人はいますか？」と声をかける。</li><li>4種類のどれにも当てはまらない投稿には、議論の流れを変えない<b>一般的なメッセージ</b>を返す。</li></ul>
+<p>大規模な実験では、エージェントは<b>1分ごと</b>に新しい投稿を確認し、<b>3件</b>たまるごとに最後の投稿の種類を見てメッセージを選びました。</p>
+<figure><p class="ft">参加者になって投稿し、AIの進行役がいつ・どう声をかけるかを見る</p>
+<div class="seg" role="group" aria-label="投稿の種類"><button type="button" data-t="is"><span class="key is">論点</span></button><button type="button" data-t="id"><span class="key id">アイデア</span></button><button type="button" data-t="pr"><span class="key pr">賛成</span></button><button type="button" data-t="co"><span class="key co">反対</span></button><button type="button" data-t="na"><span class="key na">それ以外</span></button></div>
+<label for="th">何件の投稿ごとに進行役が発言するか = <b id="thv"></b> 件</label><input type="range" id="th" min="1" max="6" step="1" value="3">
+<div class="sim"><div><p class="simh">議論の流れ</p><ol id="log" class="log" aria-live="polite"></ol></div><div><p class="simh">できあがった議論の木</p><div id="tree" class="tree"></div></div></div>
+<p id="simt" style="margin:10px 0 0"></p>
+<p><button type="button" id="reset" class="btn2">最初からやり直す</button></p>
+<figcaption>説明のための簡単な模擬です。投稿の文は例として用意したもので、どの種類かは押したボタンで決まります（実際のエージェントは文章から分類します）。進行役のメッセージは、論文に書かれた決まりの例をもとにした、この記事の簡略版です。</figcaption></figure>
+
+<h2 id="s4">4. 確かめたい3つの仮説</h2>
+<p>論文は、次の3つを確かめることを目標にしました。</p>
+<ol><li><b>仮説1</b>：エージェントは、参加者の投稿を増やし、投稿の種類を多様にする。</li><li><b>仮説2</b>：エージェントが人間の進行役と一緒に働くと、進行の成果が上がる。</li><li><b>仮説3</b>：エージェントが進行する議論への参加者の満足度は、平均以上である（少なくとも不満ではない）。</li></ol>
+
+<h2 id="s5">5. 名古屋市での大規模な実験</h2>
+<p>実験は、名古屋市の協力を得て、次の数十年の市の方針となる<b>総合計画</b>について市民の意見を集める場として行われました。期間は 2018年11月1日〜12月7日です。</p>
+<div class="scroll"><table><thead><tr><th>項目</th><th class="r">数</th></tr></thead><tbody>
+<tr><td>ページの閲覧数</td><td class="r">15,199</td></tr><tr><td>登録した参加者</td><td class="r">157人</td></tr><tr><td>投稿された意見</td><td class="r">432件</td></tr><tr><td>訪れた人</td><td class="r">798人</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">議論は5つのテーマに分かれ、テーマごとに進行役を変えました。</p>
+<div class="scroll"><table><thead><tr><th>テーマ</th><th>進行役</th></tr></thead><tbody>
+<tr><td>1. 人権と多様性</td><td>人間（自分たちのやり方で進行）</td></tr>
+<tr><td>2. 安心な子育て</td><td>人間（IBIS に沿って進行）</td></tr>
+<tr><td>3. 防災</td><td>エージェントだけ</td></tr>
+<tr><td>4. まちの環境</td><td>エージェントだけ</td></tr>
+<tr><td>5. 産業と世界への魅力</td><td>エージェントと人間（IBIS に沿って進行）</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">参加者は、ニックネーム・性別・住んでいる区だけを登録し、本名や住所は集めませんでした。最初の30日間で議論し、次の7日間で市の職員が議論を具体的な案にまとめ、市民が投票しました。</p>
+
+<h2 id="s6">6. 結果1：投稿の数と満足度</h2>
+<h3>エージェントのテーマで、参加者の投稿が多い</h3>
+<div class="scroll"><table><thead><tr><th>テーマ（進行役）</th><th class="r">合計</th><th class="r">人間の進行役</th><th class="r">エージェント</th><th class="r">参加者</th></tr></thead><tbody>
+<tr><td>1（人間）</td><td class="r">81</td><td class="r">43</td><td class="r">0</td><td class="r">38</td></tr>
+<tr><td>2（人間）</td><td class="r">56</td><td class="r">21</td><td class="r">0</td><td class="r">35</td></tr>
+<tr><td>3（エージェント）</td><td class="r">88</td><td class="r">0</td><td class="r">24</td><td class="r"><b>64</b></td></tr>
+<tr><td>4（エージェント）</td><td class="r">70</td><td class="r">0</td><td class="r">18</td><td class="r"><b>52</b></td></tr>
+<tr><td>5（両方）</td><td class="r">137</td><td class="r">17</td><td class="r">21</td><td class="r"><b>99</b></td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の表1。投稿の数。</p>
+<p>参加者の投稿は、人間だけが進行したテーマ1・2（38件・35件）より、エージェントが進行したテーマ3〜5（64件・52件・99件）のほうが多くなりました。とくに人間とエージェントが一緒に進行したテーマ5が最多です。論文は、人間は複雑な内容を理解でき、エージェントは大量の投稿に長時間対応できるので、<b>互いに補い合った</b>のだろうと考えています。</p>
+<h3>満足度はどのテーマも「ふつう」より上</h3>
+<p>「市の計画についての議論に満足しましたか」という質問に、5段階（5：とても満足〜1：とても不満）で答えてもらいました。平均点は次のとおりです。</p>
+<figure><div class="bars" id="sat"></div><figcaption>論文の図6。5段階評価の平均点（3が「どちらでもない」）。</figcaption></figure>
+<p>どのテーマも 3.2〜3.7 で、ほぼ同じくらいです。エージェントだけが進行したテーマでも満足度は「どちらでもない」を上回り、人間とエージェントが一緒に進行したテーマ5が最高の 3.7 でした。</p>
+
+<h2 id="s7">7. 結果2：議論の中身と進行の効き目</h2>
+<p>投稿を1つずつ IBIS の種類に分けて数えました（論文の表2）。</p>
+<div class="scroll"><table><thead><tr><th>種類</th><th class="r">テーマ1</th><th class="r">テーマ2</th><th class="r">テーマ3</th><th class="r">テーマ4</th><th class="r">テーマ5</th></tr></thead><tbody>
+<tr><td><span class="key is">論点</span></td><td class="r">15</td><td class="r">10</td><td class="r">8</td><td class="r">3</td><td class="r">9</td></tr>
+<tr><td><span class="key id">アイデア</span></td><td class="r">37</td><td class="r">29</td><td class="r">39</td><td class="r">27</td><td class="r"><b>101</b></td></tr>
+<tr><td><span class="key pr">賛成</span></td><td class="r">7</td><td class="r">8</td><td class="r">6</td><td class="r">13</td><td class="r"><b>47</b></td></tr>
+<tr><td><span class="key co">反対</span></td><td class="r">6</td><td class="r">6</td><td class="r">6</td><td class="r">11</td><td class="r">11</td></tr>
+<tr><td>進行のメッセージ</td><td class="r"><b>137</b></td><td class="r">33</td><td class="r">36</td><td class="r">26</td><td class="r">36</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">人間とエージェントが一緒に進行したテーマ5では、アイデアが 101件、賛成が 47件と、ほかのテーマよりずっと多く出ました。一方、テーマ1では人間の進行役が IBIS に沿わずに進行し、進行のメッセージが 137件と最多でした。論文は、整理の枠組みがあれば、少ないメッセージで済むことを示していると考えています。</p>
+<h3>計算例：進行のメッセージ1件あたり、何件の投稿を引き出したか</h3>
+<p>論文は、進行の効き目を<b>「投稿の数 ÷ 進行のメッセージの数」</b>で測りました（論文の表3）。</p>
+<ul><li>テーマ5のアイデア：101 ÷ 36 = 2.806 → <b>280.6%</b>（メッセージ1件あたり約2.8件のアイデア）</li><li>テーマ1のアイデア：37 ÷ 137 = 0.270 → <b>27.0%</b></li><li>4種類の平均：テーマ5は (25.0 + 280.6 + 130.6 + 30.6) ÷ 4 = <b>116.7%</b></li></ul>
+<figure><p class="ft">テーマを選んで、進行のメッセージ1件あたりの投稿を計算する</p>
+<div class="seg" role="group" aria-label="テーマ" id="thm"></div>
+<div class="bars wide" id="eff" style="margin-top:12px"></div>
+<p id="efft" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>表2の数から計算した値です。棒の長さは 300% を右端としています。テーマ4だけは、論文の表3の値（たとえばアイデア 100.0%）と少しずれます。表3のテーマ4は、進行のメッセージを 27件として計算したように見えます。</figcaption></figure>
+<p>エージェントだけのテーマ3・4（平均 41.0%・50.0%）は、IBIS に沿って進行した人間のテーマ2（40.2%）と同じくらいでした。人間とエージェントが一緒に進行したテーマ5は、アイデアで 280.6%、賛成で 130.6% と、ほかを大きく上回りました。</p>
+<p>議論の木の形を見ても、テーマ5の木がいちばん大きく、横にも縦にも広がっていました。テーマ1〜4の間には大きな違いは見られず、エージェントが人間の進行役と同じように働いたことを示しています。</p>
+
+<h2 id="s8">8. 小規模な比較実験</h2>
+<p>名古屋の実験は、テーマごとに話題が違うので、進行役の違いだけを比べることはできません。そこで論文は、条件をそろえた比較実験も行いました。</p>
+<ul><li>参加者：22の大学から無作為に選んだ大学院生。2つのグループに分けた。</li><li>テーマ：「まちづくり」に関する6つ（心身の健康、子どもが育つ環境、安全なまち、自然と農業、名古屋の魅力、防災）。</li><li>時間：45分または60分の議論を、2グループで6回ずつ。</li><li>同じテーマを、一方のグループは人間の進行役、もう一方はエージェントの進行役で議論した。参加者には、進行役が人間かエージェントかを知らせなかった。</li><li>同じ部屋に集まったが、声での会話は禁止し、ニックネームで匿名で議論した。</li><li>エージェントは、2回の議論では参加者の投稿5件ごと、4回の議論では3件ごとに1回発言した。</li></ul>
+<figure><p class="ft">進行役が人間のときとエージェントのときの比較（6回の議論の平均）</p><div class="bars wide" id="cmp"></div>
+<figcaption>論文の表5・表6。発言の数は進行役1人あたり・1回の議論あたり。返答までの時間は、参加者の最後の投稿から進行役の投稿までの平均の秒数です。</figcaption></figure>
+<ul><li>エージェントの発言は平均 <b>33件</b>で、人間の <b>23.5件</b>の約 <b>1.4倍</b>でした（1% 水準で有意）。</li><li>返答までの時間は、エージェントが平均 <b>57.5秒</b>、人間が <b>377.5秒</b>で、約 <b>6分の1</b>でした（1% 水準で有意）。人間の進行役は、同時に進むたくさんの話の流れを全部は追えないためです。</li><li>参加者が出した投稿の種類の割合には、人間とエージェントで有意な差はありませんでした。エージェントも人間と同じように、IBIS の各要素を引き出せたことになります。</li><li>参加者のアイデアに対して出てきた論点は、エージェントのとき 15件、人間のとき 5件で、約3倍でした。</li></ul>
+
+<h2 id="s9">9. アンケートでの評価</h2>
+<p>議論のあと、5段階のアンケートに答えてもらいました（エージェントの進行について62件、人間の進行について63件の回答）。</p>
+<div class="scroll"><table><thead><tr><th>質問</th><th class="r">人間</th><th class="r">エージェント</th><th>差</th></tr></thead><tbody>
+<tr><td>良い議論の方法だったか（5：オンライン〜1：対面）</td><td class="r">3.68</td><td class="r">3.68</td><td>有意な差なし</td></tr>
+<tr><td>投稿しやすかったか（5：オンライン〜1：対面）</td><td class="r">4.27</td><td class="r">4.18</td><td>有意な差なし</td></tr>
+<tr><td>新しい知識を得たか（5：はい〜1：いいえ）</td><td class="r">4.24</td><td class="r">4.27</td><td>有意な差なし</td></tr>
+<tr><td>進行役の発言の頻度（5：多い、3：ちょうどよい、1：少ない）</td><td class="r">2.51</td><td class="r">3.24</td><td>有意な差あり</td></tr>
+<tr><td>進行役がいて投稿しやすかったか（5：易しい〜1：難しい）</td><td class="r">3.98</td><td class="r">3.45</td><td>有意な差あり</td></tr>
+<tr><td>議論に進行役は必要か（5：必要〜1：不要）</td><td class="r">4.22</td><td class="r">3.61</td><td>有意な差あり</td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の図9・図10。</p>
+<p>発言の頻度は、エージェントのほうが多かったのに 3.24 で、「ちょうどよい」（3）に近い評価でした。人間の 2.51 は「少なめ」と感じられたことを示します。</p>
+<p>一方、「投稿しやすさ」と「進行役は必要か」は、人間のほうが高い評価でした。論文は、議論が45〜60分と短く、エージェントの効果が出るには時間が足りなかったこと、そして決まりに従うエージェントより人間のほうが言葉を柔軟に扱えることを理由に挙げています。それでも、どちらの進行役も3を上回っており、仮説3を支持する結果だとしています。</p>
+
+<h2 id="s10">10. 信じてよい範囲</h2>
+<ul><li><b>大規模な実験のテーマは、どれも話題が違います。</b>テーマによって出やすい投稿の種類が違うので、進行役の違いだけの効果とは言い切れません。論文自身も、テーマどうしの比較が主な目的ではないと述べています。</li><li><b>分類は完全ではありません。</b>4種類に当てはまらない投稿は誤って分類されることがあり、そのときは一般的なメッセージで対応しています。</li><li><b>メッセージは決まりに基づくものです。</b>言葉の柔軟さでは人間に及ばず、短い議論では人間の進行役のほうが好まれる項目もありました。</li><li><b>比較実験の参加者は大学院生です。</b>一般の市民とは違う可能性があります。</li><li><b>満足度は自己申告です。</b>また、大規模な実験の満足度のテーマ間の差は小さく（3.2〜3.7）、統計的な検定の結果は示されていません。</li><li><b>今後の課題</b>として論文は、エージェントが議論を偏らせる（分極化させる）危険などの倫理的な問題、少数派の参加を促す使い方、メッセージの効果を見ながら決まりを自動で調整する仕組みを挙げています。</li></ul>
+
+<h2 id="s11">11. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>「駅前に駐輪場を増やしてはどうか」「でも費用がかかりすぎる」は、IBIS ではそれぞれ何に分類されますか？</summary><p>前者は論点（駐輪の問題など）への提案なので<b>アイデア</b>、後者はそのアイデアの悪い点なので<b>反対</b>です。（説明のための例です。）</p></details>
+<details><summary>テーマ2では、賛成が 8件、進行のメッセージが 33件でした。メッセージ1件あたりの賛成は何%ですか？</summary><p>8 ÷ 33 = 0.242 なので <b>24.2%</b> です。論文の表3の値と一致します。</p></details>
+<details><summary>比較実験で、エージェントのほうが返答までの時間がずっと短かったのはなぜですか？</summary><p>エージェントは1分ごとにすべての新しい投稿を確認して自動で返答できますが、人間の進行役は、同時に進むたくさんの話の流れを全部は追えず、ていねいなメッセージを書く時間も限られるからです。</p></details>
+<details><summary>友人が「AIの進行役がいれば、人間の進行役はもういらないね」と言いました。どこを直しますか？</summary><p>名古屋の実験で投稿の数・満足度・アイデアの数がいちばん高かったのは、<b>人間とエージェントが一緒に</b>進行したテーマでした。また短い比較実験では、「進行役は必要か」「投稿しやすさ」で人間の進行役のほうが高い評価でした。論文が示したのは「置き換え」より「組み合わせ」の良さです。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Takayuki Ito（京都大学）, Rafik Hadfi（京都大学）, Shota Suzuki（名古屋工業大学）. An Agent that Facilitates Crowd Discussion: A Crowd Discussion Support System based on an Automated Facilitation Agent. <i>Group Decision and Negotiation</i>, 31, pp. 621–647, 2022（2021年11月6日オンライン公開）. 2023 Gregory Kersten GDN Journal Best Paper Award. <a href="https://doi.org/10.1007/s10726-021-09765-8">doi:10.1007/s10726-021-09765-8</a>（オープンアクセス）</p>
+<p class="src">本文の数値は、論文の PDF と照合しました。第3節の模擬と、第11節の第1問の例は、この記事で作った説明用のものです。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>W. Kunz, H.W.J. Rittel. Issues as elements of information systems. Technical report, 1970.（IBIS）<br>J. Conklin, M.L. Begeman. gIBIS: A tool for all reasons. <i>Journal of the American Society for Information Science</i>, 40(3), pp. 200–213, 1989.（IBIS を使った議論の整理）<br>T.W. Malone, M. Klein. Harnessing collective intelligence to address global climate change. <i>Innovations</i>, 2(3), pp. 15–26, 2007.（オンラインでの集合知）<br>T. Ito ほか. COLLAGREE: A facilitator-mediated large-scale consensus support system. Collective Intelligence 2014.（人間の進行役による大規模な議論システム）</p>
+<p class="src">業績リストでの掲載：<a href="publications-j.html">論文一覧</a>・<a href="awards-j.html">受賞歴</a>・<a href="explainers-j.html">ほかのやさしい解説</a></p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const row=(c,n,v,t,m)=>`<div class="b ${c}"><span>${n}</span><i style="--v:${Math.min(100,v/m*100)}"></i><span>${t}</span></div>`;
+// 満足度
+$('sat').innerHTML='<div class="g">'+[['n','テーマ1（人間）',3.4],['n','テーマ2（人間）',3.4],['i','テーマ3（AI）',3.6],['i','テーマ4（AI）',3.2],['e','テーマ5（両方）',3.7]].map(r=>row(r[0],r[1],r[2],r[2].toFixed(1),5)).join('')+'</div>';
+// 比較実験
+$('cmp').innerHTML='<div class="g"><b>進行役の発言の数</b>'+row('n','人間',23.5,'23.5',33)+row('i','エージェント',33,'33.0',33)+'</div><div class="g"><b>返答までの時間（秒）</b>'+row('n','人間',377.5,'377.5',377.5)+row('i','エージェント',57.5,'57.5',377.5)+'</div>';
+// 進行の効き目（表2から計算）
+const T=[{n:'テーマ1',f:'人間',c:[15,37,7,6],m:137},{n:'テーマ2',f:'人間（IBIS）',c:[10,29,8,6],m:33},{n:'テーマ3',f:'エージェント',c:[8,39,6,6],m:36},{n:'テーマ4',f:'エージェント',c:[3,27,13,11],m:26},{n:'テーマ5',f:'両方',c:[9,101,47,11],m:36}];
+const K=['論点','アイデア','賛成','反対'],KC=['is','id','pr','co'];let cur=4;
+$('thm').innerHTML=T.map((t,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${t.n}</button>`).join('');
+const upE=()=>{const t=T[cur],r=t.c.map(v=>v/t.m*100),avg=r.reduce((a,b)=>a+b,0)/4;
+ $('eff').innerHTML='<div class="g">'+r.map((v,k)=>row(KC[k],K[k],v,v.toFixed(1)+'%',300)).join('')+row('n','4種類の平均',avg,avg.toFixed(1)+'%',300)+'</div>';
+ $('efft').innerHTML=`${t.n}（進行役：${t.f}）。進行のメッセージ ${t.m}件。たとえばアイデアは ${t.c[1]} ÷ ${t.m} = <b>${r[1].toFixed(1)}%</b>。`;
+ document.querySelectorAll('#thm button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===cur))};
+$('thm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.k;upE()});upE();
+// 模擬
+const TX={is:['名古屋市の渋滞をどう減らせばよいか？','観光客を増やすには何が必要か？','駅前の自転車をどうするか？'],
+ id:['渋滞税を導入してはどうか？','テレビで名古屋を宣伝してはどうか？','バスの本数を増やしてはどうか？','駐輪場を増やしてはどうか？'],
+ pr:['それは良いアイデアだと思う。','費用が少なくて済みそう。','若い人にも届きそう。'],
+ co:['費用がかかりすぎそう。','効果が出るまで時間がかかりそう。','反対する人も多そう。'],
+ na:['今日は寒いですね。','なるほど。','少し考えてみます。']};
+const NM={is:'論点',id:'アイデア',pr:'賛成',co:'反対',na:'それ以外'};
+let posts,cnt,since,agentN,idx;
+const reset=()=>{posts=[];cnt=0;since=0;agentN=0;idx={is:0,id:0,pr:0,co:0,na:0};$('log').innerHTML='';drawT();info()};
+const th=$('th'),info=()=>{$('thv').textContent=th.value;const left=+th.value-since;$('simt').innerHTML=`参加者の投稿 ${cnt}件、進行役の発言 ${agentN}件。<b>あと ${left}件</b>の投稿で、進行役が発言します。`};
+const lastOf=t=>{for(let i=posts.length-1;i>=0;i--)if(posts[i].t===t)return posts[i];return null};
+const add=t=>{const p={t,x:TX[t][idx[t]++%TX[t].length],kids:[],id:posts.length};
+ const par=t==='id'?lastOf('is'):(t==='pr'||t==='co')?lastOf('id'):null;p.par=par;if(par)par.kids.push(p);posts.push(p);cnt++;since++;
+ const li=document.createElement('li');li.innerHTML=`<span class="tag ${t}">${NM[t]}</span>${p.x}`;$('log').append(li);
+ if(since>=+th.value){since=0;agentN++;let m;
+  if(t==='is')m='それを解決するには、どうすればよいでしょうか？';
+  else if(t==='id'){m=agentN%2?'このアイデアの良いところは何でしょうか？':'良い視点ですね。ほかにこのアイデアに賛成の人はいますか？'}
+  else if(t==='pr')m='なるほど。逆に、気になる点はありませんか？';
+  else if(t==='co')m='その心配を解決するアイデアはありますか？';
+  else m='ほかの方の意見も、ぜひ聞かせてください。';
+  const a=document.createElement('li');a.className='ag';a.innerHTML=`<span class="tag ag">進行役</span>${m}`;$('log').append(a)}
+ $('log').scrollTop=$('log').scrollHeight;drawT();info()};
+const drawT=()=>{const roots=posts.filter(p=>!p.par),node=p=>`<li><span class="tag ${p.t}">${NM[p.t]}</span>${p.x}${p.kids.length?'<ul>'+p.kids.map(node).join('')+'</ul>':''}</li>`;
+ $('tree').innerHTML='<div class="root">テーマ：まちの未来</div>'+(roots.length?'<ul>'+roots.map(node).join('')+'</ul>':'<p class="src" style="margin:6px 0 0">まだ投稿がありません。上のボタンで投稿してください。</p>')};
+document.querySelectorAll('.seg button[data-t]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.t)));
+th.addEventListener('input',()=>{if(since>=+th.value)since=+th.value-1;info()});$('reset').addEventListener('click',reset);reset();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>

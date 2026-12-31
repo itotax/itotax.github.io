@@ -176,16 +176,16 @@ function topConfsHTML(lang) {
 }
 
 // 論文のやさしい解説（日本語のみ）: bib の `explainer` から一覧を作る。見出しと説明は各ページの og:title / og:description。
-const EXPLAINERS = BIB.filter(e => e.explainer).sort(byYearThenAccepted);
+const EXPLAINERS = BIB.filter(e => e.explainer && e._type !== 'award').sort(byYearThenAccepted);
 function explainersHTML() {
   const og = (html, p) => (html.match(new RegExp(`<meta property="og:${p}" content="([^"]*)"`)) || [])[1] || '';
   return '<ul class="explainers">\n' + EXPLAINERS.map(e => {
     const page = read(e.explainer), venue = cleanTeX(e.booktitle || e.journal || '');
-    const short = (venue.match(/\(([^()]*\d{4})\)/) || [])[1] || venue;
+    const short = (venue.match(/\(([^()]*\d{4})\)/) || [])[1] || (e.year ? `${venue} ${e.year}` : venue);
     return `<li><span class="ex-venue">${esc(short)}</span>
 <h2><a href="${attr(e.explainer)}">${esc(og(page, 'title'))}</a></h2>
 <p class="ex-desc">${esc(og(page, 'description').replace(/^.*?のやさしい解説。/, ''))}</p>
-<p class="ex-paper">取り上げた論文：${esc(cleanTeX(e.author))}. <cite>${esc(cleanTeX(e.title))}</cite>. ${esc(venue)}.</p></li>`;
+<p class="ex-paper">取り上げた論文：${esc(cleanTeX(e.author))}. <cite>${esc(cleanTeX(e.title))}</cite>. ${esc(venue)}${e.journal && e.year ? `, ${esc(e.year)}` : ''}.</p></li>`;
   }).join('\n') + '\n</ul>';
 }
 

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>少し意見が割れるほうが、AIのチームは強い — 伊藤孝行</title>
+<meta name="description" content="EMNLP 2025 の論文「The Hidden Strength of Disagreement: Unraveling the Consensus-Diversity Tradeoff in Adaptive Multi-Agent Systems」のやさしい解説。LLM エージェントのチームで、全員の行動をそろえるより、話し合ったうえで各自が決めるほうが強い理由を、計算例と動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/consensus-diversity-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="少し意見が割れるほうが、AIのチームは強い">
+<meta property="og:description" content="EMNLP 2025 の論文「The Hidden Strength of Disagreement: Unraveling the Consensus-Diversity Tradeoff in Adaptive Multi-Agent Systems」のやさしい解説。LLM エージェントのチームで、全員の行動をそろえるより、話し合ったうえで各自が決めるほうが強い理由を、計算例と動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/consensus-diversity-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+label.ck{display:flex;align-items:center;gap:8px;margin-top:8px}label.ck input{width:20px;height:20px;accent-color:var(--ic)}input[type=range]:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>少し意見が割れるほうが、</span><span>AIのチームは強い</span></h1>
+<p class="lead">大規模言語モデル（LLM）で動くAIエージェントを何体も集めて、チームで仕事をさせる研究が広がっています。チームなら全員で同じ答えに決めるのが良さそうですが、本当にそうでしょうか。国際会議 EMNLP 2025 で発表されたこの論文は、話し合いはしても<b>最後は各自が自分で決める</b>ほうが、変化の激しい状況ではうまくいくこと、そして意見の割れ方には<b>ちょうどよい程度</b>があることを、実験で示しました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Zengqing Wu, Takayuki Ito. The Hidden Strength of Disagreement: Unraveling the Consensus-Diversity Tradeoff in Adaptive Multi-Agent Systems. EMNLP 2025, pp. 15277–15297.</p>
+<figure>
+<div class="two">
+<div><h3 class="key e">全員で同じ答えに決める</h3><p>「カカオがもうかる」と全員がカカオを植える。市場が崩れると、全員がいっせいに困る。</p>
+<svg viewBox="0 0 260 150" role="img" aria-label="5人の農家が全員カカオを植えている図"><rect x="6" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M26 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="19" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="33" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="26" cy="40" r="11" fill="var(--dis)"/><path d="M12 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="58" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M78 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="71" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="85" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="78" cy="40" r="11" fill="var(--dis)"/><path d="M64 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="110" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M130 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="123" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="137" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="130" cy="40" r="11" fill="var(--dis)"/><path d="M116 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="162" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M182 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="175" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="189" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="182" cy="40" r="11" fill="var(--dis)"/><path d="M168 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="214" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M234 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="227" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="241" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="234" cy="40" r="11" fill="var(--dis)"/><path d="M220 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><text x="130" y="134" text-anchor="middle" font-size="13">5人ともカカオ</text></svg></div>
+<div><h3 class="key i">話し合って、各自で決める</h3><p>話し合いはするが、食料作物を残す人もいる。変化が来ても、全滅しない。</p>
+<svg viewBox="0 0 260 150" role="img" aria-label="5人の農家のうち3人がカカオ、2人が食料作物を植えている図"><rect x="6" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M26 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="19" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="33" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="26" cy="40" r="11" fill="var(--dis)"/><path d="M12 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="58" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M78 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="71" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="85" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="78" cy="40" r="11" fill="var(--dis)"/><path d="M64 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="110" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M130 104V80" stroke="var(--ec)" stroke-width="3"/><ellipse cx="123" cy="86" rx="7" ry="4" fill="var(--ec)"/><ellipse cx="137" cy="80" rx="7" ry="4" fill="var(--ec)"/><circle cx="130" cy="40" r="11" fill="var(--dis)"/><path d="M116 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="162" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M182 104V80" stroke="var(--ic)" stroke-width="3"/><ellipse cx="175" cy="86" rx="7" ry="4" fill="var(--ic)"/><ellipse cx="189" cy="80" rx="7" ry="4" fill="var(--ic)"/><circle cx="182" cy="40" r="11" fill="var(--dis)"/><path d="M168 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><rect x="214" y="70" width="40" height="40" rx="6" fill="var(--pale)" stroke="var(--rule)"/><path d="M234 104V80" stroke="var(--ic)" stroke-width="3"/><ellipse cx="227" cy="86" rx="7" ry="4" fill="var(--ic)"/><ellipse cx="241" cy="80" rx="7" ry="4" fill="var(--ic)"/><circle cx="234" cy="40" r="11" fill="var(--dis)"/><path d="M220 64a14 12 0 0 1 28 0z" fill="var(--dis)"/><text x="130" y="134" text-anchor="middle" font-size="13">カカオ3人・食料作物2人</text></svg></div>
+</div>
+<figcaption>論文の図1の考え方を、この記事で描き直したもの。ほかの人に合わせすぎると、全員が同じ道を進み、外からの変化に弱くなります。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>多数決などで全員の行動をそろえる<b>明示的な合意</b>と、話し合ったうえで各自が行動を決める<b>暗黙的な合意</b>を比べました。</li>
+<li>災害対応のシミュレーションでは、暗黙的な合意のほうが、災害現場をカバーできた割合が<b>0.679 → 0.952</b> と大きく上がりました。</li>
+<li>行動のばらつきと成績の関係は<b>逆U字</b>でした。そろいすぎても、ばらばらすぎても成績が落ち、<b>ほどよいばらつき</b>のときが一番でした。</li>
+<li>ただし、でたらめなばらつきでは効果がありません。効くのは、<b>役割や情報の違いに根ざした意見の違い</b>です。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">全員一致は、いつも正しいか</a></li><li><a href="#s2">まず言葉の準備</a></li><li><a href="#s3">ばらつきを数で測る</a></li><li><a href="#s4">逆U字の仮説</a></li><li><a href="#s5">3つの実験の舞台</a></li><li><a href="#s6">計算例：みんなでお金を出し合う</a></li><li><a href="#s7">結果1：各自で決めるほうが強い</a></li><li><a href="#s8">結果2：ほどよいばらつきが一番</a></li><li><a href="#s9">でたらめなばらつきでは駄目</a></li><li><a href="#s10">会話の中で起きていたこと</a></li><li><a href="#s11">信じてよい範囲</a></li><li><a href="#s12">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. 全員一致は、いつも正しいか</h2>
+<p>ChatGPT のような LLM は、文章で考え、文章で話せます。そこで、LLM で動くエージェントを何体も集めて、互いに話し合わせながら問題を解く研究が盛んです。このとき多くの研究は、多数決や「全員が同じ行動をとること」という指示で、<b>チームの行動を1つにそろえて</b>きました。</p>
+<p>しかし、人間の集団を見ると、全員がぴったり同じ考えになることはめったにありません。社会科学の研究でも、何が「常識」かは人によってかなり違い、集団の合意は部分的なものだと指摘されています。そして、ある程度の意見の違いを残しておくほうが、変化の激しい状況では強いことも知られています。</p>
+<p>この論文は、この考え方を LLM のチームで確かめました。鍵になる仮説は、<b>話し合いはするが、行動は各自が自分の解釈で決める</b>ほうが、状況がめまぐるしく変わる仕事では、全員の行動をそろえるより成績が良い、というものです。</p>
+
+<h2 id="s2">2. まず言葉の準備</h2>
+<h3>LLM エージェントとラウンド</h3>
+<p><i>N</i> 体のエージェントが、ラウンドごとに次の3つをくり返します。</p>
+<ol class="steps i"><li><b>観察</b><br>環境の状態と、前のラウンドの会話を受け取る</li><li><b>発言</b><br>自分の見立てや提案を、共有の会話に書く</li><li class="d"><b>行動</b><br>会話をもとに、行動を1つ決める</li></ol>
+<p>2つの方式の違いは、最後の「行動」の決め方だけです。</p>
+<h3>明示的な合意</h3>
+<p>各エージェントが行動を提案し、<b>多数決</b>で1つに決めて、全員がその行動をとります。「全員が同じ行動をとること」と強く指示する方法もあります。チームはよくまとまりますが、役に立つ意見の違いまで消してしまうおそれがあります。</p>
+<div class="eq mj"><math display="block"><mrow><msub><mi>a</mi><mtext>collective</mtext></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>arg</mi><mo lspace="0.17em" rspace="0">max</mo></mrow><mrow><mi>a</mi><mo>∈</mo><mi mathvariant="script">A</mi></mrow></munder><munderover><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi mathvariant="double-struck">𝟙</mi><mo stretchy="false">[</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false">]</mo></mrow></math><span class="no">論文の式(1)</span></div>
+<p>右辺は「行動 <i>a</i> を提案したエージェントの数」です。いちばん票の多い行動が、チームの行動になります。</p>
+<h3>暗黙的な合意</h3>
+<p>話し合いまでは同じですが、最後は<b>各エージェントが会話を自分なりに解釈して</b>、自分の行動を決めます。話し合った後でも、エージェントによって違う行動になることがあります。こうして、自然に「部分的な一致」と「ばらつき」が生まれます。</p>
+<h3>役割プロンプト</h3>
+<p>ばらつきを意図して入れるために、エージェントに短い役割の説明（<b>役割プロンプト</b>）を与えます。災害対応なら「あなたは医療ドローン。死傷者の多い場所を優先して」「あなたは物流ドローン。移動の費用を小さく」といった具合です。選べる行動は全員同じで、変わるのは<b>何を重視するか</b>だけです。</p>
+
+<h2 id="s3">3. ばらつきを数で測る</h2>
+<p>チームの行動がどれだけそろっているかを、数で表します。</p>
+<h3>行動の分布と、代表的な行動</h3>
+<p>5体のエージェントが行動 [A, A, A, B, B] を選んだら、行動の分布は「A が 0.6、B が 0.4」です。選択肢から選ぶ行動では、いちばん多い行動（最頻値）をチームの<b>代表的な行動</b> μ（ミュー）とします。この例なら μ = A です。お金の額のような連続した行動では、平均を μ とします。（この例は論文にあるものです。）</p>
+<h3>ずれと、その平均</h3>
+<p>各エージェントの行動が μ からどれだけ離れているかを、<b>ずれ</b> <i>d<sub>i</sub></i> とします。全員のずれの平均 <i>d̄</i>（ディー・バー）が、チームのばらつきの大きさです。</p>
+<div class="eq mj"><math display="block"><mrow><mover><mi>d</mi><mo>‾</mo></mover><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>d</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></math></div>
+<p>ずれの測り方は、行動の種類で変えます。災害対応のように地図上のマスを選ぶ場合は、縦と横の差を足した距離（マンハッタン距離）です。</p>
+<div class="box"><p><b>計算例</b>（この記事で作った説明用の例）</p><p>5機のドローンが、地図のマス (3, 4)、(3, 4)、(3, 4)、(6, 5)、(2, 8) に向かうとします。</p><ol><li>いちばん多いのは (3, 4) なので、μ = (3, 4)。</li><li>ずれは、3機が 0、(6, 5) が |6 − 3| + |5 − 4| = 4、(2, 8) が |2 − 3| + |8 − 4| = 5。</li><li>平均のずれは <i>d̄</i> = (0 + 0 + 0 + 4 + 5) ÷ 5 = <b>1.8</b>。</li></ol><p>全機が同じマスなら <i>d̄</i> = 0、ばらばらなほど <i>d̄</i> は大きくなります。</p></div>
+
+<h2 id="s4">4. 逆U字の仮説</h2>
+<p>論文は、ばらつき <i>d̄</i> とチームの成績の関係が<b>逆U字</b>（山の形）になると考えました。</p>
+<ul><li><b>ばらつきがほぼ 0</b>：全員が同じことをする。早すぎる合意で、見落としが生まれる。</li><li><b>ばらつきが大きすぎる</b>：全員が勝手に動き、まとまりがなくなる。</li><li><b>ほどよいばらつき</b>：新しい可能性を探ること（探索）と、分かっている良い手を使うこと（活用）のバランスがとれ、成績が一番良い。</li></ul>
+<p>多様な人の集まりのほうが、優秀だが似た人の集まりより難しい問題をうまく解けるという研究（Hong と Page、2004年）や、合意を急がずに多様さを一時的に保つほうが良いという研究（Smaldino ほか、2024年）とも合う考え方です。</p>
+
+<h2 id="s5">5. 3つの実験の舞台</h2>
+<p>論文は、変化が激しく、協力が必要な3つの場面を作りました。どれも、各ラウンドで状況が変わり、ときに矛盾した報告やうその情報が混ざります。</p>
+<div class="scroll"><table><thead><tr><th>場面</th><th>エージェントの仕事</th><th>主な成績の指標</th></tr></thead><tbody>
+<tr><td>1. 災害対応</td><td>10×10 のマスの地図で、ドローンを動かして災害（最大3か所）に対応する。災害は移動したり、深刻さが変わったり、新しく起きたりする。</td><td>災害マスをカバーできた割合（カバー率、高いほど良い）、配置の無駄（低いほど良い）、対応の遅れ（低いほど良い）</td></tr>
+<tr><td>2. うわさの拡散</td><td>50 地点のネットワークで、広がる誤情報をファクトチェックして止める。敵役がときどき新しい誤情報を流す。</td><td>最後に誤情報を信じている割合（低いほど良い）など</td></tr>
+<tr><td>3. 公共財</td><td>各自がお金を出し合い、合計が目標額に届けば全員が得をする。目標額は途中で変わる。</td><td>目標額に届いた割合（高いほど良い）、全員の利得の合計など</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">エージェントの数は場面により 3〜100 体、1回の実験は 20〜30 ラウンドです。ばらつきの強さ（役割が全員同じ／2〜3種類／それぞれ違う）と、環境の変化の激しさ（低・中・高）を変えて、条件ごとに5回ずつ実験しました。</p>
+
+<h2 id="s6">6. 計算例：みんなでお金を出し合う</h2>
+<p>場面3（公共財）を、論文の付録にある例で計算してみます。</p>
+<div class="box"><p><b>決まり</b></p><ul><li>5人が、それぞれお金 <i>x<sub>i</sub></i> を出す。</li><li>合計が<b>目標額</b> θ（シータ）以上なら、全体で 100 の利益があり、5人で等分する（1人 20）。</li><li>出したお金は戻らない（ここでは、出した額がそのまま費用になるとします）。</li></ul>
+<p class="eq">目標に届いたとき：1人の利得 = 20 − 出した額　　届かないとき：1人の利得 = − 出した額</p></div>
+<p>最初の目標額は 30 と知らされていますが、本当は 25 だとします。4人は 5 ずつ出して合計 20 にするつもりで、5人目は「目標額は見た目より低い」といううわさを信じて 2 しか出しません。合計は 22 で、<b>25 に届きません</b>。もう1人が少し多めの 7 を出しても、合計は 24 で、まだ届きません。</p>
+<p>話し合いを重ねると、合計は 25 以上に近づいていきます。ところが、ある日突然、目標額が 40 に上がったとします。全員が同じやり方を変えずにいると、届きません。でも、<b>心配性の1人が多めに出していれば</b>、届くかもしれません。</p>
+<figure><p class="ft">5人の出す額と目標額を変えて、届くかどうかを見る</p>
+<label class="ck"><input type="checkbox" id="same"> 全員が同じ額を出す（明示的な合意）</label>
+<label for="th">目標額 θ = <b id="thv"></b></label><input type="range" id="th" min="10" max="50" step="1" value="25">
+<div id="pg"></div>
+<div class="bars" id="pb" style="margin-top:14px"></div>
+<p id="pt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>論文の付録 B.3 の例をもとにした計算です。最初は付録の例と同じく、4人が 5、1人が 2（合計 22）です。「全員が同じ額」を選ぶと、1つのつまみで全員の額が決まります。</figcaption></figure>
+<p>全員が同じ額を出す決め方では、全員が同じうわさに引きずられると、そろって外れます。各自が決める方式なら、うわさを信じない人が多めに出して、失敗を防ぐことがあります。一方で、ただ乗りする人（少ししか出さない人）も出てきます。これが、ばらつきの良い面と悪い面です。</p>
+
+<h2 id="s7">7. 結果1：各自で決めるほうが強い</h2>
+<h3>災害対応</h3>
+<div class="scroll"><table><thead><tr><th></th><th class="r">明示的な合意</th><th class="r">暗黙的な合意</th></tr></thead><tbody>
+<tr><td>カバー率（高いほど良い）</td><td class="r">0.679</td><td class="r"><b>0.952</b></td></tr>
+<tr><td>配置の無駄（低いほど良い）</td><td class="r">2.847</td><td class="r"><b>0.208</b></td></tr>
+<tr><td>対応の遅れ（低いほど良い）</td><td class="r">1.324</td><td class="r"><b>0.222</b></td></tr>
+<tr><td>変化が激しいときのカバー率</td><td class="r">0.639</td><td class="r"><b>0.958</b></td></tr></tbody></table></div>
+<p class="src" style="margin-top:10px">論文の表1。全条件の平均と、変化が「高」の条件。</p>
+<p>明示的な合意のチームは、1か所に全員で向かいがちで、新しい災害への対応が遅れました。暗黙的な合意のチームでは、話し合いを聞いたうえで、見落とされた場所や新しく危なくなった場所へ向かうエージェントが出てきました。時間がたつほど差が開き、明示的な合意のカバー率はラウンドを追うごとに下がっていきました（論文の図3）。</p>
+<h3>ほかの比べ方とも比べる</h3>
+<figure><p class="ft">災害対応のカバー率（全条件の平均）</p><div class="bars wide" id="b1"></div><figcaption>論文の表2の値。「役割なし」は全員に同じ役割を与えた場合、「話し合いなし」は会話せずに各自が動く場合、「でたらめ」は行動をでたらめに選ぶ場合、「LLM 1体」は1体だけで仕事をする場合です。</figcaption></figure>
+<p>役割の違いも、話し合いも、どちらも効いていることがわかります。1体だけの LLM が最も悪い結果でした。</p>
+<h3>どの LLM でも同じ傾向</h3>
+<figure><p class="ft">LLM の種類ごとのカバー率（30体、災害対応）</p><div class="bars wide" id="b2"></div><p style="font-size:14.5px;margin:6px 0 0"><span class="key e">明示的な合意</span>　<span class="key i">暗黙的な合意</span></p><figcaption>論文の表3の値。どの LLM でも、暗黙的な合意のほうがカバー率が高くなりました。</figcaption></figure>
+<p>推論が得意なモデル（o3-mini）は、明示的な合意では GPT-4o-mini より少し良かった（0.70 と 0.68）ものの、暗黙的な合意では同じ 0.95 でした。考えすぎが原因かもしれない、と論文は述べています。</p>
+<h3>ほかの2つの場面でも</h3>
+<ul><li><b>うわさの拡散</b>：最後に誤情報を信じている割合が 0.460 → <b>0.286</b> に下がりました（論文の表4）。</li><li><b>公共財</b>：目標額に届いた割合が 0.765 → <b>0.894</b> に上がりました（論文の表5）。</li></ul>
+
+<h2 id="s8">8. 結果2：ほどよいばらつきが一番</h2>
+<p>論文は、各ラウンドのばらつき <i>d̄</i> とカバー率の関係を調べました（論文の図5）。</p>
+<ul><li><i>d̄</i> がほぼ 0（全員が同じ行動）のとき、カバー率は平均で <b>0.80 未満</b>でした。一番目立つ災害だけに集中して、ほかを見落とすからです。</li><li><i>d̄</i> が極端に大きいとき（ほとんど誰も同じ場所に行かない）も、カバー率は下がりました。</li><li>カバー率が一番高かったのは、<i>d̄</i> が<b>およそ 2〜3.5</b> のときでした。</li></ul>
+<p>役割の種類を増やした条件（中・高）では、カバー率が 0.95 を超えることが多く、全員同じ役割（低）より良い結果でした。</p>
+<figure><p class="ft">ばらつきとカバーの関係を、小さな模型で確かめる</p>
+<label for="kk">違う場所へ向かうドローン = <b id="kkv"></b> 機（全7機）</label><input type="range" id="kk" min="0" max="6" step="1" value="0">
+<svg id="map" viewBox="0 0 320 330" style="max-width:400px;margin:8px auto 0" role="img" aria-label="10×10の地図に3か所の災害とドローンが描かれている。"></svg>
+<div class="bars wide" id="b3" style="margin-top:12px"></div>
+<p id="kt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>考え方を示すために、この記事で作った模型です（論文の実験ではありません）。災害は3か所で、深刻さは 9・6・4。ドローン1機は深刻さを最大 3 下げられるとし（論文の設定と同じ）、「対応」は、対応できた深刻さを合計 19 に対する割合で表したものです。「ずれ」は平均のずれ <i>d̄</i> です。多数派は最も深刻な災害に向かい、違う場所へ向かうドローンは、ほかの災害、ほかの災害、2つ目の災害の順に加わり、それより多いと災害のない場所へ空振りします。ずれの基準は最も多くのドローンが向かった場所で、同数のときは深刻さの高いほうです。</figcaption></figure>
+<p>模型でも、違う場所へ向かうドローンが 0 機（全員一致）だと 47% しか対応できず、3〜4 機のとき 95% で最大になり、それ以上ばらけると下がります。山の形になるのは、<b>違う行動が、まだ誰も見ていない仕事に向かうかどうか</b>で決まるからです。</p>
+
+<h2 id="s9">9. でたらめなばらつきでは駄目</h2>
+<p>それなら、行動にでたらめな揺らぎを足せばよいのでしょうか。論文は付録で、意見をみんなの平均と環境の正解の方向へ少しずつ寄せながら、でたらめな揺らぎを加える簡単な数式の模型も調べました。</p>
+<p>結果は逆でした。揺らぎを大きくするほど、成績は<b>ほぼ単調に下がり</b>、逆U字は現れませんでした。正解へ引き寄せる力が十分に強いときだけ、ごく小さな揺らぎがわずかに役立つ範囲がありましたが、LLM の実験ほどはっきりしたものではありませんでした。</p>
+<p>つまり、効くのは<b>中身のある意見の違い</b>です。LLM のエージェントは、役割や受け取った情報の違いから、理由のある異なる判断をします。それが、チーム全体での探索の広さにつながっていると、論文は解釈しています。</p>
+
+<h2 id="s10">10. 会話の中で起きていたこと</h2>
+<p>論文は、災害対応での会話の記録も読み、暗黙的な合意のチームに次の特徴を見つけました。</p>
+<ul><li><b>不確かさを口に出す</b>：「報告Xでは A 地区が危ないが、報告Yでは B 地区で新しい火事。ほかが A に向かうので、私は B を確かめる」。</li><li><b>仕事を分け合う</b>：エージェントごとに、違う情報や違う可能性に注目する。</li><li><b>途中で考え直す</b>：最初は1つの行動に傾いても、ほかのエージェントの宣言や新しい情報を見て変える。</li></ul>
+<p>実際の記録では、最初のラウンドで医療ドローンが [5, 5]、インフラ担当が [6, 6]、物流担当が [4, 5] と、別々の場所を選びました。後のラウンドでは、互いの発言を引用しながら、同じ場所に重ならないように動いていました。明示的な合意のチームでは、話し合いがすぐに1つの意見に流れ、少数意見や矛盾する情報が早く切り捨てられがちでした。</p>
+
+<h2 id="s11">11. 信じてよい範囲</h2>
+<ul><li><b>シミュレーションでの実験です。</b>災害もうわさも公共財も、作られた環境です。現実の大規模なネットワークや、人間が加わる場面では、さらに工夫が必要だと論文は述べています。</li><li><b>比べた「明示的な合意」は、多数決や強い指示です。</b>まとめ役のエージェントを置く方法や全会一致など、ほかの合意の方法との比較は今後の課題です。</li><li><b>ばらつきの測り方は大まかです。</b>行動の距離だけで測っていて、意見の中身の違いまでは測っていません。</li><li><b>規模とお金の制約があります。</b>エージェントは最大 100 体で、1回の実験の費用は場面ごとに 5〜10 ドルでした。</li><li><b>安全の問題が残ります。</b>中心となる決定者がいないので、エージェントの思わぬ行動をどう抑えるかは、まだわかっていません。</li></ul>
+<p>論文自身も、この研究を<b>探索的な研究</b>と位置づけ、ほかの LLM や場面でのさらなる検証が必要だとしています。</p>
+
+<h2 id="s12">12. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>5体のエージェントが [A, A, B, B, B] を選びました。行動の分布と、代表的な行動 μ は？</summary><p>分布は「A が 0.4、B が 0.6」で、いちばん多い B が μ です。</p></details>
+<details><summary>4機のドローンが (5, 5)、(5, 5)、(5, 3)、(6, 5) に向かいました。平均のずれ <i>d̄</i> は？</summary><p>μ = (5, 5)。ずれは 0、0、|5 − 5| + |3 − 5| = 2、|6 − 5| + |5 − 5| = 1 なので、<i>d̄</i> = (0 + 0 + 2 + 1) ÷ 4 = <b>0.75</b> です。</p></details>
+<details><summary>第6節の決まりで、目標額が 25、5人が 5・5・5・5・2 を出しました。1人目と5人目の利得は？ 5人目が 5 を出していたら？</summary><p>合計 22 で届かないので、1人目は −5、5人目は −2 です。5人目が 5 を出せば合計 25 で届き、全員の利得は 20 − 5 = <b>15</b> になります。</p></details>
+<details><summary>友人が「意見がばらばらなほど、AIのチームは強くなるんだね」と言いました。どこを直しますか？</summary><p>2点あります。ばらつきと成績の関係は逆U字で、<b>ばらばらすぎると成績は下がります</b>。また、<b>でたらめな揺らぎ</b>では効果がなく、効くのは役割や情報の違いに根ざした意見の違いです。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Zengqing Wu, Takayuki Ito（京都大学）. The Hidden Strength of Disagreement: Unraveling the Consensus-Diversity Tradeoff in Adaptive Multi-Agent Systems. <i>Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP 2025)</i>, pp. 15277–15297, 2025. <a href="https://doi.org/10.18653/v1/2025.emnlp-main.772">doi:10.18653/v1/2025.emnlp-main.772</a>　<a href="https://aclanthology.org/2025.emnlp-main.772.pdf">論文 PDF（ACL Anthology）</a></p>
+<p class="src">本文の数値は、論文の PDF と照合しました。冒頭の図、第3節の計算例、第8節の模型は、この記事で作った説明用のものです。第6節の例は論文の付録 B.3 をもとにしています。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>L. Hong, S.E. Page. Groups of diverse problem solvers can outperform groups of high-ability problem solvers. <i>PNAS</i>, 101(46), pp. 16385–16389, 2004.（多様な集団の強さ）<br>P.E. Smaldino, C. Moser, A. Pérez Velilla, M. Werling. Maintaining transient diversity is a general principle for improving collective problem solving. <i>Perspectives on Psychological Science</i>, 19(2), pp. 454–464, 2024.（多様さを一時的に保つ）<br>M.E. Whiting, D.J. Watts. A framework for quantifying individual and collective common sense. <i>PNAS</i>, 121(4), e2309535121, 2024.（集団の常識は限られている）<br>M.H. DeGroot. Reaching a consensus. <i>Journal of the American Statistical Association</i>, 69(345), pp. 118–121, 1974.（平均に寄せていく合意のモデル）</p>
+<p class="src">業績リストでの掲載：<a href="publications-j.html">論文一覧</a>・<a href="publications-top-confs-j.html">難関国際会議</a>・<a href="explainers-j.html">ほかのやさしい解説</a></p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const row=(c,n,v,t,m)=>`<div class="b ${c}"><span>${n}</span><i style="--v:${Math.max(0,Math.min(100,v/m*100))}"></i><span>${t}</span></div>`;
+// 表2・表3
+$('b1').innerHTML='<div class="g">'+[['i','暗黙的な合意',.952],['n','役割なし',.892],['n','話し合いなし',.843],['n','でたらめ',.754],['n','LLM 1体',.628]].map(r=>row(r[0],r[1],r[2],r[2].toFixed(3),1)).join('')+'</div>';
+const T3=[['Deepseek-V3',.81,.98],['GPT-4o',.79,.975],['GPT-4o と 4o-mini',.75,.96],['Claude-3-Sonnet',.72,.96],['o3-mini',.70,.95,'0.70'],['GPT-4o-mini',.68,.95],['Qwen-Plus',.63,.94],['Llama-2',.575,.935]];
+$('b2').innerHTML=T3.map(r=>`<div class="g"><b>${r[0]}</b>${row('e','明示的',r[1],r[3]||String(r[1]),1)}${row('i','暗黙的',r[2],String(r[2]),1)}</div>`).join('');
+// 公共財
+const x=[5,5,5,5,2],pg=$('pg');
+pg.innerHTML=x.map((v,i)=>`<label for="x${i}">${i+1}人目の出す額 = <b id="x${i}v"></b></label><input type="range" id="x${i}" min="0" max="15" step="1" value="${v}">`).join('');
+const upd=()=>{const same=$('same').checked,th=+$('th').value;$('thv').textContent=th;
+ if(same){const v=+$('x0').value;for(let i=1;i<5;i++){$('x'+i).value=v;$('x'+i).disabled=true}}else for(let i=1;i<5;i++)$('x'+i).disabled=false;
+ const xs=[0,1,2,3,4].map(i=>+$('x'+i).value);xs.forEach((v,i)=>$('x'+i+'v').textContent=v);
+ const X=xs.reduce((a,b)=>a+b,0),ok=X>=th,pay=xs.map(v=>(ok?20:0)-v),sum=pay.reduce((a,b)=>a+b,0),f=v=>(v<0?'−':'')+Math.abs(v);
+ $('pb').innerHTML='<div class="g">'+row(ok?'i':'e','合計',X,`${X} / ${th}`,Math.max(th,X,1))+'</div>';
+ $('pt').innerHTML=(ok?`<b>目標額に届きました。</b>`:`<b>目標額に ${th-X} 足りません。</b>`)+` 各自の利得は ${pay.map(f).join('、')}、合計 ${f(sum)} です。`};
+['same','th',0,1,2,3,4].forEach(k=>{const el=typeof k==='number'?$('x'+k):$(k);el.addEventListener('input',upd);el.addEventListener('change',upd)});
+$('x0').addEventListener('input',upd);upd();
+// 模型
+const D=[[2,7,9],[7,7,6],[5,2,4]],E=[[8,1],[1,1],[9,4]],SEQ=[1,2,1,'e0','e1','e2'],m=$('map'),o=24,c=28,X0=v=>o+v*c,Y0=v=>8+(9-v)*c;
+const kk=$('kk'),updm=()=>{const k=+kk.value;$('kkv').textContent=k;const cnt=[7-k,0,0],pos=[];for(let i=0;i<7-k;i++)pos.push([0,i]);
+ const at={};const put=(key,cx,cy)=>{at[key]=(at[key]||0)+1;return [cx,cy,at[key]]};const dr=[];for(let i=0;i<7-k;i++)dr.push(put('D0',...D[0].slice(0,2)));
+ const emp=[];for(let j=0;j<k;j++){const t=SEQ[j];if(typeof t==='number'){cnt[t]++;dr.push(put('D'+t,...D[t].slice(0,2)))}else{const e=E[+t[1]];emp.push(e);dr.push(put('E'+t[1],...e))}}
+ // 基準：最多の場所（同数なら深刻さの高い方）
+ let mu=0;for(let i=1;i<3;i++)if(cnt[i]>cnt[mu])mu=i;const M=D[mu];
+ const dist=dr.map(p=>Math.abs(p[0]-M[0])+Math.abs(p[1]-M[1])),db=dist.reduce((a,b)=>a+b,0)/7;
+ const sc=D.reduce((a,d,i)=>a+Math.min(d[2],3*cnt[i]),0);
+ let s='';for(let i=0;i<=10;i++)s+=`<path d="M${X0(i)} ${Y0(9)}V${Y0(-1)}" stroke="var(--rule)"/><path d="M${X0(0)} ${Y0(i-1)}H${X0(10)}" stroke="var(--rule)"/>`;
+ for(let i=0;i<10;i++)s+=`<text x="${X0(i)+c/2}" y="${Y0(-1)+16}" text-anchor="middle" font-size="10.5" style="fill:var(--sub)">${i}</text><text x="${o-5}" y="${Y0(i)+c/2+4}" text-anchor="end" font-size="10.5" style="fill:var(--sub)">${i}</text>`;
+ D.forEach((d,i)=>{const left=Math.max(0,d[2]-3*cnt[i]);s+=`<rect x="${X0(d[0])}" y="${Y0(d[1])}" width="${c}" height="${c}" fill="var(--ec)" fill-opacity="${left?.85:.25}"/><text x="${X0(d[0])+c/2}" y="${Y0(d[1])-4}" text-anchor="middle" font-size="11" font-weight="700">深刻さ ${d[2]}</text>`});
+ dr.forEach(p=>{const n=p[2]-1,cx=X0(p[0])+5+(n%3)*9,cy=Y0(p[1])+6+Math.floor(n/3)*9;s+=`<circle cx="${cx}" cy="${cy}" r="3.8" fill="var(--ic)" stroke="var(--bg)" stroke-width="1"/>`});
+ m.innerHTML=s;m.setAttribute('aria-label',`違う場所へ向かうドローン${k}機。対応できた深刻さ ${sc}/19、平均のずれ ${db.toFixed(2)}`);
+ $('b3').innerHTML='<div class="g">'+row('i','対応',sc,Math.round(sc/19*100)+'%',19)+row('n','ずれ <i>d̄</i>',db,db.toFixed(2),7)+'</div>';
+ $('kt').innerHTML=k===0?'全機が同じ災害へ。<b>ほかの2か所は手つかず</b>です。':sc===18?'<b>ほぼ全部の災害に対応できています。</b>':k>=5?'空振りが増え、<b>最も深刻な災害の手が足りなくなりました</b>。':'違う場所へ向かうドローンが、<b>手つかずの災害を拾い始めました</b>。'};
+kk.addEventListener('input',updm);updm();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>

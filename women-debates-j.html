@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L4QF5K46LC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L4QF5K46LC');
+</script>
+<title>AIエージェントは、女性の発言を増やせるか — 伊藤孝行</title>
+<meta name="description" content="Scientific Reports（2023）の論文「Conversational agents enhance women's contribution in online debates」のやさしい解説。アフガニスタンの240人のオンライン議論で、AI エージェントが女性の発言をどう変えたかを、実験の組み立てと動かせる図で説明します。">
+<link rel="canonical" href="https://takayuki-ito.com/women-debates-j.html">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIエージェントは、女性の発言を増やせるか">
+<meta property="og:description" content="Scientific Reports（2023）の論文「Conversational agents enhance women's contribution in online debates」のやさしい解説。アフガニスタンの240人のオンライン議論で、AI エージェントが女性の発言をどう変えたかを、実験の組み立てと動かせる図で説明します。">
+<meta property="og:url" content="https://takayuki-ito.com/women-debates-j.html">
+<meta property="og:image" content="https://takayuki-ito.com/ito20210307.jpeg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="common/css/site-nav.css">
+<style>
+:root{color-scheme:light;--primary:#0f2044;--accent:#2563eb;--accent-light:#eff6ff;--accent-mid:#bfdbfe;--text:#1f2937;--text-sec:#6b7280;--bg-sec:#f9fafb;--border:#e5e7eb;--max-w:960px;--nav-h:58px;
+--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16191f,#eceef2);--sub:light-dark(#565c66,#a7adb8);
+--rule:light-dark(#d5d9df,#343a45);--pale:light-dark(#f3f5f8,#1b2028);
+--ic:light-dark(#257de0,#338ced);--ec:light-dark(#f47230,#e76624);--nc:light-dark(#7d8592,#8f98a6);--dis:light-dark(#2b303a,#d9dde4);--disink:light-dark(#ffffff,#12151b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:clamp(32px,6vw,64px)}
+h1{font-size:clamp(29px,5.4vw,42px);line-height:1.35;margin:0 0 16px;text-wrap:balance}
+h1 span{display:inline-block}
+.ov{font-style:italic;border-top:1.3px solid;line-height:1;display:inline-block;padding:1px 1px 0;margin:0 3px}
+h2{font-size:clamp(22px,3.6vw,27px);line-height:1.5;margin:72px 0 16px;padding-top:20px;border-top:2px solid var(--ink);text-wrap:balance}
+h3{font-size:18.5px;line-height:1.6;margin:36px 0 8px}
+p{margin:0 0 1.15em}
+.lead{font-size:18px}
+.src{color:var(--sub);font-size:14.5px;line-height:1.75}
+a{color:inherit;text-decoration-color:var(--ic);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ic);outline-offset:3px}
+ul,ol{padding-left:1.5em;margin:0 0 1.2em}li{margin-bottom:.45em}
+figure{margin:32px 0}
+figcaption{color:var(--sub);font-size:14.5px;line-height:1.75;margin-top:12px}
+.ft{font-weight:700;margin:0 0 12px;line-height:1.6}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink);font-family:inherit}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.two h3{margin:0 0 4px}.two p{font-size:15px;line-height:1.75;margin:0 0 10px}
+.key::before{content:"";display:inline-block;width:.75em;height:.75em;margin-right:.45em;background:var(--c)}
+td .key,th .key{white-space:nowrap}
+.i{--c:var(--ic)}.e{--c:var(--ec)}.n{--c:var(--nc)}
+nav ol{columns:2;column-gap:32px;font-size:15px;line-height:1.7;padding-left:1.7em}
+.box{background:var(--pale);padding:20px 24px;margin:28px 0}
+.box>:last-child{margin-bottom:0}.box>:first-child{margin-top:0}
+.steps{display:flex;align-items:stretch;gap:26px;margin:8px 0 22px;padding:0;list-style:none}
+.steps li{flex:1;border:1px solid var(--rule);padding:10px 12px;font-size:15px;line-height:1.65;margin:0;position:relative}
+.steps li+li::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.steps .d{border:2px solid var(--c)}
+.eq{font-family:"Times New Roman",Times,"Hiragino Mincho ProN",serif;font-size:19px;overflow-x:auto;margin:8px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:9px 10px;text-align:left;vertical-align:top}
+thead th{border-bottom:1.5px solid var(--ink)}
+.r{text-align:right;white-space:nowrap}
+.bars{display:grid;gap:18px}
+.g>b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}.g>b span{font-weight:400;color:var(--sub)}
+.b{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;line-height:1.5;margin-bottom:3px}
+.b i{display:block;height:14px;background:var(--c);border-radius:0 4px 4px 0;width:calc(var(--v)*1%)}
+.b span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.wide .b{grid-template-columns:12.5em minmax(0,1fr) 3.6em}
+blockquote{margin:0 0 14px;padding:0 0 0 18px;border-left:1px solid var(--sub)}blockquote p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:700;line-height:1.7}
+details>:not(summary){margin-top:10px}
+.plot{position:relative}.plot svg{height:300px;touch-action:pan-y}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--sub);padding:5px 9px;font-size:13px;line-height:1.55;white-space:nowrap}
+footer{margin-top:72px;padding-bottom:72px}
+.mj{display:flex;align-items:center;gap:16px;font-size:21px;padding:6px 0}.mj math{margin:0;flex:none}.mj .no{margin-left:auto;font-size:14.5px;color:var(--sub);white-space:nowrap;padding-left:12px}
+math{font-family:"STIX Two Math","Cambria Math",math}math:not([display]){font-size:1.1em}.sym td:first-child{white-space:nowrap}
+@media(max-width:620px){.mj{flex-wrap:wrap;gap:0 16px;font-size:17px}.mj.lg{font-size:14.5px}.sym td:nth-child(2):not(:last-child){min-width:8.5em}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.5;font-size:.9em;margin:0 3px}
+.fr>span:first-child{border-bottom:1px solid;padding:0 6px}.fr>span{padding:0 6px}
+.nw{white-space:nowrap}
+label{display:block;font-size:15.5px;margin-top:14px;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--ic)}input[type=range]:focus-visible{outline:2px solid var(--ic)}
+.fun svg{height:240px}
+.mix{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;font-size:14.5px;margin-bottom:8px}
+.mix div{display:flex}.mix i{font-style:normal;font-weight:700;background:var(--c);color:light-dark(#fff,#12151b);line-height:32px;height:32px;text-align:center;white-space:nowrap}.mix .i{background:light-dark(#1c66bd,#6db1fa)}.mix .e{background:light-dark(#b84a12,#f58a52)}
+@media(max-width:620px){body{font-size:16px}.two{grid-template-columns:minmax(0,1fr)}nav ol{columns:1}
+.steps{flex-direction:column}.steps li+li::before{content:"↓";left:14px;top:-14px}
+.box{padding:16px}.b{grid-template-columns:4.6em minmax(0,1fr) 3.2em}.wide .b{grid-template-columns:9.2em minmax(0,1fr) 3.2em}th,td{padding:8px 6px}table{font-size:14px}}
+@media(max-width:620px){h1{font-size:26px}td:first-child:not(.nw):not(:has(.key)){min-width:6.5em}#b3 .b{grid-template-columns:5.4em minmax(0,1fr) 3.2em}.mix i{font-size:13px}}
+@media print{h2{break-after:avoid}figure,.box{break-inside:avoid}}
+nav.site-nav{font-size:16px;line-height:1.6}nav.site-nav a{text-decoration:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.seg button{font:inherit;font-size:14.5px;padding:7px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:40px;min-width:48px}.seg button[aria-pressed=true]{background:var(--dis);color:var(--disink);border-color:var(--dis)}.seg button:focus-visible{outline:2px solid var(--ic);outline-offset:2px}
+.qi{border-bottom:1px solid var(--rule);padding:10px 0}.qm{margin:0 0 6px;font-size:15.5px;line-height:1.7}.qf{margin:6px 0 0;font-size:14.5px;line-height:1.7;color:var(--sub)}.qf b{color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index-j.html">伊藤 孝行 <span>京都大学</span></a>
+    <div class="nav-right">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index-j.html">ホーム</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-1">研究 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-1">
+            <li><a href="index-j.html#research"><span class="dd-ico">🔬</span><span><span class="dd-title">研究テーマ</span><span class="dd-sub">研究の背景とキーワード</span></span></a></li>
+            <li><a href="researchstatement-j2026.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2026</span><span class="dd-sub">最新版</span></span></a></li>
+            <li><a href="researchstatement-j2020.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2020</span></span></a></li>
+            <li><a href="researchstatement-j2018.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2018</span></span></a></li>
+            <li><a href="researchstatement-j2016.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2016</span></span></a></li>
+            <li><a href="research-j.html"><span class="dd-ico">📄</span><span><span class="dd-title">研究概要 2009</span></span></a></li>
+          </ul>
+        </li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-2">業績 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-2">
+            <li><a href="publications-j.html"><span class="dd-ico">📚</span><span><span class="dd-title">論文一覧</span><span class="dd-sub">全業績・BibTeX 付き</span></span></a></li>
+            <li><a href="publications-top-confs-j.html"><span class="dd-ico">🏆</span><span><span class="dd-title">難関国際会議</span><span class="dd-sub">AAAI・IJCAI・AAMAS・ACL・ACM CI など</span></span></a></li>
+            <li><a href="explainers-j.html"><span class="dd-ico">💡</span><span><span class="dd-title">論文のやさしい解説</span><span class="dd-sub">予備知識なしで読める記事</span></span></a></li>
+            <li><a href="awards-j.html"><span class="dd-ico">🎖️</span><span><span class="dd-title">受賞歴</span><span class="dd-sub">受賞の全一覧</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="news-j.html">お知らせ</a></li>
+        <li class="nav-more">
+          <button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-group-4">活動 <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="nav-dropdown" id="nav-group-4">
+            <li><a href="activity-j.html"><span class="dd-ico">🤝</span><span><span class="dd-title">学会活動</span><span class="dd-sub">国際会議・学会・編集委員など</span></span></a></li>
+            <li><a href="lecture-j.html"><span class="dd-ico">🎓</span><span><span class="dd-title">担当講義</span><span class="dd-sub">年度別の担当科目</span></span></a></li>
+          </ul>
+        </li>
+      </ul>
+      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-backdrop" aria-hidden="true"></div>
+<header>
+<h1><span>AIエージェントは、</span><span>女性の発言を増やせるか</span></h1>
+<p class="lead">女性が人前で意見を言いにくい社会では、オンラインの議論でも女性の声が小さくなりがちです。議論の進行を手伝う AI エージェントを加えると、何が変わるのでしょうか。この論文は、2021年8月のカブール陥落について話し合うアフガニスタンの240人のオンライン議論で、AI エージェントの有無と男女の組み合わせを変えて比べました。予備知識なしで読めるように、順番に説明します。</p>
+<p class="src">取り上げる論文：Rafik Hadfi, Shun Okuhara, Jawad Haqbeen, Sofia Sahab, Susumu Ohnuma, Takayuki Ito. Conversational agents enhance women's contribution in online debates. <i>Scientific Reports</i> 13, 14534 (2023).</p>
+<figure>
+<svg style="max-width:520px;margin:0 auto" viewBox="0 0 400 190" role="img" aria-label="4人の女性の議論グループ2つの図。左はAIなし、右はAIエージェントが加わっている。右のグループでは、アイデアの吹き出しが多く描かれている。" id="hero"></svg>
+<figcaption>実験のイメージ。4人ずつの小グループで議論し、AI エージェント（△）が加わるグループと加わらないグループを比べました。○は女性、□は男性の参加者です。吹き出しの数は説明のための飾りで、実際の数ではありません。</figcaption>
+</figure>
+</header>
+<main>
+<div class="box"><p><b>この記事の要点</b></p><ul>
+<li>アフガニスタンの <b>240人</b>が、4人ずつの小グループでオンライン議論をしました。<b>男女の組み合わせ</b>と、<b>AI エージェントがいるかどうか</b>を変えて比べる実験です。</li>
+<li>発言は「論点・アイデア・賛成・反論」の4種類に自動で分類され、種類ごとの数や、使われた言葉の多様さを比べました。</li>
+<li><b>女性だけのグループに AI エージェントが加わった</b>とき、女性のアイデアの数や、言葉の多様さがいちばん大きく増えました。</li>
+<li>男性も、AI エージェントがいるとアイデアや言葉の多様さが増える傾向がありました。ただし論文は、技術だけで社会の不平等は解決できないとも強調しています。</li>
+</ul></div>
+<nav aria-label="目次"><ol>
+<li><a href="#s1">オンライン議論と女性の声</a></li><li><a href="#s2">議論を手伝う AI エージェント</a></li><li><a href="#s3">発言を4種類に分ける</a></li><li><a href="#s4">実験の組み立て</a></li><li><a href="#s5">何を測ったか</a></li><li><a href="#s6">「差がある」とはどういうことか</a></li><li><a href="#s7">結果：組み合わせごとに見る</a></li><li><a href="#s8">なぜこうなったのか</a></li><li><a href="#s9">信じてよい範囲</a></li><li><a href="#s10">AI を使う上での課題</a></li><li><a href="#s11">理解を確かめる4問</a></li>
+</ol></nav>
+
+<h2 id="s1">1. オンライン議論と女性の声</h2>
+<p>女性の権利はこの数十年で大きく前進しましたが、女性がサービスや仕事、政治に参加しにくい地域は、今も残っています。2021年8月にタリバンがカブールを制圧したアフガニスタンでは、女性の教育や公共の場への参加が、さらに厳しく制限されるようになりました。</p>
+<p>論文によると、アフガニスタンの人口は約3,800万人で、その半分が女性です。2021年の識字率は 37.27%（女性 23%、男性 52%）、2020年のインターネット普及率は 18% でした。</p>
+<p>インターネットは、こうした社会で女性が声を届ける道具になりえます。でも、オンラインの議論でも、周りの目を気にして意見を言いにくいことがあります。論文は、<b>議論を手伝う AI エージェント</b>が、女性の発言を後押しできるかを調べました。</p>
+<p>論文が確かめようとした仮説は2つです。</p>
+<ol><li>オンライン議論で、<b>女性と男性では</b>、問題を挙げる・アイデアを出す・意見を言う量に<b>違いがある</b>。</li><li>男女の参加者とやりとりする <b>AI エージェントを加えると</b>、論点・アイデア・意見の量が<b>変わる</b>。</li></ol>
+
+<h2 id="s2">2. 議論を手伝う AI エージェント</h2>
+<p>議論は、オンライン議論システム <b>D-Agree</b> の上で行われました。そこに、議論の進行役（ファシリテーター）を務める <b>AI エージェント</b>が参加します。会話をするプログラムなので、<b>会話エージェント</b>とも呼ばれます。</p>
+<ul><li>参加者が投稿すると、AI が内容を読み取り、発言の種類を見分けます（次の節）。</li><li>そのうえで、「その考えの理由をもう少し教えてください」「その案に対する反論はありますか」のように、<b>議論を深める問いかけ</b>を返します。</li><li>参加者には、相手が AI だと事前に知らせていません。</li><li>AI はふだん中立にふるまいますが、<b>男女が混じったグループでは、女性の投稿により好意的に反応</b>するように設定しました。男性がいると女性が発言しにくくなる状況を、AI で和らげられるかを見るためです。</li></ul>
+<p>発言の見分けには、<b>Bi-LSTM</b> という種類のニューラルネットワーク（深層学習の一種）を使っています。文章を前から読んだ情報と後ろから読んだ情報の両方を使って、発言を分類する仕組みです。</p>
+
+<h2 id="s3">3. 発言を4種類に分ける</h2>
+<p>AI が発言を見分けるときの枠組みが、<b>IBIS</b>（Issue-Based Information System）です。議論を次の4種類の発言の組み合わせとして整理します。</p>
+<div class="scroll"><table><thead><tr><th>種類</th><th>意味</th></tr></thead><tbody>
+<tr><td class="nw"><b>論点</b>（issue）</td><td>問題や問い。「〜はどうすればよいか」「〜が困っている」</td></tr>
+<tr><td class="nw"><b>アイデア</b>（idea）</td><td>論点に対する案や立場。「〜してはどうか」</td></tr>
+<tr><td class="nw"><b>賛成</b>（pro）</td><td>アイデアを支える理由</td></tr>
+<tr><td class="nw"><b>反論</b>（con）</td><td>アイデアに反対する理由</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">自分で分類してみましょう。下の発言は、<b>この記事で作った説明用の例</b>です（話題は「学校の図書館の開館時間」）。</p>
+<figure><p class="ft">発言を4種類に分けてみる</p>
+<div id="quiz"></div>
+<p id="qt" aria-live="polite" style="margin:12px 0 0"></p>
+<figcaption>各発言のボタンを押すと、正解かどうかと、そう分類する理由が出ます。下の集計は、選んだ答えではなく正解で数えています。</figcaption></figure>
+<h3>計算例：グループの発言を数える</h3>
+<p>分類した発言を、種類ごとに数えます。上の8つの発言なら、論点 2、アイデア 2、賛成 2、反論 2 です。説明のための例として、別の2つのグループの数を比べてみます。</p>
+<div class="scroll"><table><thead><tr><th>説明用の例</th><th class="r">論点</th><th class="r">アイデア</th><th class="r">賛成</th><th class="r">反論</th><th class="r">合計</th></tr></thead><tbody>
+<tr><td>グループX</td><td class="r">3</td><td class="r">12</td><td class="r">4</td><td class="r">5</td><td class="r">24</td></tr>
+<tr><td>グループY</td><td class="r">2</td><td class="r">6</td><td class="r">2</td><td class="r">3</td><td class="r">13</td></tr></tbody></table></div>
+<p style="margin-top:1.1em">グループXのアイデアは 12、グループYは 6 なので、Xのほうが 2 倍多く出ています。ただし、1組ずつの比較では「たまたま」の可能性があります。論文は、同じ条件のグループを複数集めて、差が偶然でないかを統計で確かめました（第6節）。</p>
+
+<h2 id="s4">4. 実験の組み立て</h2>
+<h3>参加者を選ぶ</h3>
+<ol><li>SNS で参加を呼びかけ、約 <b>10,000人</b>のアフガニスタンの人が選考のアンケートに答えた。</li><li>年齢・学歴・英語力・ICT（情報通信技術）の技能で、<b>5,898人</b>に絞った。</li><li>知識を確かめるアンケートの点数、英語で意思疎通できること、SNS を使っていることから、<b>240人</b>を選んだ。</li></ol>
+<p>選ばれたのは 20〜30歳で、中級以上の英語力があり、大学以上の教育を受けた人たちです。2時間の議論に参加し、謝礼は 12.5ドルでした。実験は京都大学大学院情報学研究科の研究倫理委員会の承認を受け、全員から同意を得ています。</p>
+<h3>グループを分ける</h3>
+<p>参加者を、男女の構成が偏らないように<b>くじで</b>グループに分けました。これを<b>ランダム化比較試験</b>といいます。くじで分けると、もともとの性格や能力の違いがグループ間でならされるので、結果の違いを「AI がいたかどうか」などの条件のせいだと考えやすくなります。</p>
+<p>各小グループは <b>4人</b>です。大人数だと、AI がいる議論は管理が難しく、投稿が多すぎて読めなくなるためです。組み合わせは次の6通りです。</p>
+<figure><p class="ft">グループの組み合わせを選ぶと、そこでわかったことが出る</p>
+<div class="seg" role="group" aria-label="グループの組み合わせ" id="comp"></div>
+<div id="cview"></div>
+<figcaption>○は女性、□は男性、△は AI エージェント。結果の文章は、論文の本文と図の有意差の記号から書きました。p の意味は第6節で説明します。</figcaption></figure>
+<p>参加者は、男性なら「Mr. A」「Mr. B」、女性なら「Ms. A」「Ms. B」のように、性別がわかる匿名の名前で表示されました。議論のテーマは「2021年8月のカブール陥落について。なぜこうなったのか、これから何が起こるのか。タリバン主導の政府は、国民や国際社会に正当な政府と認められると思うか」で、英語で議論しました。論文は、出てきた政治的な意見の中身は分析していません。</p>
+
+<h2 id="s5">5. 何を測ったか</h2>
+<p>論文は、議論を3つの段階で測りました。</p>
+<ol><li><b>やりとりの数</b>：誰が誰の投稿に返信したか。中身は問わず、返信の数と流れだけを見る。</li><li><b>言葉の多様さ</b>：その議論の中で、どれだけいろいろな言葉が使われたか。</li><li><b>発言の種類ごとの数</b>：論点・アイデア・賛成・反論が、それぞれいくつ出たか。</li></ol>
+<p>論文の図は、<b>箱ひげ図</b>で結果を示しています。箱の中の線が真ん中の値（中央値）、箱の上下が真ん中の半分のグループの範囲、ひげが全体のおおよその広がりです。点は、ほかから大きく離れた値です。</p>
+<figure><svg style="max-width:360px;margin:0 auto" viewBox="0 0 300 170" role="img" aria-label="箱ひげ図の読み方の説明図。箱、中央値の線、ひげ、外れ値の点に名前が付いている。" id="boxfig"></svg>
+<figcaption>箱ひげ図の読み方（説明用の図）。</figcaption></figure>
+
+<h2 id="s6">6. 「差がある」とはどういうことか</h2>
+<p>グループごとの数にはばらつきがあります。2つの条件で平均が違っても、たまたまかもしれません。そこで論文は、<b>分散分析（ANOVA）</b>という方法で、条件ごとの平均の差を調べました。分析の前に、データの分布の形も確かめています。</p>
+<div class="box"><p><b>p値の読み方</b></p><p>p値は、「<b>本当は差がない</b>と仮定したとき、実験で見たのと同じくらい大きな差が偶然に出る確率」です。</p><ul><li><b>p &lt; 0.05</b>：偶然でこれほどの差が出る確率は 5% 未満。ふつう「意味のある差（有意差）がある」とみなす。</li><li><b>p &lt; 0.01</b>、<b>p &lt; 0.001</b>、<b>p &lt; 0.0001</b>：数字が小さいほど、偶然とは考えにくい。</li><li><b>ns</b>（not significant）：はっきりした差は見られなかった。「差がない」と証明されたわけではない。</li></ul><p>p値は「差の大きさ」ではありません。差がどれだけ大きいかは、図の箱の位置で見る必要があります。</p></div>
+<p>以下では論文に合わせて、「△○ &gt; ○ (p &lt; 0.01)」のように書きます。「AI と女性のグループのほうが、女性だけのグループより多く、その差は偶然とは考えにくい」という意味です。</p>
+
+<h2 id="s7">7. 結果：組み合わせごとに見る</h2>
+<h3>やりとり：女性どうしがよく返信する</h3>
+<ul><li>参加者は、AI や最初のテーマの投稿に答えるより、<b>参加者どうしで返信し合う</b>ほうが多かった。</li><li>どの組み合わせでも、<b>女性は女性どうしでよくやりとり</b>した。</li><li>女性の投稿に好意的に反応する AI がいる男女混合のグループ（△○□）では、女性がほかの女性や男性とやりとりする数が増えた。</li></ul>
+<h3>言葉の多様さ</h3>
+<p>女性が使う言葉は、<b>AI と女性だけのグループ（△○）でいちばん多様</b>でした。</p>
+<div class="scroll"><table><thead><tr><th>比べた組み合わせ</th><th>結果</th></tr></thead><tbody>
+<tr><td>△○ と ○（女性だけ）</td><td>△○ のほうが多様（p &lt; 0.01）</td></tr>
+<tr><td>△○ と ○□（男性と一緒）</td><td>△○ のほうが多様（p &lt; 0.05）</td></tr>
+<tr><td>△○ と △○□（AI と男性と一緒）</td><td>△○ のほうが多様（p &lt; 0.05）</td></tr>
+<tr><td>男性：△□ と □</td><td>AI がいるほうが多様（p &lt; 0.05）</td></tr>
+<tr><td>男性：○□ と □</td><td>女性がいるほうが多様（p &lt; 0.05）</td></tr></tbody></table></div>
+<h3 style="margin-top:36px">発言の種類：女性のアイデアが大きく増えた</h3>
+<p>女性の発言で最も目立ったのは、<b>アイデア</b>の数です。AI と女性だけのグループ（△○）では、女性だけのグループ（○）よりアイデアが多く、差は p &lt; 0.0001 でした。男性と一緒のグループ（○□）や、AI と男性と一緒のグループ（△○□）と比べても多くなりました。</p>
+<ul><li><b>論点</b>：△○ のほうが ○□ より多い（p &lt; 0.01）。</li><li><b>賛成</b>：△○ のほうが △○□ より多い（p &lt; 0.01）。</li><li><b>反論</b>：△○ のほうが ○□ より多く（p &lt; 0.001）、△○□ よりも多い（p &lt; 0.01）。</li></ul>
+<p>男性では、論点や賛成の数には、組み合わせによるはっきりした差は見られませんでした。一方で、アイデアは AI と男性だけのグループ（△□）のほうが男女混合（○□）より多く（p &lt; 0.01）、AI とだけのときに反論も多くなる傾向がありました（p &lt; 0.05）。</p>
+<p>どの組み合わせでも、男女とも、論点・賛成・反論より<b>アイデアが多く</b>出ました。女性では、△○ でこの傾向が特に強く出ました（p &lt; 0.0001）。</p>
+<div class="box"><p><b>間違えやすいところ：「AI がいれば男女混合でも女性の発言が最大になる」ではない</b></p><p>女性の発言がいちばん活発だったのは、<b>男性がいない</b> △○ のグループです。女性の投稿に好意的な AI がいる男女混合のグループ（△○□）では、やりとりの数は増えましたが、アイデア・賛成・反論・言葉の多様さは、△○ のほうが多いという結果でした。</p></div>
+
+<h2 id="s8">8. なぜこうなったのか</h2>
+<p>論文は、次のように考察しています。</p>
+<ul><li><b>男性がいないとき、女性はより積極的</b>でした。論点を挙げる、反論するといった発言は、「問いただす」「既存の立場を攻撃する」ものとして受け取られやすく、男女が混じった場では、伝統的な性別の役割に逆らうことになりかねません。社会的な圧力の下で、こうした発言が抑えられやすいと論文は述べています。</li><li>女性は対面よりもウェブ上で発言しやすいという先行研究があり、<b>書いて伝える</b>オンライン議論は、女性にとって発言しやすい場になりえます。</li><li>AI の問いかけが、<b>アイデアを出すきっかけ</b>になった可能性があります。言葉の多様さが同じ条件で高かったことも、これを裏づけます。</li></ul>
+<p>論文はこれを、女性・男性・AI がともに議論をつくる「<b>共生的なエージェンシー</b>」（symbiotic agency）と呼び、女性が自分の声で選択を広げていく力につながる可能性があるとしています。</p>
+
+<h2 id="s9">9. 信じてよい範囲</h2>
+<ul><li><b>参加者が限られています。</b>英語ができ、ICT を使え、インターネットにつながる、20〜30歳の大学教育を受けた人たちです。読み書きが難しい人、年配の人などは含まれていません。</li><li><b>英語で議論しました。</b>母語のダリー語やパシュトー語なら、言いやすさや話題の受け止め方が変わるかもしれません。AI を多言語に対応させるのは、技術的にまだ難しい課題です。</li><li><b>アフガニスタンの、1つのテーマでの実験です。</b>ほかの国や話題にそのまま当てはまるとは限らないと、論文自身が述べています。</li><li><b>数えたのは発言の量と種類です。</b>発言の質や、議論のあとの行動の変化までは測っていません。</li><li><b>技術だけでは解決しません。</b>女性が直面する問題は、教育・法的保護・政治参加などの社会の仕組みに根ざしていて、AI エージェントだけで解決できるものではないと、論文ははっきり書いています。</li></ul>
+
+<h2 id="s10">10. AI を使う上での課題</h2>
+<p>論文は、AI で「女性を後押しする」と言う前に考えるべき課題も挙げています。</p>
+<ol><li><b>学習データの偏り</b>：AI を訓練する文章に性別の固定観念が含まれていると、AI がそれを再生産するおそれがある。</li><li><b>文化に合った設計</b>：何を「公平」「包摂的」とみなすかは文化によって違う。欧米の会話のスタイルが、どの地域にも合うとは限らない。</li><li><b>AI への信頼</b>：チャットボットには悪用の歴史もあり、人々が AI に議論を任せてよいかという信頼の問題がある。</li></ol>
+
+<h2 id="s11">11. 理解を確かめる4問</h2>
+<p>自分の言葉で答えてから、開いてみてください。</p>
+<details><summary>参加者をくじでグループに分けたのは、なぜですか？</summary><p>もともとの性格や能力、意見の違いがグループ間でならされるようにするためです。そうすれば、グループ間の結果の違いを、AI の有無や男女の組み合わせといった条件のせいだと考えやすくなります。</p></details>
+<details><summary>「AI が問いかけるようにしたら、どの組み合わせでも女性の発言が同じように増えた」は正しいですか？</summary><p>正しくありません。女性のアイデアや言葉の多様さが最も増えたのは、男性がいない AI と女性だけのグループ（△○）です。AI がいる男女混合のグループ（△○□）では、やりとりは増えましたが、アイデアなどは △○ より少なくなりました。</p></details>
+<details><summary>ある比較で「ns」と書かれていました。「AI の効果はまったくない」と言ってよいですか？</summary><p>言えません。ns は「この実験でははっきりした差が見られなかった」という意味で、「差がない」ことを証明したわけではありません。グループの数が少ないと、本当は差があっても検出できないことがあります。</p></details>
+<details><summary>「イベントはオンラインと会場のどちらで開くべきか」に、「オンラインなら遠くの人も参加できる」と書きました。IBIS ではどの種類ですか？</summary><p><b>賛成</b>です。「オンラインで開く」というアイデアを支える理由になっています。「どちらで開くべきか」は論点、「オンラインで開く」はアイデアです。</p></details>
+</main>
+<footer><h2>論文の情報</h2>
+<p class="src">Rafik Hadfi（京都大学）, Shun Okuhara（三重大学）, Jawad Haqbeen, Sofia Sahab（京都大学）, Susumu Ohnuma（北海道大学）, Takayuki Ito（京都大学）. Conversational agents enhance women's contribution in online debates. <i>Scientific Reports</i> 13, 14534 (2023). <a href="https://doi.org/10.1038/s41598-023-41703-3">doi:10.1038/s41598-023-41703-3</a>（オープンアクセス、CC BY 4.0）</p>
+<p class="src">本文の数値と結果は、論文の PDF と照合しました。図の有意差は、論文の本文と図の記号に書かれた比較だけを取り上げています。第3節の発言の例、グループX・Yの数、冒頭の図と箱ひげ図の説明図は、この記事で作った説明用の例です。</p>
+<p class="src">土台になった研究として、論文は次などを挙げています。<br>J. Conklin, M.L. Begeman. gIBIS: A tool for all reasons. <i>Journal of the American Society for Information Science</i>, 40(3), pp. 200–213, 1989.（IBIS による議論の構造化）<br>T. Ito, R. Hadfi, S. Suzuki. An agent that facilitates crowd discussion. <i>Group Decision and Negotiation</i>, 2022.（議論を進行する AI エージェント）<br>A. Woolley, T. Malone. What makes a team smarter? More women. <i>Harvard Business Review</i>, 89(6), pp. 32–33, 2011.（女性の参加とグループの成果）<br>A. Caspi, E. Chajut, K. Saporta. Participation in class and in online discussions: Gender differences. <i>Computers &amp; Education</i>, 50(3), pp. 718–724, 2008.（対面とオンラインでの発言の男女差）</p>
+<p class="src">業績リストでの掲載：<a href="publications-j.html">論文一覧</a>・<a href="explainers-j.html">ほかのやさしい解説</a></p>
+<h2>著作権とライセンス</h2>
+<p class="src">© 2026 伊藤孝行。この解説は<a rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">クリエイティブ・コモンズ 表示 - 非営利 - 改変禁止 4.0 国際 ライセンス（CC BY-NC-ND 4.0）</a>の下に提供されています。著者名・タイトル・出典URLを明記すれば、非営利目的に限り、改変せずにそのまま共有できます。</p>
+<p class="src">このライセンスの対象は、この解説の文章と図です。取り上げた論文と、論文から引用した部分は対象に含みません。</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ec)" stroke-width="3"/>`,
+ M=(x,y,r=12)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="none" stroke="var(--ic)" stroke-width="3"/>`,
+ A=(x,y,r=14)=>`<path d="M${x} ${y-r}L${x+r} ${y+r*.8}H${x-r}z" fill="var(--dis)"/>`;
+// 冒頭の図
+{let s='';const bub=(x,y,n)=>{let t='';for(let k=0;k<n;k++)t+=`<rect x="${x+(k%3)*13}" y="${y-Math.floor(k/3)*10}" width="10" height="6" rx="3" fill="var(--nc)"/>`;return t};
+ s+=`<rect x="6" y="6" width="182" height="160" rx="10" fill="none" stroke="var(--rule)"/><rect x="212" y="6" width="182" height="160" rx="10" fill="none" stroke="var(--rule)"/>`;
+ [40,80,120,160].forEach((x,k)=>{s+=F(x,130)+bub(x-18,100,[2,1,2,1][k])});[240,280,320,360].forEach((x,k)=>{s+=F(x,130)+bub(x-18,100,[4,5,3,5][k])});
+ s+=A(300,40)+`<text x="97" y="30" text-anchor="middle" font-size="13">AI なし（○）</text><text x="303" y="74" text-anchor="middle" font-size="13">AI あり（△○）</text>`;
+ s+=`<text x="97" y="186" text-anchor="middle" font-size="12" style="fill:var(--sub)">女性4人</text><text x="303" y="186" text-anchor="middle" font-size="12" style="fill:var(--sub)">女性4人 ＋ AI</text>`;$('hero').innerHTML=s}
+// 箱ひげ図の説明
+{const x=110;let s=`<path d="M${x} 22V54M${x} 124V152" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x-14} 22H${x+14}M${x-14} 152H${x+14}" stroke="var(--ink)" stroke-width="1.6"/><rect x="${x-30}" y="54" width="60" height="70" fill="var(--pale)" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x-30} 86H${x+30}" stroke="var(--ink)" stroke-width="2.6"/><circle cx="${x}" cy="8" r="3.5" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`;
+ const L=(y,t)=>`<path d="M${x+40} ${y}H${x+56}" stroke="var(--sub)"/><text x="${x+62}" y="${y+4.5}" font-size="13">${t}</text>`;
+ s+=L(8,'外れ値')+L(36,'ひげ（広がり）')+L(56,'箱の上端')+L(86,'中央値')+L(122,'箱の下端')+`<text x="${x-40}" y="93" text-anchor="end" font-size="12" style="fill:var(--sub)">真ん中の半分</text>`;$('boxfig').innerHTML=s}
+// 発言の分類（説明用の例）
+const T=['論点','アイデア','賛成','反論'];
+const Q=[['放課後に図書館が使えないのは、問題ではないでしょうか。',0,'困っていることを問題として示しています。'],
+ ['閉館時間を夜7時まで延ばしてはどうでしょう。',1,'問題に対する案を出しています。'],
+ ['部活のあとでも本を借りられるので、良い案だと思います。',2,'「閉館を遅くする」案を支える理由です。'],
+ ['でも、職員の負担が大きくなりませんか。',3,'「閉館を遅くする」案への反対の理由です。'],
+ ['試験前の自習場所が足りないことも、考えるべきです。',0,'新しい問題を挙げています。'],
+ ['学生ボランティアが受付を手伝うのはどうですか。',1,'問題に対する別の案です。'],
+ ['ボランティアなら費用がかからないので、賛成です。',2,'「ボランティア」案を支える理由です。'],
+ ['責任の所在があいまいになるおそれがあります。',3,'「ボランティア」案への反対の理由です。']];
+const ans=Q.map(()=>null);
+$('quiz').innerHTML=Q.map((q,k)=>`<div class="qi"><p class="qm">${k+1}. 「${q[0]}」</p><div class="seg" role="group" aria-label="発言${k+1}の種類">${T.map((t,j)=>`<button type="button" data-k="${k}" data-j="${j}" aria-pressed="false">${t}</button>`).join('')}</div><p class="qf" id="qf${k}" aria-live="polite"></p></div>`).join('');
+const updQ=()=>{const done=ans.filter(a=>a!==null).length,ok=ans.filter((a,k)=>a===Q[k][1]).length,c=[0,0,0,0];Q.forEach(q=>c[q[1]]++);
+ $('qt').innerHTML=`${done} / 8 問に答え、${ok} 問正解。正解で数えると、論点 ${c[0]}・アイデア ${c[1]}・賛成 ${c[2]}・反論 ${c[3]} です。`};
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,j=+b.dataset.j;ans[k]=j;
+ b.parentNode.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));
+ $('qf'+k).innerHTML=(j===Q[k][1]?'<b>正解。</b>':`<b>正解は「${T[Q[k][1]]}」。</b>`)+Q[k][2];updQ()});updQ();
+// グループの組み合わせ
+const C=[
+ {k:'○',m:'FFFF',n:'女性4人',r:['基準となる組み合わせ。女性どうしでよくやりとりした。','AI と女性だけ（△○）と比べると、アイデアが少なく（△○ > ○, p < 0.0001）、言葉の多様さも低かった（△○ > ○, p < 0.01）。']},
+ {k:'□',m:'MMMM',n:'男性4人',r:['男性の言葉の多様さは、AI がいるとき（△□ > □）や、女性と一緒のとき（○□ > □）より低かった（どちらも p < 0.05）。']},
+ {k:'○□',m:'FFMM',n:'女性2人・男性2人',r:['女性：AI と女性だけ（△○）と比べ、論点（p < 0.01）、反論（p < 0.001）が少なく、言葉の多様さも低かった（p < 0.05）。','男性：AI と男性だけ（△□）よりアイデアが少なかった（p < 0.01）。']},
+ {k:'△○',m:'FFFFA',n:'女性4人 ＋ AI',r:['<b>女性の発言がいちばん活発だった組み合わせ。</b>','アイデア：○ より多い（p < 0.0001）。○□・△○□ よりも多い。','論点：○□ より多い（p < 0.01）。賛成：△○□ より多い（p < 0.01）。','反論：○□ より多く（p < 0.001）、△○□ よりも多い（p < 0.01）。','言葉の多様さ：○（p < 0.01）、○□（p < 0.05）、△○□（p < 0.05）より高い。']},
+ {k:'△□',m:'MMMMA',n:'男性4人 ＋ AI',r:['男性のアイデアが、男女混合（○□）より多かった（p < 0.01）。','言葉の多様さは、男性だけ（□）より高かった（p < 0.05）。AI とだけのときは反論も多い傾向があった（p < 0.05）。']},
+ {k:'△○□',m:'FFMMA',n:'女性2人・男性2人 ＋ AI',r:['この組み合わせだけ、AI は女性の投稿により好意的に反応した。','女性が、ほかの女性や男性とやりとりする数が増えた。','ただし女性のアイデア・賛成・反論・言葉の多様さは、AI と女性だけ（△○）のほうが多かった。']}];
+let ci=3;$('comp').innerHTML=C.map((c,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===ci}">${c.k}</button>`).join('');
+const drawC=()=>{const c=C[ci],ic=[...c.m].map((t,k)=>{const x=24+k*42;return t==='F'?F(x,22):t==='M'?M(x,22):A(x,22)}).join('');
+ $('cview').innerHTML=`<svg viewBox="0 0 220 46" style="max-width:220px;margin:10px 0 4px" role="img" aria-label="${c.n}">${ic}</svg><p style="margin:0 0 6px"><b>${c.k}</b>：${c.n}</p><ul style="margin:0">${c.r.map(t=>`<li>${t}</li>`).join('')}</ul>`};
+$('comp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci=+b.dataset.k;$('comp').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));drawC()});drawC();
+}
+</script>
+<script src="common/js/site-nav.js"></script>
+</body>
+</html>

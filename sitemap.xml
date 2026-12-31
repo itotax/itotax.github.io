@@ -7,7 +7,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://takayuki-ito.com/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://takayuki-ito.com/index-j.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takayuki-ito.com/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://takayuki-ito.com/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://takayuki-ito.com/index-j.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://takayuki-ito.com/"/>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -197,9 +197,15 @@
   <url><loc>https://takayuki-ito.com/explainers-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://takayuki-ito.com/ashamed-to-disagree-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://takayuki-ito.com/moral-utility-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/llm-consensus-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/consensus-diversity-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/e-contact-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/women-debates-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/crowd-facilitation-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://takayuki-ito.com/nonlinear-negotiation-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://takayuki-ito.com/contingent-bids-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
-  <url><loc>https://takayuki-ito.com/contingent-bids-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/greedy-auction-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
+  <url><loc>https://takayuki-ito.com/experts-amateurs-j.html</loc><lastmod>2026-12-31</lastmod><priority>0.6</priority></url>
   <url><loc>https://takayuki-ito.com/papers/Syuron.html</loc><priority>0.3</priority></url>
   <url><loc>https://takayuki-ito.com/papers/Thesis-Final.html</loc><priority>0.3</priority></url>
   <url><loc>https://takayuki-ito.com/papers/aij-anac2011.html</loc><priority>0.3</priority></url>
