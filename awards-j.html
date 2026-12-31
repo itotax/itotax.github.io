@@ -275,7 +275,7 @@
 <li>2010 — <strong>ANAC2010 優勝（世界1位）</strong>、国際自動交渉エージェント競技会 at AAMAS2010</li>
 <li>2007 — <strong>文部科学大臣表彰 若手科学者賞</strong>「マルチエージェントシステムにおける交渉メカニズムの研究」</li>
 <li>2007 — <strong>情報処理学会 長尾真記念特別賞</strong>「計算論的メカニズムデザインに基づく協力・交渉メカニズムに関する研究」</li>
-<li>2006 — <strong>Best Paper Award</strong>、AAMAS2006（553件中1件）— Ito &amp; Parkes、"Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions"</li>
+<li>2006 — <strong>Best Paper Award</strong>、AAMAS2006（553件中1件）— Ito &amp; Parkes、"Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions" <a href="contingent-bids-j.html">やさしい解説</a></li>
 <li>2005 — <strong>ベストペーパー賞</strong>、日本ソフトウェア科学会</li>
 <li>2004 — <strong>IPA 未踏ソフトウェア創造事業 スーパークリエータ賞</strong></li>
 </ul>
@@ -374,7 +374,8 @@ function render() {
 function rowHTML(e) {
   const tag  = e.tag || 'other';
   const body = bodyOf(e);
-  const link = e.link ? ` <a href="${e.link}" target="_blank" rel="noopener">${linkLabel(e)}</a>` : '';
+  const link = (e.link ? ` <a href="${e.link}" target="_blank" rel="noopener">${linkLabel(e)}</a>` : '')
+    + (e.explainer ? ` <a href="${e.explainer}">やさしい解説</a>` : '');
   return `
   <div class="award-row">
     <span class="award-tag tag-${tag}">${TAG_LABEL[tag] || tag}</span>

@@ -88,7 +88,8 @@
     "year": "2006",
     "tag": "bestpaper",
     "ja": "<strong>Best Paper Award</strong>、AAMAS2006（553件中1件）— Ito &amp; Parkes、\"Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions\"",
-    "en": "<strong>Best Paper Award</strong>, AAMAS2006 (1/553 papers) — Ito &amp; Parkes, \"Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions\""
+    "en": "<strong>Best Paper Award</strong>, AAMAS2006 (1/553 papers) — Ito &amp; Parkes, \"Instantiating the Contingent Bids Model of Truthful Interdependent Value Auctions\"",
+    "explainer": "contingent-bids-j.html"
   },
   {
     "year": "2005",
